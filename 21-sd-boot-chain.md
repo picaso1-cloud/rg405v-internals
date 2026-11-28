@@ -1,6 +1,6 @@
 # 21 — SD boot chain: open SPL, card layout, and why this beats eMMC surgery
 
-**Created:** 2026-11-28 · **Status:** designed, not flashed
+**Created:** 2026-11-28 · **Status:** SPL flashed 2026-11-29, card prepared, boot test pending
 **Evidence:** upstream sources + our unit's dumps [seen].
 
 ## Verdict
@@ -60,6 +60,21 @@ chain at all). The SD chain is the **end state**.
   device (we have Magisk root), refuses non-`ums512`, requires a 4 MiB `DHTB` image,
   **backs up both slots first**, writes only `boot0`, verifies the readback, and prints
   the undo `dd`.
+
+## Result on our unit (2026-11-29)
+
+- Open SPL (`spl-cm4.img`, 4 MiB `DHTB`, base618 v0.2) written to eMMC `boot0`
+  by `flash-spl-android.sh`; readback verified.
+- `boot0` = open SPL `fa259fd3…`; `boot1` = stock `dc56ff3b…` (fallback intact).
+- Pre-flash `boot0`/`boot1` dumps match our earlier copies — the backup is
+  trustworthy. Both are in `rg405v-backup/base618-spl-2026-11-29/`.
+- Card: Samsung 256 GB (`EE8QT`) written with base618 v0.4
+  (`p1` 16 MiB raw U-Boot, `p2` 512 MiB FAT bootfs, `p3` 1.6 GiB ext4 rootfs),
+  then a third extlinux entry `rg405v-phase0` added with our 1h10 kernel
+  (`Image-rg405v.uimg`), our USB-console initramfs and `ums512-1h10.dtb`,
+  set as `default`.
+- Undo SPL: `dd if=splloader.bin of=/dev/block/mmcblk0boot0` (root, force_ro 0),
+  or let `boot1` take over.
 
 ## Card layout (proposal for RG405V)
 

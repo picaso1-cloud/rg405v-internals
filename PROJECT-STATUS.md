@@ -572,3 +572,9 @@ systemctl {stop,start} emulationstation
   `thwonp/linux-mainline-sprd` 7.2.9 (Armbian patches, deep sleep 3.3 mA).
   Both SPL slots dumped (identical, `dc56ff3b…`) into the boot-slots backup.
   This makes eMMC repartitioning **optional**, not required. Docs: `21-sd-boot-chain.md`.
+- **SD chain started (2026-11-29):** open SPL (`spl-cm4`, DHTB) flashed to eMMC
+  `boot0` and verified; `boot1` left stock as the BootROM fallback. Both dumped.
+  Samsung 256 GB card written with base618 v0.4 and a new `rg405v-phase0`
+  extlinux entry (our 1h10 kernel + USB-console initramfs + DTB). Slot B was
+  dropped as the test path: the stock U-Boot has no A/B retry, while the SD
+  chain self-heals (boot1, or no card → Android). Boot test pending.
