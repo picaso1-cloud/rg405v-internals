@@ -127,6 +127,10 @@ boot chain at all.
   (`is-slot-marked-successful 1` = false), which is expected.
 - Slot A is **Magisk-patched**, so `boot_a`/`vendor_boot_a` do *not* match the
   GammaOS package; slot B does, byte-for-byte.
+- **No A/B retry in the stock U-Boot**: `uboot_a/b` have `slot_suffix` but no
+  `tries_remaining`/`bootonce`/`unbootable` logic (dumped 2026-11-29). A failed
+  slot-B boot does *not* fall back to Android, so the slot switch is gated on a
+  verified download-mode/fastboot key combo.
 - Backups + restore scripts:
   `~/Andr36oid/rg405v-backup/boot-slots-2026-11-28/` (`boot_a`, `vendor_boot_a`,
   `vbmeta_a`, `boot_b`, `vendor_boot_b`, `vbmeta_b`, `init_boot_b`, `dtb_b`,
