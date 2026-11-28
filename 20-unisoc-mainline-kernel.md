@@ -161,3 +161,17 @@ boot chain at all.
 - ROCKNIX's build system has no UMS512 project; phase 5 is "kernel + ROCKNIX
   rootfs", not `make docker-UMS512` on day one.
 - Slot switching (`--set-active`) is assumed, not yet tested on our unit.
+
+## Build quirks (7.2.9 tree, 2026-11-29)
+
+- `drivers/net/wireless/sprdwcn/Makefile` sets only `subdir-ccflags-y`, so the
+  two objects in that directory (`wcn_bus.o`, `sprd_wcn.o`) don't get the
+  `include/` path and fail on `<misc/wcn_bus.h>`. Fix: add
+  `ccflags-y += $(subdir-ccflags-y)`.
+- Busybox does not build with gcc 16 (`archival/rpm.c`, `networking/tc.c`
+  applets); for the initramfs use a prebuilt static aarch64 busybox
+  (Alpine `busybox-static`, `busybox.static`).
+- `ums512_defconfig` leaves `CONFIG_DRM_PANFROST=m` and the USB gadget as
+  modules; for a self-contained test initramfs build them in
+  (`PANFROST`, `USB_CONFIGFS`, `USB_CONFIGFS_ACM`, `USB_F_ACM`,
+  `USB_LIBCOMPOSITE`).
