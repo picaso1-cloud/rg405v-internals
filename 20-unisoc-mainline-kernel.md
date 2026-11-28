@@ -55,10 +55,14 @@ Everything below is a DTS/board change, not a driver from scratch:
 1. **Panel.** Stock uses `sprd,generic-mipi-panel`, 480×640 (`0x1e0`×`0x280`),
    reset `ap_gpio 50`, backlight via PMIC. rg-rotate uses the same reset line
    and the same `rocknix,generic-dsi` concept — only the `panel_description`
-   (timings + DCS init) is different. **Unknown:** the init sequence. Recover
-   it from the vendor kernel in `../rg405v-gammaos/extracted/.../boot_custom.img`
-   (extract-vmlinux + the `lcd_d53e6ea8966` table) or from the GarlicOS/vendor
-   5.4 tree. This is the #1 bring-up risk.
+   is different. **Solved 2026-11-28:** the init sequence was never missing, it
+   sits in our own DT dump under
+   `/lcds/lcd_d53e6ea8966_mipi_2lane_960X544` (`sprd,initial-command`,
+   58 commands, 4-byte `dsi_cmd_desc` records). `tools/gen-panel-desc.py`
+   converts it to `rocknix,generic-dsi` lines →
+   [`tools/rg405v-panel-description.txt`](tools/rg405v-panel-description.txt)
+   (480×640, 2 lanes, 25.6 MHz pixel clock, 368 Mb/s lane rate, delays
+   5/50/120/100/50). Nothing left to guess before the DTS.
 2. **Analog sticks.** The RG Rotate is stickless (`gpio-keys` only). The RG405V
    has **`singleadc-joypad`**: `amux-count=4`, `io-channels = <&saradc 2>`,
    tuning `0x190`, `amux-a/b` `ap_gpio 36/37`, adc power `ctls 19/21/22/24`,
@@ -129,8 +133,9 @@ switch:           fastboot --set-active=a|b   (BCB in `misc`)
 
 ## Risks
 
-- **Panel init sequence** is the one unknown that can stall phase 1; mitigate by
-  extracting it from the vendor kernel before writing the DTS.
+- ~~Panel init sequence~~ — **resolved**: extracted from the stock DT and
+  converted (`tools/gen-panel-desc.py`). Remaining panel risk is only whether
+  the generic-dsi driver's cold-init path behaves the same as rg-rotate's.
 - The `rg-rotate` branch is a **fork with out-of-tree drivers** (SC2355, AGDSP,
   cpufreq, btsprd). Treat it as the base, rebase occasionally — don't expect a
   clean mainline merge.
