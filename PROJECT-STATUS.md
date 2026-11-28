@@ -558,3 +558,10 @@ systemctl {stop,start} emulationstation
   README and `docs/ARCHIVE.md`.
 - **Next:** phase 0 — build the stock `ums512-1h10` kernel/DTB and boot it on
   the unit via slot B (expect USB console, wrong panel, no sticks).
+- **Phase 0 gate passed (2026-11-28):** fastbootd (userspace) on `ums512_1h10`,
+  2 slots, current `_a`; `--set-active=b` → `a` both OK and the BCB changed
+  (6 bytes at `misc`+2048), slot B bootable and never booted. Boot-slot dumps +
+  restore scripts in `~/Andr36oid/rg405v-backup/boot-slots-2026-11-28/`
+  (slot A is Magisk-patched; slot B == GammaOS package byte-for-byte).
+  GPT: `boot_a/b`=p42/p43, `vendor_boot_a/b`=p44/p45, `super`=p52,
+  `vbmeta_a/b`=p54/p55, `userdata`=p74, 74 partitions.

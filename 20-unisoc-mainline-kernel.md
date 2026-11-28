@@ -95,6 +95,26 @@ switch:           fastboot --set-active=a|b   (BCB in `misc`)
 - Fallback if slot switching is unsupported on this SKU: the GarlicOS
   recovery-ramdisk chain (doc 19), which needs only `vendor_boot` + `vbmeta`.
 
+### Validated on the unit (2026-11-28) [seen]
+
+- `fastboot getvar is-userspace` = **yes** (fastbootd), `product` =
+  `ums512_1h10`, `slot-count` = **2**, current slot `a`.
+- `fastboot --set-active=b` → `--set-active=a` both `OKAY`; `misc` changed by
+  exactly 6 bytes at offset 2048 (A/B slot metadata + checksum) → the switch
+  is real, not a stub.
+- `bootctl is-slot-bootable 1` = **true**; slot B was never booted
+  (`is-slot-marked-successful 1` = false), which is expected.
+- Slot A is **Magisk-patched**, so `boot_a`/`vendor_boot_a` do *not* match the
+  GammaOS package; slot B does, byte-for-byte.
+- Backups + restore scripts:
+  `~/Andr36oid/rg405v-backup/boot-slots-2026-11-28/` (`boot_a`, `vendor_boot_a`,
+  `vbmeta_a`, `boot_b`, `vendor_boot_b`, `vbmeta_b`, `init_boot_b`, `dtb_b`,
+  `dtbo_b`, `misc`, SHA-256 manifest, `restore-slot-{a,b}.sh`).
+- GPT: `misc`=p3, `boot_a/b`=p42/p43, `vendor_boot_a/b`=p44/p45,
+  `init_boot_a/b`=p46/p47, `dtb_a/b`=p48/p49, `super`=p52, `vbmeta_a/b`=p54/p55,
+  `userdata`=p74; **74** partitions (not 77 — that was the stock table).
+
+
 ## Phases
 
 | # | Action | Gate |
