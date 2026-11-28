@@ -1,5 +1,12 @@
 # 19 — GarlicOS 2.0 bootloader for RG405 (Unisoc T618): how it works, and what it gives us
 
+> **2026-11-28 — scope note.** This is now the **fallback** boot path. The
+> primary path is the mainline T618 kernel (`beebono/linux-mainline-sprd@rg-rotate`)
+> booted from the spare A/B slot — see
+> [`20-unisoc-mainline-kernel.md`](20-unisoc-mainline-kernel.md). Keep this
+> document for the vendor-kernel/chroot option and for the recovery-ramdisk
+> chain if slot switching turns out unsupported.
+
 **Created:** 2026-11-20 · **Evidence level:** upstream source + documentation
 (`github.com/GarlicOS/bootloader_anbernic_rg405`, `GarlicOS/init_template`,
 retrododo.com/garlic-os-2-0) — **read, not yet run on our RG405V**.

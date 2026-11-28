@@ -2,6 +2,13 @@
 
 **Last updated:** 2026-11-12 · **Status:** research / not started
 
+> **2026-11-28 — the kernel is now identified.** The base is
+> `beebono/linux-mainline-sprd`, branch `rg-rotate` (Linux 7.1): the only
+> public T618 handheld tree with real hardware bring-up. The RG405V needs a
+> new board DTS, not a driver port. Current matrix, deltas and phases:
+> [`20-unisoc-mainline-kernel.md`](20-unisoc-mainline-kernel.md). The
+> GarlicOS/vendor-kernel route below (`19-*`) is now the fallback.
+
 ## Verdict
 
 **Yes, it is feasible — and the RG405V is the best-case T618 target.** The device

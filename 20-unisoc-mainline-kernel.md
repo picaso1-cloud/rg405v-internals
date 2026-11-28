@@ -1,0 +1,119 @@
+# 20 — Unisoc T618 Linux kernel: which tree, what it supports, RG405V deltas
+
+**Created:** 2026-11-28 · **Status:** research complete, port not started
+**Evidence:** upstream source ([seen]) + our own stock DT dump
+(`recon/20261108/rg405v-running.dts`) [seen].
+
+## Verdict
+
+The kernel we need already exists and is public:
+
+> **`github.com/beebono/linux-mainline-sprd`, branch `rg-rotate`,
+> `7.1.0-rc1-sprd`** — mainline 7.1-rc1 plus the Unisoc handheld drivers that
+> never went upstream. Board DTS: `ums512-1h10.dts`, device DTS:
+> `ums512-rg-rotate.dts`.
+
+It is the **only public T618 handheld tree with real hardware bring-up** (live
+panel, Panfrost GPU, Wi-Fi/BT, audio, touch, suspend, charging). Start from it;
+do not start from upstream mainline and do not start from ROCKNIX's kernel.
+
+| Candidate | Why not the base |
+|---|---|
+| Upstream mainline | Has the SoC (clocks, DRM KMS, SDHCI, SC2730, i2c, UART), **not** the handheld hardware |
+| ROCKNIX kernel | **No Unisoc target at all** — device list is `RK3326…RK3588`, `S922X`, `H700`, Qualcomm `SM…` |
+| Vendor 5.4 (`marohinmark/kernel_ums512_5.4`) | Everything works but no mainline DRM/Panfrost; kept as reference + chroot fallback (doc 19) |
+| `ums9230-mainline` (Otto Pflüger) | Upstream line the `rg-rotate` branch is forked from; no handheld parts |
+
+The same repo's own remaining TODO is *"Full OS of some kind. (Probably
+ROCKNIX)"* — we are aiming at the same target from the other end: ROCKNIX
+**userspace**, T618 **kernel**.
+
+## What is proven on this exact board (`ums512_1h10`)
+
+From `DEVICE-BRINGUP.md` — all `[seen]` on an RG Rotate (same SoC, same board
+name, different panel/sticks):
+
+| Block | State | Notes |
+|---|---|---|
+| CPU / cpufreq / thermal | ✅ | register-level `sprd,sharkl5pro-cpudvfs` ported; `policy0` A55 614 M–1.82 G, `policy6` A75 1.23–2.002 G, throttling wired |
+| GPU | ✅ | Mali-G52 MP2 under **Panfrost**, 5 OPPs 384–850 MHz, 3 IRQs; shader submit needs userspace Mesa (untested) |
+| Display / DSI | ✅ | `rocknix,generic-dsi` + `panel_description`; cold init, no U-Boot handoff |
+| Touch | ✅ | mainline `goodix` as **GT911** on i2c3 `0x14` |
+| Buttons | ✅ | `gpio-keys` with `BTN_*` gamepad codes; func4 muxing on alt-func pads |
+| Wi-Fi | ✅ | **from-scratch mainline SC2355 SDIO driver** (`drivers/net/wireless/unisoc/`), ~25/176 Mbit up/down, 0 retransmits |
+| Bluetooth | ✅ | new `btsprd_hci` over the same SDIO bus; scan + pairing verified |
+| Audio | ✅ | full AGDSP/VBC path; speaker via codec HP + external PA |
+| USB | ✅ | Type-C dual-role OTG auto-switch (device = CDC-ACM console) |
+| Charger / FGU / RTC / rumble / LEDs | ✅ | `bq2415x` + SC2730 FGU, RTC, sc27xx vibra, PMIC LEDs |
+| Suspend | ✅ | deep `mem` suspend, 5+ min, all five blockers fixed |
+| Boot | ⚠️ | their U-Boot fork does `extlinux` on SD + trampolines to stock U-Boot for Android; **on the RG405V we do not need it** (see Boot strategy) |
+
+## RG405V deltas (read from our stock DT)
+
+Everything below is a DTS/board change, not a driver from scratch:
+
+1. **Panel.** Stock uses `sprd,generic-mipi-panel`, 480×640 (`0x1e0`×`0x280`),
+   reset `ap_gpio 50`, backlight via PMIC. rg-rotate uses the same reset line
+   and the same `rocknix,generic-dsi` concept — only the `panel_description`
+   (timings + DCS init) is different. **Unknown:** the init sequence. Recover
+   it from the vendor kernel in `../rg405v-gammaos/extracted/.../boot_custom.img`
+   (extract-vmlinux + the `lcd_d53e6ea8966` table) or from the GarlicOS/vendor
+   5.4 tree. This is the #1 bring-up risk.
+2. **Analog sticks.** The RG Rotate is stickless (`gpio-keys` only). The RG405V
+   has **`singleadc-joypad`**: `amux-count=4`, `io-channels = <&saradc 2>`,
+   tuning `0x190`, `amux-a/b` `ap_gpio 36/37`, adc power `ctls 19/21/22/24`,
+   en `15`, `16`, plus `fan-power-en-gpios = ap_gpio 139`. That driver is
+   **not mainline** — it lives in the ROCKNIX/JELOS/Knulli trees. Port it (best)
+   or model the sticks with mainline `adc-joystick` + `gpio-keys`.
+3. **Fan.** `pwm-fan`, `pwms = <&pwm 0 40000>`, power gate from the joypad's
+   `fan-power-en-gpios` (ap_gpio 139). Model the gate as a `regulator-fixed`
+   and give `pwm-fan` a `fan-supply`.
+4. **Audio.** `sprdphone-sc2730`, battery 5000 mAh, `sprd,spk-route-hp`,
+   `hp-use-inter-pa`, **external PA on `ap_gpio 9`** (`sprd,spk-ext-pa-gpio`).
+   No I2C amp (unlike the RG Rotate's AW87391 on i2c `0x58`) — simpler: a
+   GPIO-gated PA off the codec HP path.
+5. **Pinctrl / GPIO map.** Pad↔line map and func4 muxing come from the stock
+   DT we already dumped; copy the relevant `&pinctrl` groups, don't re-derive.
+
+Same as rg-rotate with no change needed: PMIC SC2730, charger **AW32257** on
+i2c4 `0x6a`, GT911 touch, SC2355 WCN, G52 MP2, eMMC + one SD slot.
+
+## Boot strategy (no bootloader port)
+
+Use the **unused A/B slot**, not U-Boot:
+
+```
+Android running:  slot _a  (GammaOS Next)
+Linux:            boot_b + vendor_boot_b  → mainline kernel + DTB + initramfs
+switch:           fastboot --set-active=a|b   (BCB in `misc`)
+                  or from Linux: write the BCB / from rooted Android: bootctl
+```
+
+- Reversible: `fastboot flash boot_b` from the GammaOS package + `--set-active=a`.
+- No `uboot_a`, no SPL, no custom U-Boot, Android untouched.
+- `vendor_boot_b` carries the DTB (mkbootimg v4 `--dtb`), same as rg-rotate.
+- Fallback if slot switching is unsupported on this SKU: the GarlicOS
+  recovery-ramdisk chain (doc 19), which needs only `vendor_boot` + `vbmeta`.
+
+## Phases
+
+| # | Action | Gate |
+|---|---|---|
+| 0 | Clone `linux-mainline-sprd@rg-rotate`, build `ums512-1h10` kernel+DTB, boot **as-is** on the RG405V via slot B | USB CDC-ACM console appears |
+| 1 | New `ums512-rg405v.dts` from `ums512-rg-rotate.dts`: panel, GT911, `gpio-keys`, pinctrl | panel lights, touch works |
+| 2 | Port `singleadc-joypad` (sticks + fan gate) | all buttons/sticks in `evtest` |
+| 3 | `pwm-fan` + thermal curve; audio PA on gpio 9 | fan spins, speaker plays |
+| 4 | Wi-Fi/BT bring-up (same driver, check antenna/calibration) | associate + pair |
+| 5 | ROCKNIX userspace (ES, RetroArch, InputPlumber), ROMs on SD exFAT | daily-driver shell |
+| 6 | eMMC layout (doc 21): shrink userdata, add `linuxroot`, SD = ROMs | Linux on eMMC, Android still boots |
+
+## Risks
+
+- **Panel init sequence** is the one unknown that can stall phase 1; mitigate by
+  extracting it from the vendor kernel before writing the DTS.
+- The `rg-rotate` branch is a **fork with out-of-tree drivers** (SC2355, AGDSP,
+  cpufreq, btsprd). Treat it as the base, rebase occasionally — don't expect a
+  clean mainline merge.
+- ROCKNIX's build system has no UMS512 project; phase 5 is "kernel + ROCKNIX
+  rootfs", not `make docker-UMS512` on day one.
+- Slot switching (`--set-active`) is assumed, not yet tested on our unit.

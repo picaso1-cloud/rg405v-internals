@@ -7,7 +7,7 @@ the RG405V (Unisoc T618 / `ums512_1h10`).
 
 | Track | State | Evidence / resume trigger |
 |---|---|---|
-| **Mainline Linux port** (`rg-rotate-linux`, kernel 7.1 SPRD, `ums512_1h10`) | 📚 researched, not started | `11-linux-port-feasibility.md` §1–§3. Resume when we commit to a second card + Debian/Arch rootfs |
+| **Mainline Linux port** (`rg-rotate-linux`, kernel 7.1 SPRD, `ums512_1h10`) | 🟢 kernel identified, port not started | `20-unisoc-mainline-kernel.md` — base tree, compat matrix, RG405V deltas |
 | **GPU acceleration / Vulkan** | 🅿️ parked 2026-11-12 | `14-gpu-acceleration-plan.md`, `15-linux-gpu-parking-and-references.md` (review triggers: PanVK milestones, MaliSX2 kbase builds, fxlin/mali) |
 | **AI optimization layer** | ✅ reviewed, assist-only | `17-ai-optimization-blueprint-review.md` — deterministic-first; no autonomous root agent |
 | **Multiboot menu** | 📚 design only | `13-multiboot-menu.md` |

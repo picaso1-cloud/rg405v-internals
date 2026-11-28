@@ -536,3 +536,25 @@ systemctl {stop,start} emulationstation
 - **Artifacts:** `17-ai-optimization-blueprint-review.md`,
   `tools/cactus-bench/` (tools.json, prompts, bench, raw runs, checksums).
   Test binaries live in `/data/local/tmp/` and can be removed with `rm`.
+
+### 2026-11-28 — RG405V Linux: kernel identified, port scoped
+
+- **Decision:** the T618 Linux base is **`beebono/linux-mainline-sprd`,
+  branch `rg-rotate`** (Linux 7.1-rc1 + out-of-tree Unisoc handheld drivers),
+  not upstream mainline and not ROCKNIX's kernel. ROCKNIX has **no Unisoc
+  target** (device list is Rockchip/Qualcomm only).
+- **Why:** that tree already has the whole board working on `ums512_1h10` —
+  panel/DSI, Panfrost G52, GT911 touch, gpio-keys, SC2355 Wi-Fi + BT, AGDSP
+  audio, USB dual-role, suspend, charger/FGU/RTC/rumble. The RG405V needs a
+  **new board DTS**, not driver work.
+- **Deltas found in our own stock DT:** panel init sequence (480×640, the one
+  real unknown), `singleadc-joypad` sticks + fan gate (ap_gpio 139),
+  `pwm-fan` on pwm0, external PA on **ap_gpio 9**. Charger AW32257 (i2c4 0x6a),
+  GT911 and SC2355 are identical to rg-rotate.
+- **Boot plan:** mainline kernel in the unused **slot B** (`boot_b` /
+  `vendor_boot_b`), switch with `fastboot --set-active`. No U-Boot/SPL work;
+  GarlicOS recovery chain (doc 19) demoted to fallback.
+- **Docs:** new `20-unisoc-mainline-kernel.md`; pointers added in 11, 19,
+  README and `docs/ARCHIVE.md`.
+- **Next:** phase 0 — build the stock `ums512-1h10` kernel/DTB and boot it on
+  the unit via slot B (expect USB console, wrong panel, no sticks).
