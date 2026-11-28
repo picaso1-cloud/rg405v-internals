@@ -8,21 +8,32 @@
 
 The kernel we need already exists and is public:
 
-> **`github.com/beebono/linux-mainline-sprd`, branch `rg-rotate`,
-> `7.1.0-rc1-sprd`** — mainline 7.1-rc1 plus the Unisoc handheld drivers that
-> never went upstream. Board DTS: `ums512-1h10.dts`, device DTS:
-> `ums512-rg-rotate.dts`.
+> **`github.com/thwonp/linux-mainline-sprd`, branch `armbian-729`** —
+> mainline **7.2.9** + Armbian's `sprd-ums512-7.2` patches + the deep-sleep and
+> handheld fixes from `thwonp/base618` (3.3 mA asleep vs ~36 mA upstream).
+> Board DTS: `ums512-1h10.dts`, device DTS: `ums512-rg-rotate.dts`.
+
+Lineage: **beebono** (`linux-mainline-sprd@rg-rotate`, 7.1) did the first
+bring-up → **crackerjacques** forward-ported to 7.2.9 and added the open SPL /
+Armbian board → **base618** added deep sleep, firmware extraction and card
+tooling. Use the newest fork; `rg-rotate` remains a readable reference.
 
 It is the **only public T618 handheld tree with real hardware bring-up** (live
-panel, Panfrost GPU, Wi-Fi/BT, audio, touch, suspend, charging). Start from it;
-do not start from upstream mainline and do not start from ROCKNIX's kernel.
+panel, Panfrost GPU, Wi-Fi/BT, audio, touch, suspend, charging, deep sleep).
+Do not start from upstream mainline and do not start from ROCKNIX's kernel.
+
+The matching **boot chain** is separate and already solved: an open SPL + SD
+U-Boot give card-in/card-out dual boot with one 4 MiB eMMC write. See
+[`21-sd-boot-chain.md`](21-sd-boot-chain.md).
 
 | Candidate | Why not the base |
 |---|---|
 | Upstream mainline | Has the SoC (clocks, DRM KMS, SDHCI, SC2730, i2c, UART), **not** the handheld hardware |
 | ROCKNIX kernel | **No Unisoc target at all** — device list is `RK3326…RK3588`, `S922X`, `H700`, Qualcomm `SM…` |
 | Vendor 5.4 (`marohinmark/kernel_ums512_5.4`) | Everything works but no mainline DRM/Panfrost; kept as reference + chroot fallback (doc 19) |
-| `ums9230-mainline` (Otto Pflüger) | Upstream line the `rg-rotate` branch is forked from; no handheld parts |
+| `beebono/linux-mainline-sprd@rg-rotate` (7.1) | The fork base618/thwonp build on; superseded by 7.2.9 but still a clean reference |
+| `encipherdev/linux-7.1-ums512` (Galaxy Tab A8) | Alternative display approach (native DPU KMS instead of sprd DSI panel); useful fallback reference |
+| `archanaberry/advan-vxtux` (T618 tablet) | Device-first tablet kernel; donor for pinctrl/DTS, no handheld parts |
 
 The same repo's own remaining TODO is *"Full OS of some kind. (Probably
 ROCKNIX)"* — we are aiming at the same target from the other end: ROCKNIX
@@ -99,6 +110,12 @@ switch:           fastboot --set-active=a|b   (BCB in `misc`)
 - Fallback if slot switching is unsupported on this SKU: the GarlicOS
   recovery-ramdisk chain (doc 19), which needs only `vendor_boot` + `vbmeta`.
 
+**End state is not slot B.** Once the kernel/DTB work, the open SPL + SD U-Boot
+from [`21-sd-boot-chain.md`](21-sd-boot-chain.md) give card-in/card-out dual boot
+(Linux on the card, Android on eMMC untouched) with one 4 MiB `boot0` write.
+Slot B is the **zero-write test**: it proves the kernel without touching the
+boot chain at all.
+
 ### Validated on the unit (2026-11-28) [seen]
 
 - `fastboot getvar is-userspace` = **yes** (fastbootd), `product` =
@@ -123,22 +140,24 @@ switch:           fastboot --set-active=a|b   (BCB in `misc`)
 
 | # | Action | Gate |
 |---|---|---|
-| 0 | Clone `linux-mainline-sprd@rg-rotate`, build `ums512-1h10` kernel+DTB, boot **as-is** on the RG405V via slot B | USB CDC-ACM console appears |
+| 0 | Clone `thwonp/linux-mainline-sprd@armbian-729`, build `ums512-1h10` kernel+DTB, boot **as-is** on the RG405V via slot B with the rootfs on SD | USB CDC-ACM console appears |
 | 1 | New `ums512-rg405v.dts` from `ums512-rg-rotate.dts`: panel, GT911, `gpio-keys`, pinctrl | panel lights, touch works |
 | 2 | Port `singleadc-joypad` (sticks + fan gate) | all buttons/sticks in `evtest` |
 | 3 | `pwm-fan` + thermal curve; audio PA on gpio 9 | fan spins, speaker plays |
 | 4 | Wi-Fi/BT bring-up (same driver, check antenna/calibration) | associate + pair |
-| 5 | ROCKNIX userspace (ES, RetroArch, InputPlumber), ROMs on SD exFAT | daily-driver shell |
-| 6 | eMMC layout (doc 21): shrink userdata, add `linuxroot`, SD = ROMs | Linux on eMMC, Android still boots |
+| 5 | ROCKNIX/Armbian userspace (ES, RetroArch, InputPlumber), ROMs on SD exFAT | daily-driver shell |
+| 6 | Optional: flash the open SPL, card-in/card-out boot (doc 21) | Android boots with no card |
+| 7 | Optional: move rootfs to eMMC (GPT) — unnecessary once the SD chain works | — |
 
 ## Risks
 
 - ~~Panel init sequence~~ — **resolved**: extracted from the stock DT and
   converted (`tools/gen-panel-desc.py`). Remaining panel risk is only whether
   the generic-dsi driver's cold-init path behaves the same as rg-rotate's.
-- The `rg-rotate` branch is a **fork with out-of-tree drivers** (SC2355, AGDSP,
-  cpufreq, btsprd). Treat it as the base, rebase occasionally — don't expect a
-  clean mainline merge.
+- The kernel is a **fork with out-of-tree drivers** (SC2355, AGDSP, cpufreq,
+  btsprd). Treat it as the base, rebase occasionally — don't expect a clean
+  mainline merge. Pick the newest maintained fork (currently 7.2.9), not the
+  7.1 one, so the deep-sleep fixes come for free.
 - ROCKNIX's build system has no UMS512 project; phase 5 is "kernel + ROCKNIX
   rootfs", not `make docker-UMS512` on day one.
 - Slot switching (`--set-active`) is assumed, not yet tested on our unit.
