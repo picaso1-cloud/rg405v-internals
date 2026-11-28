@@ -70,6 +70,22 @@ chain at all). The SD chain is the **end state**.
 | p3 | FAT32 | 128 MiB | bootfs: `Image.uimg`, `dtb/sprd/ums512-rg405v.dtb`, `extlinux.conf`, firmware initrd |
 | p4 | ext4 | 16–24 GiB | rootfs (Armbian/ROCKNIX userspace) |
 
+### Option 0 — no spare card (what we have today)
+
+The 128 GB ROM card is 117 GiB with **99 GiB used, 18 GiB free**, label `ROMS`
+(exFAT). Do **not** repartition it. Instead put the rootfs in a **file**:
+
+```
+ROMS:/linux/rootfs.ext4        8 GiB ext4, loop-mounted as /
+ROMS:/<system>/…               untouched ROM library
+```
+
+The initramfs mounts the exFAT partition and `mount -o loop` the file — the
+GarlicOS pattern, no eMMC or card partition change, reversible by deleting one
+file. The kernel already has `CONFIG_BLK_DEV_LOOP=y` and `CONFIG_EXFAT_FS=y`.
+Slower than a real partition (exFAT + loop); fine for bring-up, not the final
+layout.
+
 Partitions are found by **PARTUUID**, so the order is free. Putting the exFAT ROM
 partition *before* the FAT bootfs makes it the first public volume — whether this
 Android GSI's `vold` mounts it as the SD card depends on its fstab; **verify before
