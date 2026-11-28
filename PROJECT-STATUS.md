@@ -565,3 +565,10 @@ systemctl {stop,start} emulationstation
   (slot A is Magisk-patched; slot B == GammaOS package byte-for-byte).
   GPT: `boot_a/b`=p42/p43, `vendor_boot_a/b`=p44/p45, `super`=p52,
   `vbmeta_a/b`=p54/p55, `userdata`=p74, 74 partitions.
+- **SD boot chain found (2026-11-28):** `thwonp/base618` (on crackerjacques/Armbian
+  and beebono) ships an open SPL + SD U-Boot that boot Linux from the card and
+  still boot stock Android with no card — one 4 MiB `boot0` write, `boot1`
+  untouched as the BootROM fallback. Kernel base moves to
+  `thwonp/linux-mainline-sprd` 7.2.9 (Armbian patches, deep sleep 3.3 mA).
+  Both SPL slots dumped (identical, `dc56ff3b…`) into the boot-slots backup.
+  This makes eMMC repartitioning **optional**, not required. Docs: `21-sd-boot-chain.md`.
