@@ -164,10 +164,11 @@ boot chain at all.
 
 ## Build quirks (7.2.9 tree, 2026-11-29)
 
-- `drivers/net/wireless/sprdwcn/Makefile` sets only `subdir-ccflags-y`, so the
-  two objects in that directory (`wcn_bus.o`, `sprd_wcn.o`) don't get the
-  `include/` path and fail on `<misc/wcn_bus.h>`. Fix: add
-  `ccflags-y += $(subdir-ccflags-y)`.
+- `drivers/net/wireless/sprdwcn/Makefile` fails in an out-of-tree (`O=`)
+  build: it uses `$(srctree)/$(src)/…`, which double-prefixes (`../../drivers/…`),
+  and only sets `subdir-ccflags-y`, which the two objects in that directory
+  don't get. Fix both: `-I $(src)/…` and `ccflags-y += $(subdir-ccflags-y)`.
+  Without it: `fatal error: misc/wcn_bus.h: No such file`.
 - Busybox does not build with gcc 16 (`archival/rpm.c`, `networking/tc.c`
   applets); for the initramfs use a prebuilt static aarch64 busybox
   (Alpine `busybox-static`, `busybox.static`).
