@@ -20,7 +20,7 @@ still the reference for the kernel/boot chain and the hardware bring-up
 | Wi-Fi | **working on WPA2 only** (AP `Za`, DHCP `10.248.x`). WPA3/SAE is impossible with this driver. |
 | pacman | working (sandbox disabled; see §5) |
 | RetroArch | **installed** 1.22.2-6, was failing `libssl.so.4`; OpenSSL 4 now on disk |
-| **In flight** | **`pacman -Syu` is running right now** (pid 534), currently populating `archlinux-keyring`. 421 packages from the seeded cache, no network needed. |
+| **In flight** | **`pacman -Syu` is running right now** (pid 534), currently installing `linux-firmware-*`. 421 packages from the seeded cache, no network needed. |
 | Audio | worked under Armbian via mixer routes; **not yet re-applied on Arch** |
 
 ---
@@ -36,7 +36,8 @@ nohup pacman -Syu --noconfirm --overwrite '*' --disable-download-timeout >/tmp/s
 - log: `/tmp/syu.log` on the device
 - cache: `/var/cache/pacman/pkg` has **421 packages (582 MB)**, seeded from the
   laptop — the upgrade downloads nothing
-- last seen: `upgrading archlinux-keyring... ==> Appending keys from archlinux.gpg...`
+- last seen (~18:59): `upgrading linux-firmware-cirrus... / linux-firmware-intel...`
+  (keyring population finished; it is now writing the 1.8 GB of packages)
 - `pacman` has already replaced **OpenSSL 3 with 4** (`/usr/lib/libcrypto.so.4`,
   `libssl.so.4` exist). While the transaction runs, **new `pacman` invocations
   fail** with `libcrypto.so.3: cannot open shared object file` — that is expected,
