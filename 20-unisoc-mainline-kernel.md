@@ -690,3 +690,23 @@ The board also survived a WCN firmware dump at t=108 s without resetting.
 If a watchdog ever *is* wanted in userspace, the correct protocol for a
 `WDIOF_MAGICCLOSE` device is `printf V > /dev/watchdog` before closing, or keep
 it open forever and ping it. systemd does the latter with `RuntimeWatchdogSec=`.
+
+### Vendor reference material in git (GarlicOS + macromorgan)
+
+Two public sources reproduce this board's vendor data in readable form, and both
+are archived under `recon/`:
+
+- **`recon/20261129-macromorgan/`** — the stock RG405V base DT and DTBO overlay
+  as clean `.dts` (gist by the ROCKNIX maintainer): the GT911 config blob and
+  `int-sync`/`driver-send-cfg`, the complete `singleadc-joypad` node with all
+  seventeen buttons, the `sprd-marlin3` GPIO/regulator set, and the backlight
+  curve.
+- **`recon/20261129-garlicos/`** — GarlicOS 2.x is the **stock 5.4 vendor
+  kernel** re-signed to boot a Buildroot rootfs, so it is not a mainline port;
+  but its `patches/` directory is the whole vendor module and firmware set, and
+  its `package/audio/src/spreadtrum.c` contains the exact AGDSP + ALSA bring-up
+  sequence (the audio item we could not close).
+
+The vendor `sc2355_sdio_wlan.ko` confirms the Wi-Fi board-config protocol the
+mainline driver implements: `CMD_DOWNLOAD_INI`, four sections, and
+`SPRD_CMD_STATUS_INI_INDEX_ERROR` for a bad index.

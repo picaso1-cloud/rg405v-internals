@@ -1,0 +1,21 @@
+#include <linux/input.h>
+
+#include "spreadtrum.h"
+#include "rg405.h"
+
+int rg405_main(int argc, char * argv[])
+{
+	// Initialize AGDSP
+	if (init_spreadtrum_agdsp())
+	{
+		// Initialize ALSA
+		if (init_spreadtrum_alsa())
+		{
+			// React to audio events (jack events, volume buttons, etc)
+			spreadtrum_update("sprdphone-sc2730 Headset Jack", EV_SW, KEY_1);
+		}
+	}
+
+	// Exit
+	return 0;
+}
