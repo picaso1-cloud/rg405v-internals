@@ -450,3 +450,12 @@ onto rg405v-volume; other verbs answer benignly.  sway bindsyms map
 XF86Audio{Raise,Lower}Volume/Mute to it; /usr/bin/setsettings.sh volume
 delegates to it too, and its brightness case is a fallback (the launcher
 writes the backlight sysfs itself).
+
+**Volume, follow-up**: the volume KEYS were mapped only after a sway restart
+(bindsyms load at start; there was no IPC socket to reload earlier).  Verified
+by injecting KEY_VOLUMEDOWN through a virtual uinput keyboard: sway fired the
+binding and the gain moved (54% -> 27%).  The Settings slider reach the shim
+(`/var/log/pactl.log`), but the launcher's save failed with ENOENT because
+`SystemCfg::load()` reads `/storage/.config/system/configs/system.cfg` and a
+missing file is an error - the gain applied but the UI reverted.  Fix: seed
+that file (and the archr-sway ExecStartPre now creates dirs + the empty file).
