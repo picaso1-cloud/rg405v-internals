@@ -568,3 +568,41 @@ for m in sc23xx_wlan_sdio panfrost pwm-fan; do $BB modprobe "$m"; done
 ```
 
 Image 42 MB -> 55 MB, uImage 16.7 MB -> 29.2 MB.
+
+### Handing over to the rootfs (switch_root)
+
+The initramfs hands over to the Armbian image on the card's p3 when the kernel
+command line has `root=`:
+
+```
+append console=tty0 console=ttyGS0,115200 loglevel=8 rdinit=/init \
+       root=/dev/mmcblk0p3 rootwait rw rotate=1
+```
+
+and `init` does, in order: feed the watchdogs, wait 10 s, load the Wi-Fi/GPU/
+fan modules (the WCN core must finish its firmware download first), copy
+busybox into the new root, `mount --move` dev/proc/sys/tmp/boot, then
+`switch_root`.
+
+**The trap that cost a boot cycle:** the watchdog feeder loop must not use
+`$BB sleep` (`/bin/busybox sleep`). The root change removes the initramfs, so
+that command stops existing, the PMIC watchdog stops being fed, and the board
+resets about a minute after the handover - with systemd fully up, which makes
+it look like a crash. Feeder loops that outlive the handover must use bare
+`sleep`: the initramfs has busybox's symlink, the rootfs has coreutils'.
+
+```
+( while :; do echo . > "$w" 2>/dev/null; sleep 1; done ) &
+```
+
+Other handover notes:
+
+- systemd's `serial-getty@ttyGS0` has `--autologin root` in base618's rootfs,
+  so the USB console gives a root shell with no password.
+- base618's rootfs runs `base618-firstboot.service` **once**, which extracts
+  the firmware from the eMMC, writes `initrd-fw.cpio.gz`, touches
+  `/boot/base618-fw.done` and then **powers the device off on purpose**. The
+  next boot skips it. `armbian-resize-filesystem.service` runs before it.
+- The rootfs's own `/lib/modules` is for `7.2.9-edge-sprd-ums512`; our modules
+  are loaded from the initramfs before the handover, so the rootfs does not
+  need them.
