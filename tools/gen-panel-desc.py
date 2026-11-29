@@ -63,7 +63,7 @@ def main():
             # so send the raw 0x05/0x13 sequence form instead.
             lines.append('"I seq=%02x"' % cmd)
 
-    print("\n".join('\t\t\t' + l for l in lines))
+    print(",\n".join('\t\t\t' + l for l in lines))
 
 
 if __name__ == "__main__":

@@ -180,3 +180,46 @@ boot chain at all.
   modules; for a self-contained test initramfs build them in
   (`PANFROST`, `USB_CONFIGFS`, `USB_CONFIGFS_ACM`, `USB_F_ACM`,
   `USB_LIBCOMPOSITE`).
+
+## Boot milestone (2026-11-29)
+
+Mainline **7.2.9 boots on the RG405V** from the SD card through the open SPL
+(see doc 21), with a USB CDC-ACM console and no eMMC modifications:
+
+```
+Linux 7.2.9-sprd-ums512+ aarch64
+model   Anbernic RG405V
+eMMC    /dev/mmcblk3 (74 partitions)   SD /dev/mmcblk0
+MemTotal 3,477,432 kB  (4 GiB memory node; ~0.5 GiB reserved)
+DRM     card0 (DPU), card1-DSI-1, renderD128 (Panfrost)
+input   sc27xx vibrator, gpio-keys gamepad/system
+```
+
+What it took, and the traps:
+
+- **Embedded initramfs is mandatory** (`CONFIG_INITRAMFS_SOURCE`): this U-Boot
+  does not hand the external `initrd` to the kernel, so an `initrd` entry in
+  extlinux silently boots with no init. Embed it and it works.
+- **uImage load/entry = `0x80080000`** (not `0x9a200000`) — match base618's
+  header. With the wrong address the kernel loads but never reaches init.
+- **After `dd`-ing a 4 GB card image to a 256 GB card**, run `sgdisk -e`; the
+  backup GPT stays at the image's end otherwise (`GPT: ... not at the end of
+  the disk`) and U-Boot can fail to find the partitions.
+- The console is the kernel's **g_serial** gadget (`0525:a4a7`), not the
+  configfs one the initramfs also sets up.
+
+### Panel: still open
+
+- The 4 GiB memory override works; DSI reports `connected 720x720` with the
+  rg-rotate panel description (hence the color mess).
+- Replacing only the `G`/`M` lines with the RG405V 480×640 values hangs the
+  kernel **before init** — with the full init sequence *and* with timings only,
+  and even with `panel-generic-dsi` built as an unloaded module. So it is the
+  480×640 mode/rate applied by the DSI/DPU, not the DCS init sequence.
+- Verified data: the stock DT and the **GammaOS dtbo** contain the same panel
+  (`lcd_d53e6ea8966_mipi_2lane_960X544`, 2 lanes, `phy-bit-clock 0x59d80`,
+  25.6 MHz, 480×640, init = `tools/rg405v-panel-description.txt`). Nothing is
+  missing from the vendor side.
+- Next: isolate `hs_rate` (368 M vs the working 551 M) vs the pixel clock
+  (25.6 vs 38.4 MHz) with the panel built in, one variable per boot; if the DPU
+  clock cannot produce 25.6 MHz, use a scaled timing at 38.4 MHz.

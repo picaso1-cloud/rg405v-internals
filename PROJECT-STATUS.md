@@ -578,3 +578,10 @@ systemctl {stop,start} emulationstation
   extlinux entry (our 1h10 kernel + USB-console initramfs + DTB). Slot B was
   dropped as the test path: the stock U-Boot has no A/B retry, while the SD
   chain self-heals (boot1, or no card → Android). Boot test pending.
+- **Linux boots on the RG405V (2026-11-29):** mainline 7.2.9 from SD via the
+  open SPL, USB CDC-ACM console, 4 GiB RAM, Panfrost render node, eMMC as
+  mmcblk3, SD mmcblk0. Embedded initramfs required (external initrd is not
+  passed by this U-Boot); uImage at 0x80080000. Panel still open: the 480x640
+  mode hangs the DSI/DPU before init even without the panel driver; GammaOS's
+  dtbo confirms the panel data we extracted. Cards/scripts in
+  `~/Andr36oid/rg405v-kernel/`.
