@@ -103,4 +103,12 @@ is only ~1.2 GB, so a tarball of it is cheap insurance; the original
 - `artifacts/arch-install.sh` — formats p3, extracts the tarball, applies the
   overlay, copies the joypad module and credentials, enables units.
 - `artifacts/arch-overlay/` — `/etc/fstab`, hostname, the network unit, and the
-  joypad bind unit.
+  joypad bind unit. It must contain **no `lib/` directory**: in Arch `/lib` is a
+  symlink to `usr/lib`, so `cp -a` of an overlay `lib/` fails with
+  "cannot overwrite non-directory". The joypad module is copied separately.
+
+Installed and verified offline (2026-11-29): 2.1 GB used, `systemd`, `pacman`,
+`iwctl` present, `/sbin/init -> usr/lib/systemd/systemd` (so `switch_root
+/newroot /sbin/init` works), joypad `.ko` under `/lib/modules/7.2.9+/extra/`,
+`/var/lib/iwd/Tenda_ED9470.psk` at mode 600, and `serial-getty@ttyGS0` +
+`getty@tty1` enabled.
