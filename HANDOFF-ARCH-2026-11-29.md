@@ -19,11 +19,11 @@ still the reference for the kernel/boot chain and the hardware bring-up
 | Touch / buttons / sticks | **working** (GT911 on i2c3, `gpio-keys-gamepad` 16 buttons, `rocknix-singleadc-joypad` → `js1`) |
 | Wi-Fi | **working on WPA2 only** (AP `Za`, DHCP `10.248.x`). WPA3/SAE is impossible with this driver. |
 | pacman | working (sandbox disabled; see §5) |
-| RetroArch | 1.22.2-6 + 10 libretro cores, running on the panel (ozone menu), audio routed |
-| **Launcher** | **GarlicUI** (GarlicOS's launcher, ported) — owns the DRM master and draws the menu |
-| Gamepad | **one** device now: `RG405V Joypad` = js0/event3, 17 buttons + 4 axes (DT change) |
-| RetroArch input | autoconfig profile written and confirmed (`configured in port 1/2`) |
-| sway/bemenu (Arch-R frontend) | **blocked**: libinput 1.32 has no gamepad capability, so wlroots never sees the pad |
+| RetroArch | 1.22.2-6 + 10 libretro cores; runs on the panel (kmsdrm, GPU-accelerated) |
+| **Launcher** | **GarlicUI** (GarlicOS's, ported) — running, owns the DRM master, draws the menu |
+| Gamepad | **one** device: `RG405V Joypad` (kernel) + a **bridge daemon** re-emitting it as uinput `RG405V Gamepad` in GarlicOS's button order (what GarlicUI expects) |
+| RetroArch input | udev driver + autoconfig `RG405V Gamepad.cfg` — confirmed `configured in port 1` |
+| sway/bemenu (Arch-R frontend) | **blocked**: libinput 1.32 has no gamepad capability, so wlroots never sees the pad (see `23-rg405v-garlicos-port.md` §4) |
 | ~~In flight~~ | the `pacman -Syu` finished; the system is **upgraded and rebooted** |
 | Audio | **done** — `S_*_P_CODEC` routes on, `alsactl store`d (`artifacts/rg405v-audio-routes.sh`) |
 
@@ -31,24 +31,63 @@ still the reference for the kernel/boot chain and the hardware bring-up
 
 ## 2. Where things stand (resume point)
 
-The device is **up and running**: Arch Linux ARM on the 480x640 panel, with
+The device boots to **GarlicUI** (GarlicOS's launcher, ported) on the panel,
+with RetroArch 1.22.2 + 10 cores installed as the emulator, audio routed, and
+the gamepad merged into one device that GarlicUI reads correctly.
 
-* the mainline 7.2.9+ kernel, DRM/panfrost, touch, buttons, sticks, Wi-Fi,
-* **GarlicUI** (GarlicOS's launcher) running as the frontend, owning the DRM
-  master and drawing the menu,
-* RetroArch 1.22.2 with 10 libretro cores installed (`/usr/lib/libretro`),
-  used as the emulator (GarlicUI launches `retroarch -L <core> <game>`),
-* audio routes applied and stored.
+**Services**: `rg405v-gamepad.service` (the input bridge) and
+`garlicui.service` (the launcher) are enabled; `retroarch.service` is
+disabled (GarlicUI spawns `retroarch -L <core> <game>` itself).
 
-**The open item is the DRM-master handover**: GarlicUI (SDL 1.2, kmsdrm) holds
-the master, so the RetroArch it spawns cannot take it. Intended split:
-GarlicUI on the fbdev (`SDL_VIDEODRIVER=fbcon`), RetroArch on kmsdrm. The
-fbcon path currently fails with *"Unable to open mouse"* — SDL 1.2's fbcon
-driver wants a mouse device and the board has none (a uinput mouse, or the
-touchscreen presented as one, would fix it).
+### The one blocker: the DRM-master handover
 
-Everything else in this file still applies, plus `23-rg405v-garlicos-port.md`
-for the GarlicOS reference, the gamepad DT change and the libinput finding.
+GarlicUI (SDL 1.2, kmsdrm) owns the DRM master. The RetroArch it spawns also
+needs kmsdrm — and **two kmsdrm clients contending for the master WEDGE the
+kernel** (that is what caused both hard reboots this session; the USB console
+and ssh both die, only a power cycle recovers).
+
+`/usr/local/lib/garlicui-handover.so` (an LD_PRELOAD shim) was written to
+drop the master before the exec and re-take it after the child exits — but
+**GarlicUI exits 255 immediately with the shim loaded**. Debug that, or
+patch GarlicUI's source instead:
+
+* the source now builds on the device (`/tmp/garlicui/src`; deps installed,
+  minimal SDL 1.2 headers in `/usr/local/include/sdl12`), and the two fixes it
+  needed are documented below,
+* so the clean fix is: in `retroarch.c:retroarch_run()`, drop the master and
+  quit the video subsystem before `process_run()`, re-init after.
+
+**Do not open `/dev/fb0` while a kmsdrm client holds the master** — that
+deadlocks the DRM core (the other crash).
+
+### What was added this session (all in `rg405v-kernel/artifacts`)
+
+| artifact | what |
+|---|---|
+| `rg405v-gamepad.c` + service | the input bridge: uinput `RG405V Gamepad` in GarlicOS's button order, d-pad as a hat, sticks rescaled to +/-32767 |
+| `rg405v-train.py` | the interactive button trainer (press when prompted, it records the raw code) |
+| `rg405v-audio-routes.sh` | the codec routing switches + `alsactl store` (audio is DONE) |
+| `garlicui-handover.c` | the DRM-master handover shim (compiles, needs debugging) |
+| `arch-overlay/.../garlicui.service`, `rg405v-gamepad.service`, `rg405v-console.service` | the boot frontend + the console mute |
+| `arch-overlay/root/.config/retroarch/autoconfig/RG405V Gamepad.cfg` | RetroArch profile for the bridge device |
+| `arch-overlay/etc/udev/rules.d/71-rg405v-joypad.rules`, `72-rg405v-hide-raw-js.rules` | the stable `/dev/input/joypad` symlink + hide the raw js node |
+
+### The verified physical mapping (from the trainer)
+
+| physical | code | libretro |
+|---|---|---|
+| A (bottom-right) | 0x134 | Y (west) |
+| B (top-right) | 0x131 | A (east) |
+| X (top-left) | 0x133 | X (north) |
+| Y (bottom-left) | 0x130 | B (south) |
+| SELECT 0x13a, START 0x13b, L1 0x136, R1 0x137, L2 0x138, R2 0x139 | | |
+| MODE (gpio 124) | 0x13c | GarlicUI's menu toggle |
+| d-pad | 0x220/221/222/223 | up/down/left/right |
+| left stick | ABS_X/Y | left stick (-1800..1800) |
+| right stick | ABS_RX/RY | right stick |
+
+**The sticks are not clickable on this model** — there is no L3/R3
+pressing them produces nothing (verified with the live logger).
 
 ## 3. Console access (use this, not ssh)
 
