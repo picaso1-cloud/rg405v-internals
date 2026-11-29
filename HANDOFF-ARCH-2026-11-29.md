@@ -479,3 +479,15 @@ codes: A->0x130, B->0x131, X->0x134, Y->0x133).
 installed) and connects on its own; the "Wi-Fi/UI drop until serial" boots
 were the hung-DTB boots.  archr-sway now Restart=always and the session
 unit creates the /storage config layout + seeds system.cfg.
+
+**A/Y root cause (final)**: sdl2-compat+SDL3 **ignores SDL_GAMECONTROLLERCONFIG
+entirely** and auto-maps the bridge as A=b1,B=b2,X=b4,Y=b5 (verified with a
+probe: same result with/without the env).  The bridge now emits printed
+X->0x133 (b4) and Y->0x134 (b5) so SDL's auto-map assigns them correctly,
+and the RA profile uses x_btn=4 / y_btn=5.  The bogus env line is gone.
+
+**GPU question**: Settings > System > GPU driver says "libmali" only because
+that is ArchR's RK3562 default stored in a setting - there is no gpu-switch
+script and no ARM blob on this system.  Rendering is Panfrost/Mesa throughout
+(RetroArch log: "GL Version: OpenGL ES 3.1 Mesa"; the launcher's SDL/EGL goes
+through the same driver).
