@@ -71,6 +71,28 @@ trigger **axes 2/5, 0..255** (GarlicOS convention, which GarlicUI's
 position (b=1, a=2, x=4, y=5, l2_axis=+2, r2_axis=+5) and sets GarlicOS
 hotkeys: **MODE+SELECT = RA menu, MODE+START = exit game to launcher**.
 
+### Frontends: GarlicUI (console mode) and ArchR launcher (sway) — both ported
+
+Two switchable frontends now, `Conflicts=` handles the DRM master:
+
+| | GarlicUI (`garlicui.service`) | ArchR launcher (`archr-sway.service`) |
+|---|---|---|
+| Display | direct kmsdrm; renders 640x480 and rotates into the 480x640 panel at flip (gui.c patch) | sway session, `output DSI-1 transform 90` rotates everything |
+| Games | writes /tmp/command, exits; `garlicui-run` loops `retroarch` (master free by design) | spawns `/usr/bin/runemu.sh` -> RetroArch as a **Wayland client** (compositor keeps the master) |
+| RetroArch rotation | `video_rotation = "1"` in retroarch.cfg | neutralized via `--appendconfig /usr/share/archr/rg405v-wayland.cfg` |
+| Launch chain status | verified end-to-end | launcher runs (first frame 169 ms, 5 system rows); game launch needs on-device test |
+
+ArchR port pieces (built **on-device**, rust 1.100): `/usr/local/bin/archr-launcher`
+(from `github.com/archr-linux/archr-launcher`, clone in `/root/archr-launcher`),
+themes at `/usr/share/archr-launcher/themes/default`, systems catalog
+`/usr/share/archr/systems.cfg` (only the 4 installed cores: sameboy, snes9x,
+pcsx_rearmed, mupen64plus_next; ROM paths point at `/media/Library/*`),
+`/usr/bin/runemu.sh` maps `--core=<name>` -> `/usr/lib/libretro/<name>_libretro.so`.
+Switch: `systemctl start archr-sway` (stops garlicui) / `systemctl start garlicui`
+(stops archr-sway).  If the picture is upside-down: flip sway's `transform 90`
+to `270` in `/etc/sway/rg405v` AND GarlicUI's rotation direction in gui.c,
+and RA `video_rotation` "1" -> "3".
+
 ### Launch-chain pieces (all deployed and committed)
 
 | piece | what |
