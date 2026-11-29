@@ -467,6 +467,70 @@ factory parameters" instead of failing the probe:
 	}
 ```
 
+### Touch: the GT911 never answers - and a hazard for the sticks
+
+What the stock RG405V DT actually says:
+
+```
+touchscreen@14 {
+	compatible = "goodix,gt9xx";
+	reg = <0x14>;
+	vdd-supply = <0x121>;              // = LDO_VDDLDO1 (a PMIC LDO, not a GPIO!)
+	vdd-voltage = <0x325aa0>;          // 3.3 V
+	reset-gpios = <0x67 0x91 0x00>;    // ap_gpio 145
+	irq-gpios   = <0x67 0x90 0x00>;    // ap_gpio 144
+	touchscreen-size-x = <0x1e0>;      // 480
+	touchscreen-size-y = <0x280>;      // 640
+	irq-flags = <0x02>;                // falling edge
+};
+```
+
+Two things were wrong in our DTB:
+
+1. **The supply.** The RG Rotate powers its touch from a fixed regulator on
+   `ap_gpio 16`. On the RG405V the touch runs from the **PMIC's LDO1** at
+   3.3 V (`&vddldo1`, `regulator-microvolts = <3300000>`). With the wrong
+   supply the chip is unpowered, so every I2C transfer is NACKed:
+   `Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -5`.
+
+   **Hazard:** `ap_gpio 16` on the RG405V is not the touch at all - the stock
+   joypad node has `adc-power-en-gpios = <0x67 0x10 0x01>` (ACTIVE_LOW). The
+   RG Rotate DTB drives it **high and always on**, which on the RG405V
+   *disables the analog-stick ADC*. That has to go before the sticks can work.
+
+2. **The I2C pins.** Our DTB had no pinmux for i2c3 at all - the RG
+   Rotate's U-Boot (which is the SD U-Boot on the card) muxes them, and that
+   is correct for the RG405V too, since both boards hang the touch off
+   i2c3. Adding the stock's unreferenced `SHARKL5PRO_SCL3`/`SDA3` (func4)
+   group on top **broke** the bus: the error changed from `-EIO` (NACK) to
+   `-ETIMEDOUT` (stuck). Do not add it.
+
+With LDO1 as the supply the chip still NACKs, so the touch is still open -
+but the supply, the size and the GPIO numbers are now the stock ones.
+
+### Sticks: the data is in the stock joypad node
+
+```
+joypad-name = "retrogame_joypad";
+button-adc-flat = <0x20>;
+abs_rx-p-tuning = <0x190>;
+abs_x-p-tuning = <0x190>;
+abs_rx-n-tuning = <0x190>;
+abs_x-n-tuning = <0x190>;
+adc-power-en-gpios = <ap_gpio 16 GPIO_ACTIVE_LOW>;
+```
+
+This is the `singleadc-joypad` layout (one ADC channel, button keys as
+thresholds). The driver is not in mainline; it lives in the ROCKNIX/JELOS/
+Knulli trees.
+
+### Fan
+
+The stock has `pwm-fan { pwms = <0x127 0x00 0x9c40>; }` - the same PWM
+controller as the backlight (`&pwm`, channel 2) but **channel 0**. The fan's
+power enable (`fan-power-en-gpios = <ap_gpio 139 GPIO_ACTIVE_LOW>`) sits on
+the vendor joypad node, so there is no mainline binding for it yet.
+
 ### Build traps (cost time, worth writing down)
 
 - `make O=build M=drivers/... modules` writes the module **into the source
