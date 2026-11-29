@@ -227,3 +227,40 @@ The default `00` (world) domain blocks 5 GHz, which shows up as
 [General]
 Country=MA
 ```
+
+### Offline package transfer (the fast path)
+
+The device's Wi-Fi is slow and flaky ("Operation too slow. Less than 1
+bytes/sec"), and the ALARM repo has moved well past the base image. Downloading
+a transaction twice is wasted time, so:
+
+1. On the device, get the exact download list without fetching:
+   `pacman -Syu --print --overwrite '*' > /tmp/upg.txt` (or `pacman -Sp <pkgs>`)
+2. Pull the `http://` lines off over the USB console.
+3. Fetch them on the laptop with `xargs -P 10 curl -O`.
+4. Copy into `p3:/var/cache/pacman/pkg` (`artifacts/seed-pkgcache.sh`).
+5. `pacman -Syu --overwrite '*'` on the device then installs entirely from cache.
+
+Two things that bite:
+
+- **`pacman -Sy` needs the download sandbox disabled** (see Landlock above), and
+  the mirror list must be reachable; `pacman -Sp/--print` still works with the
+  sandbox off.
+- `--overwrite '*'` is needed because the ALARM base image's package database
+  does not own files that exist on disk (`openssl-3: /usr/lib/libssl.so.3
+  exists in filesystem`).
+
+### The base image is older than the repo
+
+`retroarch` from the repo links `libssl.so.4`; the base image ships
+`libssl.so.3`, so it fails at exec:
+
+```
+/usr/bin/retroarch: error while loading shared libraries: libssl.so.4
+```
+
+The same applies to `wpa_supplicant` (which is why it was not a usable fallback
+for iwd). Any package installed from the rolling repo assumes the current
+libraries, so the base image has to be brought up to date with
+`pacman -Syu` (421 MB / 1.8 GB installed for this image) before anything
+GUI-related will run.
