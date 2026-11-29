@@ -57,6 +57,20 @@ exited 255 with EACCES on its first atomic modeset.
 Still true: **do not open `/dev/fb0` while a kmsdrm client holds the master**
 — that deadlocks the DRM core (the other crash).
 
+### Input (fixed after first on-device test)
+
+GarlicUI must open the **bridge** (`RG405V Gamepad`), not SDL index 0 —
+GarlicOS's SDL fork enumerates evdev directly and ignores udev joystick
+flags, so index 0 is the raw kernel joypad (no hat → d-pad dead).  Third
+build fix in `/tmp/garlicui/src/gui.c`: loop joysticks and open by name
+(fallback index 0).  The bridge now also converts L2/R2 keys to analog
+trigger **axes 2/5, 0..255** (GarlicOS convention, which GarlicUI's
+`LEFT/RIGHT_TRIGGER_AXIS` reads).  Face buttons pass through with OEM codes:
+0x130 = SOUTH (back), 0x131 = EAST (activate — the user-approved feel),
+0x133 NORTH, 0x134 WEST.  RetroArch profile (`RG405V Gamepad.cfg`) maps by
+position (b=1, a=2, x=4, y=5, l2_axis=+2, r2_axis=+5) and sets GarlicOS
+hotkeys: **MODE+SELECT = RA menu, MODE+START = exit game to launcher**.
+
 ### Launch-chain pieces (all deployed and committed)
 
 | piece | what |
