@@ -48,16 +48,29 @@ Things that must follow the kernel rather than the distro:
 
 ## The bootstrap problem: Wi-Fi before pacman
 
-The ALARM base tarball does not ship `wpa_supplicant`, and pacman needs the
-network — but the network needs Wi-Fi. Two ways out:
+The ALARM base tarball ships neither `wpa_supplicant` nor `iwd` (49,104 files,
+checked), and pacman needs the network — but the network needs Wi-Fi.
 
-1. **Offline package extraction** (chosen): download the aarch64 packages on the
-   laptop and untar them into the rootfs. `wpa_supplicant` depends on
-   `glibc, libdbus, libnl, openssl, pcsclite, readline`; the base system already
-   has most of those, so the bundle is small.
-2. USB-Ethernet gadget (`g_ether`) from the initramfs would give pacman a wire,
-   but it needs a kernel config change and an init change — more moving parts
-   than warranted for one package.
+**Chosen: extract `iwd` offline.** Checked both options by their real dependency
+trees:
+
+| bootstrap | pulls in |
+|---|---|
+| `wpa_supplicant` | `glibc, libdbus, libnl, openssl, pcsclite, readline` — and **pcsclite pulls polkit**, which is not in the base |
+| **`iwd` + `ell`** | `ell` needs only `glibc, libgcc`, both present |
+
+So the offline bundle is exactly two packages (`iwd 3.12-2`, `ell 0.83-1`),
+untarred straight into the rootfs. Nothing else is pre-installed, which also
+avoids a *partial upgrade*: pulling today's glibc or openssl from the rolling
+repo into an older base image is how these migrations break.
+
+iwd is also a fine long-term choice (it has `iwctl`, built-in auto-connect, and
+`/var/lib/iwd/<ssid>.psk`), so the installer pre-seeds the credential from the
+harvested wpa_supplicant config — the PSK goes on the card, never into git.
+
+Everything else (`alsa-utils`, `i2c-tools`, `evtest`, `retroarch`, cores) waits
+for `pacman`, because `alsa-utils` alone would drag in `perl`, `pciutils`,
+`fftw` and `libsamplerate`.
 
 After the keyring is initialised (`pacman-key --init && pacman-key --populate
 archlinuxarm`), normal `pacman -S` takes over.
