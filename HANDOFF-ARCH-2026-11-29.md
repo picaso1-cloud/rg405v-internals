@@ -31,34 +31,48 @@ still the reference for the kernel/boot chain and the hardware bring-up
 
 ## 2. Where things stand (resume point)
 
-The device boots to **GarlicUI** (GarlicOS's launcher, ported) on the panel,
-with RetroArch 1.22.2 + 10 cores installed as the emulator, audio routed, and
-the gamepad merged into one device that GarlicUI reads correctly.
+**The launcher → emulator chain is COMPLETE and verified.**  The device boots
+to **GarlicUI** (GarlicOS's launcher), and activating a game in the library
+runs RetroArch on the panel and brings the launcher back afterwards.
 
 **Services**: `rg405v-gamepad.service` (the input bridge) and
-`garlicui.service` (the launcher) are enabled; `retroarch.service` is
-disabled (GarlicUI spawns `retroarch -L <core> <game>` itself).
+`garlicui.service` (now `ExecStart=/usr/local/bin/garlicui-run`, the
+GarlicOS-style bootstrap loop) are enabled; `retroarch.service` is disabled.
 
-### The one blocker: the DRM-master handover
+### How the launch chain works (the DRM-master "handover" SOLVED by design)
 
-GarlicUI (SDL 1.2, kmsdrm) owns the DRM master. The RetroArch it spawns also
-needs kmsdrm — and **two kmsdrm clients contending for the master WEDGE the
-kernel** (that is what caused both hard reboots this session; the USB console
-and ssh both die, only a power cycle recovers).
+GarlicUI never spawns RetroArch.  On game activation it writes the command
+line to `/tmp/command`, calls `SDL_Quit()` — releasing the DRM master
+cleanly — and exits.  `garlicui-run` then runs the command and loops back
+into `garlicui`.  **Only one kmsdrm client ever exists at a time**, which is
+what keeps the kernel from wedging.  Verified end-to-end: launcher → RA runs
+`dmg-acid2.gb` (sameboy, GPU-accelerated, audio + gamepad OK) → RA killed →
+launcher returns.
 
-`/usr/local/lib/garlicui-handover.so` (an LD_PRELOAD shim) was written to
-drop the master before the exec and re-take it after the child exits — but
-**GarlicUI exits 255 immediately with the shim loaded**. Debug that, or
-patch GarlicUI's source instead:
+The old LD_PRELOAD handover shim is **obsolete** (`artifacts/garlicui-handover.c`
+records why): the DRM core grants master to the *first* opener of the card,
+so the shim's early constructor open stole the master from SDL and GarlicUI
+exited 255 with EACCES on its first atomic modeset.
 
-* the source now builds on the device (`/tmp/garlicui/src`; deps installed,
-  minimal SDL 1.2 headers in `/usr/local/include/sdl12`), and the two fixes it
-  needed are documented below,
-* so the clean fix is: in `retroarch.c:retroarch_run()`, drop the master and
-  quit the video subsystem before `process_run()`, re-init after.
+Still true: **do not open `/dev/fb0` while a kmsdrm client holds the master**
+— that deadlocks the DRM core (the other crash).
 
-**Do not open `/dev/fb0` while a kmsdrm client holds the master** — that
-deadlocks the DRM core (the other crash).
+### Launch-chain pieces (all deployed and committed)
+
+| piece | what |
+|---|---|
+| `/usr/local/bin/garlicui-run` | the bootstrap loop (also in `arch-overlay`) |
+| `/root/.config/retroarch/cores` → `/usr/lib/libretro` | GarlicUI builds core paths from there |
+| `/root/.config/retroarch/retroarch.cfg` | copy of `/etc/retroarch/retroarch.cfg` with `audio_driver="alsa"`, `audio_device="default"` — RA aborts on content launch if it falls back to Pulse; without this file RA used pure defaults |
+| `/media/Library/Game Boy{, Color}/config.xml` | `<Run>sameboy</Run>` (was gambatte; only 4 cores are installed: sameboy, snes9x, pcsx_rearmed, mupen64plus_next) |
+| `/media/Library/Game Boy/dmg-acid2.gb` | free test ROM (GB acid2 test — renders a face if CPU/PPU correct) |
+| `/etc/sysctl.d/99-rg405v-sysrq.conf` | `kernel.sysrq=1` so GarlicUI's menu shutdown (sysrq `o`) works |
+
+**Caveats**: `video_driver="sdl2"` in the RA config is what works on this
+panel today (SDL2 → kmsdrm → GL on panfrost); "Game Boy" is the only folder
+with a matching core + ROM so far — other platforms need their cores
+installed or their `config.xml` `<Run>` set to one of the 4 cores we have.
+Quitting a game back to the launcher: RA menu (START) → Quit RetroArch.
 
 ### What was added this session (all in `rg405v-kernel/artifacts`)
 
