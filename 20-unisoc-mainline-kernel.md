@@ -249,3 +249,91 @@ What it took, and the traps:
 
 Next: boot the Armbian rootfs on p3 (with the firmware extracted) to get Wi-Fi,
 then fix touch via DTB GPIOs, then the panel.
+
+### 2026-11-29 — Wi-Fi firmware extracted; panel bisect prepared
+
+**Firmware (off the unit's own eMMC, magic-verified, on the card):**
+
+Android by-name map (`recon/20261108/partitions.txt`) -> Linux index on
+`/dev/mmcblk3`: `wcnmodem_a`=p21, `l_agdsp_a`=p32, `pm_sys_a`=p36.
+
+| File | Size | Magic | Source |
+|---|---|---|---|
+| `wcnmodem.bin` | 947200 B | `a00a1a00` | first 947200 B of `wcnmodem_a` |
+| `agdsp.bin` | 5 MiB | `SharkL5_AUDCP_` | first 5 MiB of `l_agdsp_a` |
+| `pm_sys.bin` | 1 MiB | `dff80cd0` | first 1 MiB of `pm_sys_a` |
+
+Now on the card: p3 `/lib/firmware/updates/{wcnmodem,agdsp}.bin` +
+`/lib/firmware/sprd/pm_sys.bin`, and p2 `/boot/fw/`. Host copies in
+`rg405v-kernel/artifacts/firmware/` (md5 `5c3d39b8a33628a2daff60328e0dbdb2`
+for wcnmodem).
+
+**How the Wi-Fi stack fits together (read from the source):**
+
+- `CONFIG_UNISOC_WCN_BSP=y` — the WCN/Marlin3 core is **built in** and probes
+  at ~5.4 s, i.e. *before* `/init`. `btwifi_download_firmware()`
+  (`sprdwcn/platform/wcn_boot.c:957`) does
+  `firmware_request_nowarn(&fw, "wcnmodem.bin")` and there is **no second
+  attempt** — so `wcnmodem.bin` must exist in the initramfs at boot time.
+- The Wi-Fi MAC is `drivers/net/wireless/unisoc` = **`sc23xx_wlan`** +
+  `sc23xx_wlan_sdio` (`CONFIG_SC23XX_{CORE,SDIO}=m`). base618's rootfs ships
+  those two as modules, built for kernel `7.2.9-edge-sprd-ums512` -> vermagic
+  mismatch with our kernel, so they must be rebuilt from our tree.
+- base618's rootfs hook `/etc/initramfs-tools/hooks/sprd-firmware` copies
+  **only** `agdsp.bin` into the initramfs and says explicitly: do NOT put
+  `wcnmodem.bin` there ("reachable firmware makes the WCN core commit to a
+  full bring-up in the initramfs, which wedges udev until /init panics").
+  That warning is about *their* udev-based initramfs; ours has no udev.
+
+**base618's own boot recipe** (from their card image, `artifacts/base618/`):
+
+```
+kernel /Image.uimg        # their kernel, CONFIG_INITRAMFS_SOURCE=""
+initrd /initrd-fw.cpio.gz # 7-entry firmware OVERLAY cpio (no /init)
+fdt   /dtb/base618/ums512-rg-rotate.dtb
+append root=PARTUUID=19236d76-200c-41bc-b6bd-b1e01ac0e517 rootwait ro
+```
+
+Their p3 rootfs is an Armbian (systemd + NetworkManager + ssh) with 424
+modules. Their `rotate-extract-firmware` script is the recipe we used above.
+
+### Panel bisect (2026-11-29)
+
+Working vs. failing configurations, reduced:
+
+| | working | failing |
+|---|---|---|
+| mode | 720x720, h=720,46,2,52 v=720,30,2,25 | 480x640, h=480,60,42,60 v=640,10,4,10 |
+| pixel clock | 38.4 MHz | 25.6 MHz |
+| `hs_rate` | 551488000 | 368000000 |
+| init cmds | Rotate's (144) | stock (40) |
+
+Three DTB-only probes now on the card, each changing ONE thing vs. the
+working `ums512-rg405v-mem.dtb` (same kernel, same init sequence, same
+`hs_rate`):
+
+- `ums512-rg405v-res.dtb` — 480x640 **active**, 38.4 MHz, Rotate-style
+  blanking (h=480,197,2,249 v=640,26,2,22), 59.97 Hz
+- `ums512-rg405v-vbl.dtb` — 720x720 but the RG405V's vertical blanking
+  (v=720,10,4,10)
+- `ums512-rg405v-hres.dtb` — 480-wide horizontal, Rotate vertical/resolution
+
+Build method (no kernel rebuild needed):
+`cpp -nostdinc -I include/ -I arch/arm64/boot/dts/ -I arch/arm64/boot/dts/sprd/ -undef -D__DTS__ -x assembler-with-cpp <dts> | dtc -I dts -O dtb` —
+verified **byte-identical** to the `make dtbs` output for `mem.dtb`.
+
+### Where the working Android display driver lives
+
+Not in `GammaOSNextDistribution-14` (that is AOSP/GSI source, no kernel) but
+in **`TheGammaSqueeze/kernel_ums512_5.4`** — the T618 Android BSP kernel:
+
+```
+drivers/gpu/drm/sprd/sprd_dpu.c, sprd_dsi.c, sprd_dsi_panel.c
+drivers/gpu/drm/sprd/dphy/pll/megacores_sharkl5.c   # DSI PHY PLL
+drivers/gpu/drm/sprd/dpu/dpu_lite_r6p0.c           # ums512 DPU
+drivers/gpu/drm/sprd/dsi/core/dsi_ctrl_r1p0.c      # DSI controller
+arch/arm64/boot/dts/sprd/lcd/*.dtsi                # vendor panel nodes
+```
+
+This is the ground truth to diff mainline's port against. (That tree is the
+RG Rotate variant - 720x1440 panels - not the RG405V's 480x640 one.)
