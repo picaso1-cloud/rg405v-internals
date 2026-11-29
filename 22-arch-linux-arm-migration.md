@@ -98,6 +98,34 @@ key, the joypad `.ko`) and the 352-package dpkg selection list. p3's used data
 is only ~1.2 GB, so a tarball of it is cheap insurance; the original
 `base618-card.img` can recreate the Armbian rootfs if needed.
 
+## First boot on Arch: what the journal said
+
+The first Arch boot **succeeded**; the journal (read straight off the card)
+shows:
+
+```
+Reached target Multi-User System        Reached target Graphical Interface
+Reached target SSH Access Available     Started Serial Getty on ttyGS0
+Started Getty on tty1                   Startup finished in 1min 18s
+systemd-resolved: Using degraded feature set UDP ... for DNS server 192.168.1.1
+```
+
+iwd associated from the seeded PSK and networkd applied the static address
+without any interaction. The only reason the system went away was
+`logind: Power key pressed short -> Powering off` — a stray button press, which
+is exactly the failure mode that has cost this project several boot cycles.
+Fixed with `HandlePowerKey=ignore` + `HandlePowerKeyLongPress=poweroff`.
+
+Two more things the first boot exposed, now handled in the overlay:
+
+- **The panel needs a backlight write.** Nothing in Arch sets it, so the
+  screen stays black; `arch-setup.sh` writes `brightness` for every
+  `/sys/class/backlight/*/`.
+- `Goodix-TS 3-0014: Direct firmware load for goodix_927_cfg.bin failed with
+  error -2` — the GT911 driver wants a config blob that does not exist on this
+  board. It is harmless (the chip's own config was read successfully and touch
+  works), but it is expected noise.
+
 ## Files
 
 - `artifacts/arch-install.sh` — formats p3, extracts the tarball, applies the
