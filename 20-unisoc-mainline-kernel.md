@@ -337,3 +337,83 @@ arch/arm64/boot/dts/sprd/lcd/*.dtsi                # vendor panel nodes
 
 This is the ground truth to diff mainline's port against. (That tree is the
 RG Rotate variant - 720x1440 panels - not the RG405V's 480x640 one.)
+
+### 2026-11-29 — Panel bisect: the RG405V runs at 480x640 on mainline
+
+All of these are **DTB-only** changes. The initramfs mounts the boot card
+read-write at `/boot`, so a test DTB is uploaded over the USB console
+(gzip+base64), `extlinux.conf`'s default is rewritten and the board is
+rebooted - no card round-trip needed (`tools/swap.py`).
+
+| DTB | mode | clock | hs_rate | init | result |
+|---|---|---|---|---|---|
+| `mem` (baseline) | 720x720 | 38400 | 551488000 | Rotate | BOOT |
+| `vbl` | 720x720, vertical -> 10,4,10 | 38400 | 551488000 | Rotate | BOOT |
+| `res` | 480x640 h197,2,249 v26,2,22 | 38400 | 551488000 | Rotate | BOOT |
+| `hs42` | `mem` but hsync_len 2 -> 42 | 38400 | 551488000 | Rotate | BOOT |
+| `resstock` | `res` + the **stock** init cmds | 38400 | 551488000 | stock | **BOOT + VISUALS** |
+| `j25` | `resstock` but clock 25600 | 25600 | 551488000 | stock | BOOT, **no picture** |
+| `k368` | `resstock` but hs_rate 368M | 38400 | 368000000 | stock | BOOT + visuals |
+| `lhs42` | `resstock` but hsync_len 42 | 38400 | 551488000 | stock | BOOT + visuals |
+| `mv664` | `resstock` but vertical 10,4,10 | 38400 | 551488000 | stock | BOOT |
+| `stock` / `p38` / `panel` (originals) | 480x640, stock porches | 25600 / 38400 | 368M / 551M | stock / none | **HANG** |
+
+Conclusions:
+
+- The panel's native **480x640 works** on mainline - the hang was never about
+  the resolution.
+- Every single variable (pixel clock, `hs_rate`, `hsync_len`, vertical
+  blanking, init sequence) is individually fine; the original hang needs a
+  **combination** of them. Parked; resume by bisecting combinations.
+- **Separate bug:** at 25.6 MHz the kernel boots but the panel shows nothing.
+  `sprd_dpu.c` hardcodes `clk_set_rate(ctx->dpi_clk, 38400000)` in the DPU
+  probe, so the DPU pixel clock does not follow the mode. Fix: set it from
+  `mode->clock * 1000` in the mode-set path.
+- The DPU already supports hardware layer rotation
+  (`BIT_DPU_LAY_ROTATION_{0,90,180,270}`, driven by
+  `drm_plane_state->rotation`), so the landscape flip is reachable; `rotate=N`
+  in the kernel cmdline turns the console text.
+
+### Touch: wrong I2C bus
+
+The stock RG405V DT hangs the GT911 off **`i2c@700000` = `&i2c4`**; our DTB
+(derived from the RG Rotate) had it on `&i2c3`, so the driver never probed -
+there was no Goodix message in dmesg at all. The panel is 480x640, not
+720x720, and the stock node has no `touchscreen-inverted-{x,y}`.
+
+```
+&i2c4 {
+	status = "okay";
+	clock-frequency = <400000>;
+	touchscreen@14 {
+		compatible = "goodix,gt911";
+		reg = <0x14>;
+		irq-gpios = <&ap_gpio 144 GPIO_ACTIVE_HIGH>;
+		reset-gpios = <&ap_gpio 145 GPIO_ACTIVE_HIGH>;
+		touchscreen-size-x = <480>;
+		touchscreen-size-y = <640>;
+	};
+};
+```
+
+The GPIO controller was right after all: the stock's `gpio@32070000` is our
+`ap_gpio: gpio@70000` (the Android DT uses absolute soc addresses).
+
+### Wi-Fi kernel
+
+New initramfs carries the Unisoc firmware **and** the modules:
+
+- `/lib/firmware/updates/wcnmodem.bin`, `/lib/firmware/updates/agdsp.bin`,
+  `/lib/firmware/sprd/pm_sys.bin`
+- `/lib/modules/7.2.9+/`: `cfg80211.ko`, `sc23xx_wlan.ko`,
+  `sc23xx_wlan_sdio.ko`, `panfrost.ko`, `pwm-fan.ko`, `gpu-sched.ko`,
+  `drm_shmem_helper.ko`
+
+`init` now loads them 10 s after start (the built-in WCN core needs that long
+to download the firmware and bring the chip up):
+
+```sh
+for m in sc23xx_wlan_sdio panfrost pwm-fan; do $BB modprobe "$m"; done
+```
+
+Image 42 MB -> 55 MB, uImage 16.7 MB -> 29.2 MB.
