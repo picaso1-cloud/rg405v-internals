@@ -459,3 +459,23 @@ binding and the gain moved (54% -> 27%).  The Settings slider reach the shim
 `SystemCfg::load()` reads `/storage/.config/system/configs/system.cfg` and a
 missing file is an error - the gain applied but the UI reverted.  Fix: seed
 that file (and the archr-sway ExecStartPre now creates dirs + the empty file).
+
+**Volume keys (root-caused)**: the kernel emitted KEY_VOLUMEUP/DOWN/POWER all
+from ONE gpio-keys device, so udev tagged it `power-switch` and logind took an
+exclusive evdev grab on the whole thing (power key handled by logind, volume
+keys swallowed).  Fix in the DT: the volume keys moved to their own
+`gpio-keys-volume` node (event3) - verified in sway as a keyboard, untouched
+by logind.  The fan trips are NOT in this dts (parked: they hang the device
+when the first PWM write hits while the SoC is already >55 degrees).
+
+**A/Y still reversed (root-caused)**: the `Environment=SDL_GAMECONTROLLERCONFIG=
+...` line in archr-sway.service contained spaces, so systemd silently dropped
+it ("Invalid environment assignment") and the launcher ran with NO controller
+mapping.  The assignment is quoted now and verified present in the launcher's
+environ.  SDL mapping: a:b1 b:b2 x:b5 y:b4 (bridge already emits label-correct
+codes: A->0x130, B->0x131, X->0x134, Y->0x133).
+
+**Boot robustness**: Wi-Fi is systemd-networkd (NetworkManager is not even
+installed) and connects on its own; the "Wi-Fi/UI drop until serial" boots
+were the hung-DTB boots.  archr-sway now Restart=always and the session
+unit creates the /storage config layout + seeds system.cfg.

@@ -196,7 +196,7 @@
 	sys_keys: gpio-keys-system {
 		compatible = "gpio-keys";
 		pinctrl-names = "default";
-		pinctrl-0 = <&hall_pin_func &hall_pin_misc &volup_pin_func &volup_pin_misc>;
+		pinctrl-0 = <&hall_pin_func &hall_pin_misc>;
 
 		sw-hall {
 			label = "Hall Swivel";
@@ -216,6 +216,23 @@
 			 */
 			wakeup-event-action = <EV_ACT_DEASSERTED>;
 		};
+		key-power {
+			label = "Power Key";
+			linux,code = <KEY_POWER>;
+			gpios = <&pmic_eic 1 GPIO_ACTIVE_LOW>;
+			debounce-interval = <2>;
+			wakeup-source;
+		};
+	};
+
+	/* The volume keys get their own device: udev tags any input device
+	 * carrying KEY_POWER as "power-switch" and logind then grabs that
+	 * device exclusively - which would swallow the volume keys. */
+	vol_keys: gpio-keys-volume {
+		compatible = "gpio-keys";
+		pinctrl-names = "default";
+		pinctrl-0 = <&volup_pin_func &volup_pin_misc>;
+
 		key-volumedown {
 			label = "Volume Down Key";
 			linux,code = <KEY_VOLUMEDOWN>;
@@ -227,13 +244,6 @@
 			linux,code = <KEY_VOLUMEUP>;
 			gpios = <&ap_gpio 30 GPIO_ACTIVE_LOW>;
 			debounce-interval = <2>;
-		};
-		key-power {
-			label = "Power Key";
-			linux,code = <KEY_POWER>;
-			gpios = <&pmic_eic 1 GPIO_ACTIVE_LOW>;
-			debounce-interval = <2>;
-			wakeup-source;
 		};
 	};
 
@@ -709,56 +719,11 @@
 	};
 };
 
-/ {
-	/* The cooling fan: 25 kHz PWM on the AON PWM ch0 (stock wiring), with
-	 * thermal trips ramping it automatically.  Must NOT be nested under
-	 * the pwm node - children of a pwm device are never populated as
-	 * platform devices. */
-	fan0: pwm-fan {
-		compatible = "pwm-fan";
+&pwm {
+	pwm-fan {
 		pwms = <&pwm 0 40000>;
-		cooling-levels = <0 128 255>;
-	};
-};
-
-&{/soc/thermal-zones/ank0-thermal} {
-	trips {
-		fan_on: trip-fan-on {
-			temperature = <55000>;
-			hysteresis = <8000>;
-			type = "active";
-		};
-		fan_max: trip-fan-max {
-			temperature = <63000>;
-			hysteresis = <5000>;
-			type = "active";
-		};
-	};
-	cooling-maps {
-		map-fan-on {
-			trip = <&fan_on>;
-			cooling-device = <&fan0 1 1>;
-		};
-		map-fan-max {
-			trip = <&fan_max>;
-			cooling-device = <&fan0 2 2>;
-		};
-	};
-};
-
-&{/soc/thermal-zones/gpu-thermal} {
-	trips {
-		gfan_on: trip-gpu-fan-on {
-			temperature = <58000>;
-			hysteresis = <8000>;
-			type = "active";
-		};
-	};
-	cooling-maps {
-		map-gfan {
-			trip = <&gfan_on>;
-			cooling-device = <&fan0 1 2>;
-		};
+		compatible = "pwm-fan";
+		pwm-names = "fan";
 	};
 };
 
