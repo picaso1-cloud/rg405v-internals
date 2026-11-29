@@ -710,3 +710,29 @@ are archived under `recon/`:
 The vendor `sc2355_sdio_wlan.ko` confirms the Wi-Fi board-config protocol the
 mainline driver implements: `CMD_DOWNLOAD_INI`, four sections, and
 `SPRD_CMD_STATUS_INI_INDEX_ERROR` for a bad index.
+
+### Do NOT run `make olddefconfig` in this tree
+
+`make O=build olddefconfig` **silently deletes** `CONFIG_ARCH_SPRD`,
+`CONFIG_DRM_SPRD`, `CONFIG_DRM_PANEL_GENERIC_DSI`, `CONFIG_PANFROST`,
+`CONFIG_INPUT_TOUCHSCREEN_GOODIX` and `CONFIG_IIO_ADC_SPRD` from `.config`.
+No warning, and `make` then happily builds a kernel with **no display, no GPU
+and no touch** (the Image shrinks from 54,675,968 to 51,829,248 bytes, which is
+the easy tell).
+
+The symbols are legitimate: `arch/arm64/Kconfig.platforms` defines
+`config ARCH_SPRD`, and `drivers/gpu/drm/Makefile` has
+`obj-$(CONFIG_DRM_SPRD) += sprd/`. `olddefconfig` still drops them, and even
+`allnoconfig` in a scratch dir does not list `ARCH_SPRD` at all — so this tree's
+Kconfig database does not expose them to `conf`, while `syncconfig` (what
+`make Image` runs) leaves them alone.
+
+**Rule:** copy the saved config over `build/.config`, adjust with
+`scripts/config`, then build directly. Never `olddefconfig`. Verify afterwards:
+
+```sh
+grep -E '^CONFIG_(ARCH_SPRD|DRM_SPRD|CRYPTO_USER_API_HASH)=' build/include/config/auto.conf
+ls -l build/arch/arm64/boot/Image      # expect ~54,675,968 bytes
+```
+
+The known-good config is kept as `artifacts/configs/base618.config.verified`.
