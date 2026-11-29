@@ -709,11 +709,56 @@
 	};
 };
 
-&pwm {
-	pwm-fan {
-		pwms = <&pwm 0 40000>;
+/ {
+	/* The cooling fan: 25 kHz PWM on the AON PWM ch0 (stock wiring), with
+	 * thermal trips ramping it automatically.  Must NOT be nested under
+	 * the pwm node - children of a pwm device are never populated as
+	 * platform devices. */
+	fan0: pwm-fan {
 		compatible = "pwm-fan";
-		pwm-names = "fan";
+		pwms = <&pwm 0 40000>;
+		cooling-levels = <0 128 255>;
+	};
+};
+
+&{/soc/thermal-zones/ank0-thermal} {
+	trips {
+		fan_on: trip-fan-on {
+			temperature = <55000>;
+			hysteresis = <8000>;
+			type = "active";
+		};
+		fan_max: trip-fan-max {
+			temperature = <63000>;
+			hysteresis = <5000>;
+			type = "active";
+		};
+	};
+	cooling-maps {
+		map-fan-on {
+			trip = <&fan_on>;
+			cooling-device = <&fan0 1 1>;
+		};
+		map-fan-max {
+			trip = <&fan_max>;
+			cooling-device = <&fan0 2 2>;
+		};
+	};
+};
+
+&{/soc/thermal-zones/gpu-thermal} {
+	trips {
+		gfan_on: trip-gpu-fan-on {
+			temperature = <58000>;
+			hysteresis = <8000>;
+			type = "active";
+		};
+	};
+	cooling-maps {
+		map-gfan {
+			trip = <&gfan_on>;
+			cooling-device = <&fan0 1 2>;
+		};
 	};
 };
 

@@ -401,3 +401,41 @@ Everything written to the card is reversible, and Android was never touched.
 6. **World regdomain blocks 5 GHz** — `regulatory.db` in the rootfs +
    `Country=MA` in `iwd/main.conf`.
 ```
+
+## 2026-11-29 (late): fan, reboot, and open boot items
+
+**Fan root cause**: the fan PWM is `pwm@260000` (= physical 0x32260000, the
+stock AON PWM; the bus translates addresses), but the `pwm-fan` node was
+NESTED under the pwm controller in touch.dts - children of a pwm device are
+never populated as platform devices, so the fan driver sat deferred.  Fixed
+in `ums512-rg405v-touch.dts`: pwm-fan moved to root (`fan0`, levels 0/128/255)
+plus active trips on ank0-thermal (55 °C -> half, 63 °C -> full) and
+gpu-thermal (58 °C).  DTB rebuilt from `/proc/config.gz` (the tree had no
+.config) and deployed to `/boot/dtb/rg405v/ums512-rg405v-touch.dtb` (the
+extlinux-booted DTB - its model string still says "mem test", ignore that).
+NOT YET VERIFIED: the device hung mid-deploy (see below).  After reboot
+check `/sys/class/hwmon/*pwmfan*`, then `echo 255 > .../pwm1` spin test; if
+silent, assert the fan rail: AON gpio 139 (chip base 640 -> line 139,
+stock flags active-low) via sysfs/gpiod.
+
+**Reboot/shutdown**: no PSCI reset, no syscon-reboot, sprd_wdt has no
+restart handler -> `reboot` halts forever (hard power-off required).
+Poweroff is fine (CONFIG_POWER_RESET_SC27XX=y, MFD cell auto-binds).
+Fix staged: `system.conf.d/rg405v-watchdog.conf` (RebootWatchdogSec=20s ->
+systemd lets the built-in watchdog reset the SoC during reboot).
+Device must be hard power-cycled once to proceed.
+
+**Boot UI**: archr-sway was started but never ENABLED - that is why no UI
+loads at boot.  Staged: `systemctl enable archr-sway`.
+
+**Wi-Fi**: bring-up path not yet identified (works only after manual steps
+from the console).  Investigate on next boot: lsmod wcn/uwe5622, nmcli dev
+status, dmesg | grep -i wcn, then add modules-load.d / service.
+
+**Buttons (staged, not deployed)**: bridge permutation now maps printed
+labels -> merged slots (A->0x130 south, B->0x131 east, X->0x134 west,
+Y->0x133 north); RA profile roles a=1/b=2/x=5/y=4; SDL_GAMECONTROLLERCONFIG
+default mapping in archr-sway.service gives the launcher sticks + d-pad;
+sway bindsyms drive "DAC Gain" for the volume keys; /usr/bin/setsettings.sh
+shim applies volume/brightness and logs unknown calls to
+/var/log/setsettings.log.
