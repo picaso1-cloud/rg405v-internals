@@ -374,17 +374,35 @@ Conclusions:
   `drm_plane_state->rotation`), so the landscape flip is reachable; `rotate=N`
   in the kernel cmdline turns the console text.
 
-### Touch: wrong I2C bus
+### Touch: the I2C pins were never muxed
 
-The stock RG405V DT hangs the GT911 off **`i2c@700000` = `&i2c4`**; our DTB
-(derived from the RG Rotate) had it on `&i2c3`, so the driver never probed -
-there was no Goodix message in dmesg at all. The panel is 480x640, not
-720x720, and the stock node has no `touchscreen-inverted-{x,y}`.
+The GT911 **is** on `i2c@600000` = `&i2c3` (i2c4 = `i2c@700000` is the
+AW32257 charger bus). The RG Rotate-derived DTB had the right bus but the
+wrong size, and - the real bug - **no pinmux at all** for i2c3.
+
+The stock RG405V DT defines the touch's pins:
 
 ```
-&i2c4 {
+scl3 { pins = "SHARKL5PRO_SCL3"; function = "func4"; };
+sda3 { pins = "SHARKL5PRO_SDA3"; function = "func4"; };
+```
+
+but **never references those groups** - Android's bootloader had already
+muxed them. Mainline has to do it itself, or every I2C transfer on the bus
+fails with `-EIO`:
+
+```
+Goodix-TS 4-0014: Error reading 1 bytes from 0x8140: -5
+Goodix-TS 4-0014: I2C communication failure: -5
+Goodix-TS 4-0014: probe with driver Goodix-TS failed with error -5
+```
+
+```
+&i2c3 {
 	status = "okay";
 	clock-frequency = <400000>;
+	pinctrl-names = "default";
+	pinctrl-0 = <&i2c3_pin_func &i2c3_pin_misc>;
 	touchscreen@14 {
 		compatible = "goodix,gt911";
 		reg = <0x14>;
@@ -396,8 +414,77 @@ there was no Goodix message in dmesg at all. The panel is 480x640, not
 };
 ```
 
+with
+
+```
+i2c3_pin_func: i2c3-pin-func {
+	pins = "UMS512_SCL3", "UMS512_SDA3";
+	function = "func4";
+};
+i2c3_pin_misc: i2c3-pin-misc {
+	pins = "UMS512_SCL3_MISC", "UMS512_SDA3_MISC";
+	bias-pull-up = <4700>;
+};
+```
+
 The GPIO controller was right after all: the stock's `gpio@32070000` is our
 `ap_gpio: gpio@70000` (the Android DT uses absolute soc addresses).
+
+### Wi-Fi: the WCN firmware loads, the board config does not exist
+
+With `wcnmodem.bin` in the initramfs the WCN core comes up correctly:
+
+```
+WCN BASEbtwf firmware name:/lib/firmware/wcnmodem.bin
+WCN BASEmarlin btwifi_download_firmware successfully!
+WCN BASEmarlin: chipid=2355b001
+WCN BASEthen marlin download finished and run ok
+```
+
+and the SC23xx MAC's version handshake succeeds. The probe then dies on
+`sc23xx_load_hw_param()`:
+
+```
+sc23xx-wlan-sdio sprd-marlin3:wlan: Direct firmware load for
+    sprd/wifi_board_config.ini failed with error -2
+sc23xx-wlan-sdio sprd-marlin3:wlan: failed to download config: -2
+sc23xx-wlan-sdio sprd-marlin3:wlan: probe with driver sc23xx-wlan-sdio failed with error -2
+```
+
+`wifi_board_config.ini` lives in the Android `/vendor` partition - inside the
+`super` dynamic partition, so a mainline system cannot read it. **It is not
+required**: base618's `sc23xx_wlan.ko` contains no reference to any `.ini`,
+`board_config` or `sprd/` firmware path at all, and their Wi-Fi works. So
+`sc23xx_load_hw_param()` now treats a missing file as "use the chip's own
+factory parameters" instead of failing the probe:
+
+```c
+	if (ret == -ENOENT) {
+		wiphy_warn(sdev->wiphy,
+			   "no board config %s, using chip defaults\n", fw_name);
+		kfree(conf);
+		return 0;
+	}
+```
+
+### Build traps (cost time, worth writing down)
+
+- `make O=build M=drivers/... modules` writes the module **into the source
+  tree**, not into `build/`. The `build/` copy stays stale and the in-tree
+  `.ko` is the one that has your change. Use the normal `make O=build modules`
+  path, or copy the in-tree result deliberately.
+- `make O=build dtbs` cannot run while another `make O=build ...` runs in the
+  same build dir. Building a DTB by hand works and is byte-identical:
+
+```sh
+cpp -nostdinc -I include/ -I arch/arm64/boot/dts/ -I arch/arm64/boot/dts/sprd/ \
+    -undef -D__DTS__ -x assembler-with-cpp <file>.dts -o <file>.pre
+dtc -I dts -O dtb -o <file>.dtb <file>.pre
+```
+
+- `reboot -f` over the console puts this board into **deep sleep**, it does
+  not restart it; `echo b > /proc/sysrq-trigger` is the way to reboot, and a
+  hard reset is the fallback.
 
 ### Wi-Fi kernel
 
