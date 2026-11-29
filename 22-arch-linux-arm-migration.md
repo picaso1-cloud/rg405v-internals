@@ -140,3 +140,90 @@ Installed and verified offline (2026-11-29): 2.1 GB used, `systemd`, `pacman`,
 /newroot /sbin/init` works), joypad `.ko` under `/lib/modules/7.2.9+/extra/`,
 `/var/lib/iwd/Tenda_ED9470.psk` at mode 600, and `serial-getty@ttyGS0` +
 `getty@tty1` enabled.
+
+## Arch bring-up: what actually blocked it
+
+Four separate things, all found the hard way. Worth reading before touching
+another Unisoc/Arch install.
+
+### 1. Wi-Fi needs the kernel's *user-space* crypto API
+
+`iwd` starts by probing for `hmac(sha1)`, `cmac(aes)` etc. and refuses to run
+without them ("No HMAC(SHA1) support found"). The algorithms were all present in
+`/proc/crypto` — what was missing was the **userspace half** of the crypto API
+that libkcapi/AF_ALG needs:
+
+```
+# CONFIG_CRYPTO_USER_API_HASH is not set
+# CONFIG_CRYPTO_USER_API_SKCIPHER is not set
+```
+
+Enabled both. `wpa_supplicant` does not need this (it does the crypto in
+userspace), which is why Wi-Fi worked under Armbian with the same driver.
+
+### 2. `olddefconfig` silently strips the SoC support
+
+See `20-unisoc-mainline-kernel.md` — `make olddefconfig` deletes
+`CONFIG_ARCH_SPRD`, `DRM_SPRD`, `PANFROST`, `GOODIX` and friends, producing a
+kernel with no display/GPU/touch. Build without it.
+
+### 3. Changing `.config` invalidates the initramfs modules
+
+The initramfs embeds `.ko` files built against the previous config. After a
+config change their vermagic no longer matches and the boot log says
+`modprobe sc23xx_wlan_sdio FAILED` — no Wi-Fi, no GPU, no fan. Fix:
+
+```sh
+make O=build -j6 modules
+cp build/.../*.ko artifacts/initramfs/lib/modules/7.2.9+/
+rm -f build/usr/initramfs_data.cpio*     # kbuild does not notice content changes
+make O=build -j6 Image
+```
+
+### 4. pacman 7's download sandbox needs Landlock
+
+```
+error: restricting filesystem access failed because Landlock is not supported by the kernel!
+error: switching to sandbox user 'alpm' failed!
+error: failed to synchronize all databases (failed to retrieve some files)
+```
+
+Our kernel has no `CONFIG_SECURITY_LANDLOCK`, so the sandbox cannot start and
+every download aborts. pacman.conf ships the escape hatches commented out:
+
+```
+DisableSandboxFilesystem
+DisableSandboxSyscalls
+```
+
+Uncomment both (`/etc/pacman.conf`) and `pacman -Sy` works.
+
+### 5. The Wi-Fi AP must be WPA2, not WPA3
+
+`iwd` reports:
+
+```
+Network is WPA3-Personal...
+Can't use SAE, trying WPA2
+event: connect-failed, reason: 15     (4-way handshake timeout)
+```
+
+The driver cannot register 802.11 auth frames
+(`Could not register frame watch type 00b0: -22`), so **SAE is impossible**.
+Against a WPA3-only AP the fallback to WPA2-PSK fails at the handshake. This is
+a driver feature gap, not a password problem: use a WPA2 (or WPA2/WPA3 mixed)
+network. A WPA2 AP connects immediately and gets DHCP.
+
+### 6. Regulatory domain
+
+The default `00` (world) domain blocks 5 GHz, which shows up as
+`connect-failed, status: 1` before the handshake even starts. Fixes:
+
+- put `regulatory.db` in the **rootfs** `/lib/firmware/` too (ours only lived in
+  the initramfs, so the kernel could not load it after `switch_root`)
+- `/etc/iwd/main.conf`:
+
+```
+[General]
+Country=MA
+```
