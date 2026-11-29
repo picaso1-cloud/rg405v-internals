@@ -600,3 +600,11 @@ systemctl {stop,start} emulationstation
   mode hangs the DSI/DPU before init even without the panel driver; GammaOS's
   dtbo confirms the panel data we extracted. Cards/scripts in
   `~/Andr36oid/rg405v-kernel/`.
+
+> **2026-11-29 (later) — RG405V userspace moved to Arch Linux ARM.** p3 now
+> holds **Arch Linux ARM** (aarch64) instead of Armbian; the boot chain, kernel,
+> DTB and initramfs are unchanged. Working: panel/DRM+panfrost, touch, 16
+> buttons, both analogue sticks, USB console, Wi-Fi (**WPA2 only** — the driver
+> cannot do WPA3/SAE), pacman, RetroArch + mesa installed. A full `pacman -Syu`
+> (421 packages, served from a locally seeded cache) is the resume point.
+> Start here: [`HANDOFF-ARCH-2026-11-29.md`](HANDOFF-ARCH-2026-11-29.md).
