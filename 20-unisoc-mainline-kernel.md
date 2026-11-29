@@ -229,3 +229,23 @@ What it took, and the traps:
   add debug prints, capture the panic via ramoops).
 - Known-good baseline: base618's kernel config + our initramfs + the
   `ums512-rg405v-mem.dtb` (720×720 colour image, USB console, 3.3 GiB).
+
+### Baseline (2026-11-29, working)
+
+`base618` kernel config + our initramfs + `ums512-rg405v-mem.dtb`:
+
+- Linux 7.2.9 #6, USB `g_serial` console, 3.3 GiB available
+- DRM/DPU/DSI up at 720×720 (Rotate timings)
+- **Wi-Fi**: WCN/Marlin3 probes, then deliberately fails in the initramfs —
+  the driver needs `/lib/firmware/updates/wcnmodem.bin` **and a mounted rootfs**
+  (see base618 `scripts/extract-firmware.sh`: `wcnmodem.bin` = first 947200
+  bytes of `wcnmodem_a`, magic `a00a1a00`; also `agdsp.bin` and `pm_sys.bin`).
+  Not fixable from the initramfs by design.
+- **Touch**: Goodix driver is built-in, but the DTB carries the RG Rotate's
+  GPIOs → no touch node. Needs the stock DT's `irq`/`reset`/`vcc` GPIOs.
+- **GPU / fan**: `DRM_PANFROST=m` and `SENSORS_PWM_FAN=m` in base618's config,
+  not loaded (no modules in the initramfs). Either build them in or ship .ko.
+- **Panel**: 480×640 hangs at 25.6 MHz and at 38.4 MHz-scaled; driver-level fix.
+
+Next: boot the Armbian rootfs on p3 (with the firmware extracted) to get Wi-Fi,
+then fix touch via DTB GPIOs, then the panel.
