@@ -220,6 +220,12 @@ What it took, and the traps:
   (`lcd_d53e6ea8966_mipi_2lane_960X544`, 2 lanes, `phy-bit-clock 0x59d80`,
   25.6 MHz, 480×640, init = `tools/rg405v-panel-description.txt`). Nothing is
   missing from the vendor side.
-- Next: isolate `hs_rate` (368 M vs the working 551 M) vs the pixel clock
-  (25.6 vs 38.4 MHz) with the panel built in, one variable per boot; if the DPU
-  clock cannot produce 25.6 MHz, use a scaled timing at 38.4 MHz.
+- **Tested 2026-11-29:** `sprd_dpu.c` hardcodes `pipe_clk=384 MHz` and
+  `dpi_clk=38.4 MHz` (the RG Rotate's pixel clock). Two variants were tried:
+  480×640 @ 25.6 MHz (368 M hs_rate) and 480×640 scaled to a 38.4 MHz pixel
+  clock (551 M hs_rate, larger blanking). **Both hang before init**, while the
+  720×720 mode with the same clocks boots. So it is not the pixel clock alone;
+  the DSI/DPU video path needs a driver change (derive clocks from the mode,
+  add debug prints, capture the panic via ramoops).
+- Known-good baseline: base618's kernel config + our initramfs + the
+  `ums512-rg405v-mem.dtb` (720×720 colour image, USB console, 3.3 GiB).
