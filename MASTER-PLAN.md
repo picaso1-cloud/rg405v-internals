@@ -233,3 +233,12 @@ Only sysfs paths and package names change per SoC.
 | RGB10 Max 2 knowledge base | `rgb10max2-internals/` |
 | RG353V knowledge base | `rg353v-internals/` |
 | RG405V knowledge base | `rg405v-internals/` |
+
+
+---
+
+## 2026-11-29 — RG405V Linux
+
+Mainline 7.2.9 boots from SD (open SPL, no eMMC repartition).
+See [`HANDOFF-2026-11-29.md`](HANDOFF-2026-11-29.md) for state and next steps;
+panel 480x640 is the open driver issue.
