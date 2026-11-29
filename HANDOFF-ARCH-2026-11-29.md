@@ -19,40 +19,36 @@ still the reference for the kernel/boot chain and the hardware bring-up
 | Touch / buttons / sticks | **working** (GT911 on i2c3, `gpio-keys-gamepad` 16 buttons, `rocknix-singleadc-joypad` → `js1`) |
 | Wi-Fi | **working on WPA2 only** (AP `Za`, DHCP `10.248.x`). WPA3/SAE is impossible with this driver. |
 | pacman | working (sandbox disabled; see §5) |
-| RetroArch | **installed** 1.22.2-6, was failing `libssl.so.4`; OpenSSL 4 now on disk |
-| **In flight** | **`pacman -Syu` is running right now** (pid 534), currently installing `linux-firmware-*`. 421 packages from the seeded cache, no network needed. |
-| Audio | worked under Armbian via mixer routes; **not yet re-applied on Arch** |
+| RetroArch | 1.22.2-6 + 10 libretro cores, running on the panel (ozone menu), audio routed |
+| **Launcher** | **GarlicUI** (GarlicOS's launcher, ported) — owns the DRM master and draws the menu |
+| Gamepad | **one** device now: `RG405V Joypad` = js0/event3, 17 buttons + 4 axes (DT change) |
+| RetroArch input | autoconfig profile written and confirmed (`configured in port 1/2`) |
+| sway/bemenu (Arch-R frontend) | **blocked**: libinput 1.32 has no gamepad capability, so wlroots never sees the pad |
+| ~~In flight~~ | the `pacman -Syu` finished; the system is **upgraded and rebooted** |
+| Audio | **done** — `S_*_P_CODEC` routes on, `alsactl store`d (`artifacts/rg405v-audio-routes.sh`) |
 
 ---
 
-## 2. What is running right now (resume point)
+## 2. Where things stand (resume point)
 
-A full system upgrade was started over the USB console:
+The device is **up and running**: Arch Linux ARM on the 480x640 panel, with
 
-```sh
-nohup pacman -Syu --noconfirm --overwrite '*' --disable-download-timeout >/tmp/syu.log 2>&1 &
-```
+* the mainline 7.2.9+ kernel, DRM/panfrost, touch, buttons, sticks, Wi-Fi,
+* **GarlicUI** (GarlicOS's launcher) running as the frontend, owning the DRM
+  master and drawing the menu,
+* RetroArch 1.22.2 with 10 libretro cores installed (`/usr/lib/libretro`),
+  used as the emulator (GarlicUI launches `retroarch -L <core> <game>`),
+* audio routes applied and stored.
 
-- log: `/tmp/syu.log` on the device
-- cache: `/var/cache/pacman/pkg` has **421 packages (582 MB)**, seeded from the
-  laptop — the upgrade downloads nothing
-- last seen (~18:59): `upgrading linux-firmware-cirrus... / linux-firmware-intel...`
-  (keyring population finished; it is now writing the 1.8 GB of packages)
-- `pacman` has already replaced **OpenSSL 3 with 4** (`/usr/lib/libcrypto.so.4`,
-  `libssl.so.4` exist). While the transaction runs, **new `pacman` invocations
-  fail** with `libcrypto.so.3: cannot open shared object file` — that is expected,
-  the running process has the old libs mapped.
-- `systemd` 262 is in this batch → **reboot afterwards** before trusting the UI.
+**The open item is the DRM-master handover**: GarlicUI (SDL 1.2, kmsdrm) holds
+the master, so the RetroArch it spawns cannot take it. Intended split:
+GarlicUI on the fbdev (`SDL_VIDEODRIVER=fbcon`), RetroArch on kmsdrm. The
+fbcon path currently fails with *"Unable to open mouse"* — SDL 1.2's fbcon
+driver wants a mouse device and the board has none (a uinput mouse, or the
+touchscreen presented as one, would fix it).
 
-**First thing to do on resume:**
-
-1. Read the console (`artifacts/con.py`) and check `tail -3 /tmp/syu.log`,
-   `pgrep -c pacman`, and whether `/var/lib/pacman/db.lck` is gone.
-2. If the transaction finished: `reboot` (see §8 — reboot is unreliable; use
-   `systemctl poweroff` + power button if it hangs).
-3. After the reboot: `systemctl status retroarch`, then install cores (§7).
-
----
+Everything else in this file still applies, plus `23-rg405v-garlicos-port.md`
+for the GarlicOS reference, the gamepad DT change and the libinput finding.
 
 ## 3. Console access (use this, not ssh)
 
@@ -233,6 +229,19 @@ probes `hmac(sha1)`/`cmac(aes)` through libkcapi/AF_ALG, even though
 ---
 
 ## 7. Next steps, in order
+
+0. **Fix the DRM-master handover** (see §2): let GarlicUI render to the
+   fbdev and RetroArch take the kmsdrm master, so games are visible.
+1. Verify the gamepad in the launcher and in a game; adjust the RetroArch
+   autoconfig profile if the physical X/Y feel swapped.
+2. Install the cores where GarlicUI expects them
+   (`/root/.config/retroarch/cores` → `/usr/lib/libretro`) and drop ROMs into
+   `/media/Library`.
+3. Make GarlicUI the boot frontend (systemd unit) instead of the
+   `retroarch` service, which is currently disabled.
+4. Display: decide whether the UI should be portrait 480x640 (native) or
+   landscape 640x480 (DRM plane rotation) — see `23-rg405v-garlicos-port.md` §3.
+
 
 1. **Finish the upgrade** (§2), reboot, confirm `systemctl is-system-running`.
 2. **RetroArch on the panel**: `systemctl start retroarch`, then
