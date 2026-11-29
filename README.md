@@ -121,7 +121,7 @@ Evidence tags: **[seen]** observed here · **[inferred]** public docs/reasoning 
 | [17-ai-optimization-blueprint-review.md](17-ai-optimization-blueprint-review.md) | **AI blueprint review**: Needle 3 on-device bench (2 s, 76 MB, 8/10), why "autonomous root AI" is the wrong target, deterministic-first architecture and safety contract |
 | [18-sd-card-256gb-validation.md](18-sd-card-256gb-validation.md) | 256 GB Samsung card validation (cross-device storage) |
 | [19-garlicos-bootloader-analysis.md](19-garlicos-bootloader-analysis.md) | **GarlicOS 2.0 bootloader mechanism** (patched `vendor_boot` + `DHTB`-signed `vbmeta`, f2fs rootfs on exFAT SD, `chroot`) and the Arch plan that uses it — no bootloader porting, Android untouched. **Now the fallback path** |
-| [HANDOFF-2026-11-29.md](HANDOFF-2026-11-29.md) | **Linux bring-up handoff**: booting baseline, artifacts, build/update runbook, known issues, next steps |
+| [HANDOFF-2026-11-29.md](HANDOFF-2026-11-29.md) | **START HERE — Linux bring-up handoff**: current state (7.2.9 boots, 480x640 panel with picture, `wlan0` up, `switch_root` reaches systemd), the reset-loop blocker, artifacts, build/update runbook, traps, next steps |
 | [20-unisoc-mainline-kernel.md](20-unisoc-mainline-kernel.md) | **The T618 Linux kernel**: `thwonp/linux-mainline-sprd` (7.2.9, Armbian + deep sleep), what it already supports, RG405V DTS deltas, slot-B test boot, port phases |
 | [21-sd-boot-chain.md](21-sd-boot-chain.md) | **SD boot chain**: open SPL (one 4 MiB eMMC boot0 write), SD U-Boot, card-in/card-out dual boot, card layout, why it beats eMMC repartition |
 | [docs/ARCHIVE.md](docs/ARCHIVE.md) | Index of parked/superseded tracks with evidence pointers (Linux port, GPU/Vulkan, multiboot) |
