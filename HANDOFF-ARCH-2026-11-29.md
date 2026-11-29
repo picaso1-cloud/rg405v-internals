@@ -439,3 +439,14 @@ default mapping in archr-sway.service gives the launcher sticks + d-pad;
 sway bindsyms drive "DAC Gain" for the volume keys; /usr/bin/setsettings.sh
 shim applies volume/brightness and logs unknown calls to
 /var/log/setsettings.log.
+
+**Volume (done)**: the sc2730 codec's audible volume is **HPL/HPR Gain**
+(0..15, INVERTED: 15 = quietest -45 dB, 4 = loudest, <4 = mute; GarlicOS
+spreadtrum.c is the reference).  `usr/local/bin/rg405v-volume`
+get/set/up/down/mute is stateless (reads the gain registers).  The launcher's
+Settings > Volume talks PulseAudio (`pactl get/set-sink-volume
+@DEFAULT_SINK@ N%`), so `usr/bin/pactl` is a shim mapping those two verbs
+onto rg405v-volume; other verbs answer benignly.  sway bindsyms map
+XF86Audio{Raise,Lower}Volume/Mute to it; /usr/bin/setsettings.sh volume
+delegates to it too, and its brightness case is a fallback (the launcher
+writes the backlight sysfs itself).
