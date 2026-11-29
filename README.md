@@ -22,7 +22,7 @@ Evidence tags: **[seen]** observed here · **[inferred]** public docs/reasoning 
 | Stock OS (replaced) | **Android 12**, build **V1.23**, security patch 2022-07-05, full GApps | [seen] |
 | Bootloader / root | **UNLOCKED** (`flash.locked=0`, `verifiedbootstate=orange`, since 2026-11-11); **Magisk 29.0**, SELinux **Permissive** | [seen] |
 | Custom OS (running) | **GammaOS Next v1.1 Lite** — Android **14** / LineageOS 21, `lineage_arm64_bvN-userdebug AP2A.240905.003`, no GApps | [seen] |
-| Linux | No community/mainline T618 handheld port known | [inferred] |
+| Linux | **mainline 7.2.9 runs from microSD** (open SPL + SD U-Boot, no eMMC repartition); Android still boots with the card out. See [`HANDOFF-2026-11-29.md`](HANDOFF-2026-11-29.md) | [seen] |
 
 > ⚠️ Anbernic's own product page warns that installing a third-party OS may make
 > it impossible to flash back to the official OS. **Back up every partition and
@@ -121,7 +121,7 @@ Evidence tags: **[seen]** observed here · **[inferred]** public docs/reasoning 
 | [17-ai-optimization-blueprint-review.md](17-ai-optimization-blueprint-review.md) | **AI blueprint review**: Needle 3 on-device bench (2 s, 76 MB, 8/10), why "autonomous root AI" is the wrong target, deterministic-first architecture and safety contract |
 | [18-sd-card-256gb-validation.md](18-sd-card-256gb-validation.md) | 256 GB Samsung card validation (cross-device storage) |
 | [19-garlicos-bootloader-analysis.md](19-garlicos-bootloader-analysis.md) | **GarlicOS 2.0 bootloader mechanism** (patched `vendor_boot` + `DHTB`-signed `vbmeta`, f2fs rootfs on exFAT SD, `chroot`) and the Arch plan that uses it — no bootloader porting, Android untouched. **Now the fallback path** |
-| [HANDOFF-2026-11-29.md](HANDOFF-2026-11-29.md) | **START HERE — Linux bring-up handoff**: current state (7.2.9 boots, 480x640 panel with picture, `wlan0` up, `switch_root` reaches systemd), the reset-loop blocker, artifacts, build/update runbook, traps, next steps |
+| [HANDOFF-2026-11-29.md](HANDOFF-2026-11-29.md) | **START HERE — Linux bring-up handoff**: current state (**7.2.9 boots from SD and runs systemd to `running`**, 480x640 panel with picture, `wlan0` up, no more reset loop), the Wi-Fi-scan/CP2 bug, artifacts, build/update runbook, traps, next steps |
 | [20-unisoc-mainline-kernel.md](20-unisoc-mainline-kernel.md) | **The T618 Linux kernel**: `thwonp/linux-mainline-sprd` (7.2.9, Armbian + deep sleep), what it already supports, RG405V DTS deltas, slot-B test boot, port phases |
 | [21-sd-boot-chain.md](21-sd-boot-chain.md) | **SD boot chain**: open SPL (one 4 MiB eMMC boot0 write), SD U-Boot, card-in/card-out dual boot, card layout, why it beats eMMC repartition |
 | [docs/ARCHIVE.md](docs/ARCHIVE.md) | Index of parked/superseded tracks with evidence pointers (Linux port, GPU/Vulkan, multiboot) |

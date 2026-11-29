@@ -606,3 +606,87 @@ Other handover notes:
 - The rootfs's own `/lib/modules` is for `7.2.9-edge-sprd-ums512`; our modules
   are loaded from the initramfs before the handover, so the rootfs does not
   need them.
+
+### The reset loop: the initramfs must not open the watchdog
+
+Symptom: the board reaches systemd, runs for ~30-45 s, then resets with **no
+panic message**. It looks like a crash; it is a hardware watchdog.
+
+#### Finding it
+
+Everything needed was on the card, in
+`p3:/var/lib/systemd/pstore/console-ramoops-0` - the ramoops console log of the
+boot that died, which pstore keeps across the reset:
+
+```
+t= 5.26  watchdog: watchdog0: watchdog did not stop!
+t= 5.26  watchdog: watchdog1: watchdog did not stop!
+  ...    once per second ...
+t=16.289 watchdog: watchdog0: watchdog did not stop!     <- last one, ever
+t=16.295 mmc1: new UHS-I speed SDR104 SDIO card          <- sc23xx_wlan_sdio
+t=17.133 systemd[1]: systemd 257 ... running in system mode
+t=45.693 systemd[1]: Mounting sys-kernel-tracing.mount ...   <- log ends here
+```
+
+`45.693 - 16.289 = 29.4 s` -> a 30 s hardware watchdog. The feeder stopped at
+exactly the moment `switch_root` happened, and nothing ever fed it again.
+
+`CONFIG_WATCHDOG_SYSFS` was **off**, so `/sys/class/watchdog` did not exist and
+the initramfs's timeout dump printed nothing - which is why this stayed
+invisible even though the initramfs was logging everything.
+
+#### The mechanism
+
+1. The initramfs opened `/dev/watchdog*` and wrote `.` every second. Opening a
+   watchdog clears `WDOG_ACTIVE`-style "someone else owns it" and marks the
+   device as userspace-owned.
+2. `sc27xx_wdt_info.options` contains **`WDIOF_MAGICCLOSE`**. So in
+   `drivers/watchdog/watchdog_dev.c`, `watchdog_release()`:
+
+   ```c
+   if (!watchdog_active(wdd))
+           err = 0;
+   else if (test_and_clear_bit(_WDOG_ALLOW_RELEASE, &wd_data->status) ||
+            !(wdd->info->options & WDIOF_MAGICCLOSE))
+           err = watchdog_stop(wdd);
+   /* err is still -EBUSY: neither branch ran */
+   if (err < 0) {
+           pr_crit("watchdog%d: watchdog did not stop!\n", wdd->id);
+           watchdog_ping(wdd);
+   }
+   ```
+
+   i.e. writing `.` and closing leaves the watchdog **armed** and prints that
+   message - which is what the log shows, twice a second.
+3. `watchdog_need_worker()` (same file) then returns false for an *active*
+   watchdog, so the kernel cancels its own keepalive:
+
+   ```c
+   return (hm && watchdog_active(wdd) && t > hm) ||
+          (t && !watchdog_active(wdd) && watchdog_hw_running(wdd));
+   ```
+
+4. Any feeder living in the initramfs dies at `switch_root` - busybox deletes
+   the initramfs - so feeding stops and the 30 s PMIC watchdog fires.
+
+#### The fix
+
+Delete the feeder. **Never open `/dev/watchdog*` from userspace unless you
+intend to own it for the life of the system.** With nobody opening it,
+`!watchdog_active(wdd) && watchdog_hw_running(wdd)` holds and the kernel feeds
+a bootloader-started watchdog itself, forever.
+
+```sh
+# artifacts/initramfs/init  - deliberately NOT opened
+echo "watchdogs left to the kernel:" >> $LOG
+$BB ls /dev/watchdog* >> $LOG 2>&1
+```
+
+Verified: the next boot reached `Reached target poweroff.target` at t=154 s
+(that was `base618-firstboot.service`, not a reset), and the boot after it
+reached `root@anbernic-rg-rotate` with `systemctl is-system-running = running`.
+The board also survived a WCN firmware dump at t=108 s without resetting.
+
+If a watchdog ever *is* wanted in userspace, the correct protocol for a
+`WDIOF_MAGICCLOSE` device is `printf V > /dev/watchdog` before closing, or keep
+it open forever and ping it. systemd does the latter with `RuntimeWatchdogSec=`.

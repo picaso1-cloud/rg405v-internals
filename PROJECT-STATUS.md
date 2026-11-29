@@ -9,12 +9,20 @@ be compacted and work resumed from this file alone. Mirrored in the device repos
 
 ---
 
-> **2026-11-29 — RG405V Linux.** Mainline **7.2.9 boots from SD** via the open
-> SPL: USB console, 3.3 GiB, the panel at its native **480x640 with a picture**,
-> and **`wlan0` comes up** (WCN firmware from the initramfs). `switch_root` into
-> the Armbian rootfs reaches systemd, then the board reset-loops — that is the
-> open blocker. Touch/Sticks/Audio still open. Full state, artifacts and
-> runbook: [`HANDOFF-2026-11-29.md`](HANDOFF-2026-11-29.md).
+> **2026-11-29 — RG405V Linux: a working system.** Mainline **7.2.9 boots from
+> SD** via the open SPL and hands over to the Armbian rootfs:
+> `systemctl is-system-running` = **`running`**, multi-user + graphical targets,
+> ssh, USB console with autologin root, the panel at its native **480x640 with a
+> picture**, 3.3 GiB usable, **`wlan0` up**.
+>
+> The reset loop that ended session 2 is **fixed and verified**: the initramfs
+> was opening the 30 s PMIC watchdog, and the feeder cannot survive
+> `switch_root`, so the board reset ~30 s after the handover with systemd fully
+> up. The initramfs no longer touches `/dev/watchdog*` and the kernel feeds it.
+>
+> Open: the first `iw scan` crashes the Wi-Fi CP2 (`command 11 timeout`);
+> touch (GT911 NACKs), sticks, audio, GPU firmware, card layout. Full state,
+> artifacts and runbook: [`HANDOFF-2026-11-29.md`](HANDOFF-2026-11-29.md).
 
 ## Devices & access
 
