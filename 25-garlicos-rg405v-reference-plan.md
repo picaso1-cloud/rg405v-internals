@@ -106,3 +106,41 @@ through the **stock** Android chain, so:
 * Both SPL images are dumped on the host → `boot0` is reversible.
 * The Arch rootfs is reconstructible from ALARM + artifacts; take the
   `boot-and-configs` tar first if the current system is reachable.
+
+---
+
+## 2026-11-30 — offline installer prepared on the Arch card (no APK, no shell)
+
+Findings from the card's persistent journal (read on the host with
+`journalctl -D <card>/var/log/journal`):
+
+* **No kernel hangs.** The last boot (11:33–11:43) ended with a clean
+  `System is powering down`; there is no panic / hung-task / thermal-critical
+  entry in any boot. The 23:5x lockups were the reboot-without-restart-handler
+  halt, and the "device unresponsive" sessions were: iwd not seeing HOME-NETWORK
+  (it connected at 00:26 at −71 dBm; at 11:33 it never attempted), the serial
+  getty not restarting after USB gadget re-enumeration, and the device being off.
+* Wi-Fi = **iwd + systemd-networkd**; three known networks exist
+  (`HOME-NETWORK`, `CPE-C391`, a hotspot). Serial getty was enabled but started
+  once per boot; a `Restart=always` drop-in is now deployed on the card.
+
+### Installer method (used instead of the APK)
+
+The APK's payloads were extracted (`res/YQ.img` = patched vendor_boot,
+`res/83.img` = signed vbmeta) and its dex shows the exact action: write
+`vendor_boot_a/b` and `vbmeta_a/b`. The SPL on eMMC `boot0` is already the
+stock one (`dc56ff3b…`, same bytes as both dumps), so restoring it is a no-op
+but kept for safety.
+
+Because the device had no shell/Wi-Fi at the time, the install was prepared
+**offline on the card**:
+
+* `/root/garlicos/` on the card: `YQ.img`, `83.img`, `splloader-boot0.img`,
+  `SHA256SUMS`, `install.sh`.
+* `rg405v-garlicos-install.service` (oneshot, before graphical.target,
+  `ConditionPathExists=!/root/garlicos/.done`): verifies checksums, backs up
+  `vendor_boot_a/b` + `vbmeta_a/b` + `boot0` **to the card**, writes the
+  GarlicOS bootloader to both slots, restores the stock SPL, then powers off.
+* Next boot (card in) → runs unattended → powers off. Bring the card back and
+  copy `/root/garlicos/backup/` to the host, then format the card for GarlicOS
+  (exFAT, `boot/init` + `boot/rootfs.f2fs`).
