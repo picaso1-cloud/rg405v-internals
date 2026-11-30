@@ -144,3 +144,31 @@ Because the device had no shell/Wi-Fi at the time, the install was prepared
 * Next boot (card in) → runs unattended → powers off. Bring the card back and
   copy `/root/garlicos/backup/` to the host, then format the card for GarlicOS
   (exFAT, `boot/init` + `boot/rootfs.f2fs`).
+
+### Install completed (2026-11-30)
+
+* **vendor_boot + vbmeta written to both slots** by the offline installer
+  (log: 105 MB × 2 + 1 MB × 2 via `dd`, eMMC at ~170 MB/s).
+* **eMMC boot0 restored to the stock SPL**: first attempt failed with
+  `Operation not permitted` because Linux locks eMMC boot partitions — the fix
+  is `echo 0 > /sys/block/mmcblk3boot0/force_ro` before the `dd`. Second run:
+  write + read-back hash `dc56ff3b…` = the stock dump. **The open SPL is gone
+  from boot0**; the stock chain is back.
+* **Original eMMC images saved on the host**:
+  `~/Andr36oid/rg405v-backup/garlicos-emmc-2026-11-30/`
+  (`vendor_boot_a/b.img` 100 MB each, `vbmeta_a/b.img` 1 MB each,
+  `boot0.img` 4 MB, checksums). Note: the bootloader slot images were
+  byte-identical (a == b).
+* **SD card built as the GarlicOS card**: MBR + single exFAT partition
+  (label `GARLICOS`, 238.5 GB), `boot/init` (from `GarlicOS/init_template`)
+  and `boot/rootfs.f2fs` (2.0 GiB, extracted from `aarch64-rootfs.7z` v2.0.2).
+* **Boot**: power off → hold power → at ~1.5 s also hold home/back → release
+  at the Anbernic logo → GarlicOS. Card out → Android.
+* **Power note (verified)**: `sync; poweroff -f` powers the device off cleanly
+  in ~5 s (PMIC `pm_power_off` works). The stuck cases are the `reboot` path
+  (no kernel restart handler) and a graceful `systemctl poweroff` that can
+  stall — hence the forced variant. A `rg405v-reboot` watchdog helper is the
+  planned fix for the next Arch build (arm `/dev/watchdog0`, stop feeding).
+* **Do not pull the card while the device is running** — `poweroff -f` leaves
+  ext4 in "shutdown" mount state (harmless for a clean fs, but reads return
+  EIO until remounted; `debugfs` still reads it).
