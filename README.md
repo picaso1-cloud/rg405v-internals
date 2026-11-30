@@ -128,6 +128,7 @@ Evidence tags: **[seen]** observed here · **[inferred]** public docs/reasoning 
 | [20-unisoc-mainline-kernel.md](20-unisoc-mainline-kernel.md) | **The T618 Linux kernel**: `thwonp/linux-mainline-sprd` (7.2.9, Armbian + deep sleep), what it already supports, RG405V DTS deltas, slot-B test boot, port phases |
 | [21-sd-boot-chain.md](21-sd-boot-chain.md) | **SD boot chain**: open SPL (one 4 MiB eMMC boot0 write), SD U-Boot, card-in/card-out dual boot, card layout, why it beats eMMC repartition |
 | [24-rg405v-kernel-experience.md](24-rg405v-kernel-experience.md) | **The kernel-port experience, consolidated** — hardware map, DT workflow, display rotation, the merged gamepad + every input trap (logind grab, SDL3 auto-map), audio/volume, thermal + fan, reboot/poweroff, Wi-Fi, Panfrost, userspace architecture |
+| [25-garlicos-rg405v-reference-plan.md](25-garlicos-rg405v-reference-plan.md) | **Pivot plan**: freeze Arch, install GarlicOS 2.0 for RG405V (Buildroot rootfs + re-signed stock vendor_boot), learn the vendor button mapping/fan curve live, then return to Arch |
 | [docs/ARCHIVE.md](docs/ARCHIVE.md) | Index of parked/superseded tracks with evidence pointers (Linux port, GPU/Vulkan, multiboot) |
 | [tools/](tools/) | Sources: `mousemode.c`, `hidpad.c` + `hid-gadget.sh`, `controlpanel/` (APK sources), `scripts/` (service.d, usbmode, perfmode), `cactus-bench/` |
 | [tools/unisoc_unlock_long.py](tools/unisoc_unlock_long.py) | Unlock helper with a configurable confirmation window (`UNLOCK_WAIT_MS`, default 240 s) instead of the tool's hard-coded 60 s |

@@ -1,0 +1,108 @@
+# 25 — Pivot: run GarlicOS 2.0 on the RG405V as the reference, then return to Arch
+
+**Decision (2026-11-30, user):** freeze the mainline/Arch work in a restorable
+state, install and run **GarlicOS 2.0 for RG405V** (the complete system), learn
+its control mapping, fan curve and other board logic **live**, then redo the
+Arch build with that ground truth.
+
+Two things were still open on Arch that this directly answers:
+
+* **button mapping (mangled/reversed)** — GarlicOS ships the vendor
+  `singleadcjoy.ko` + its own gamepad daemon + GarlicUI, i.e. the mapping the
+  board was designed around;
+* **fan control** — the vendor driver carries the temperature/fan logic
+  (`fan-power-en-gpios` + trips) that mainline does not have.
+
+## What GarlicOS 2.0 for RG405V actually is
+
+From `recon/20261129-garlicos/NOTES.md` and the upstream releases:
+
+| part | source | note |
+|---|---|---|
+| rootfs | `GarlicOS/buildroot` **v2.0.2** release asset **`aarch64-rootfs.7z` (267 MB)** | Buildroot: RetroArch, GarlicUI, board scripts |
+| boot chain | `GarlicOS/bootloader_anbernic_rg405` **v1.0.0**, asset **`Installer.apk` (63 MB)** | installs from Android; patches + re-signs the stock `vendor_boot` |
+| kernel | **stock Unisoc 5.4 vendor kernel** (inside vendor_boot) | *not* mainline; no Panfrost in that kernel (GarlicOS says "no HW acceleration") |
+
+Install flow: boot **Android** (eMMC untouched) → install the APK → it writes
+the rootfs to the SD card and patches the stock boot chain → reboot = GarlicOS.
+
+## Progress preserved (this is the "save" before flashing)
+
+Everything needed to rebuild the Arch state:
+
+* **Docs** — `24-rg405v-kernel-experience.md` (full kernel knowledge),
+  `HANDOFF-ARCH-2026-11-29.md`, `23-...garlicos-port.md`, `20/21` (kernel +
+  SD chain), this file.
+* **Kernel tree + DTB source** — `~/Andr36oid/rg405v-kernel/linux-mainline-sprd`
+  and versioned `device-tree/ums512-rg405v-touch.dts` (repo).
+* **Artifacts** — `rg405v-kernel/artifacts/`: gamepad bridge + trainer,
+  `rg405v-volume`, `pactl`/`setsettings.sh` shims, systemd units, sway config,
+  retroarch autoconfig, audio routes script. All in git history of the
+  `rg405v-kernel` artifacts + `rg405v-internals`.
+* **Boot / device backups** — `~/Andr36oid/rg405v-backup/`:
+  * `boot-slots-2026-11-28/`: `boot_a.img`, `boot_b.img`, `dtb_b.img`,
+    `dtbo_b.img`, `init_boot_b.img`, `misc.img`, `misc-after-switch.img`
+  * `base618-spl-2026-11-29/splloader-boot0.img` ← **stock boot0 to restore**
+  * `splloader.bin` / `splloader_bak.bin` ← open SPL (base618) to re-flash
+  * `sdcard/`, `stock-2026-11-11/`, `custom-2026-11-12/`
+* **Reconstructible** — ALARM rootfs (pacman), the `archr-launcher` binary
+  (Rust source, built on-device), the ALARM kernel (`/boot` files are small;
+  back them up from the device before wiping if desired).
+
+> Before flashing anything, run the device-side backup if the system is up:
+> `tar czf /tmp/rg405v-backup/boot-and-configs.tar.gz -C / boot etc usr/local/bin usr/share/archr* root/.config`
+> and pull it to the host.
+
+## Required step 0: restore the stock boot chain
+
+Our SD chain replaced eMMC `boot0` with the open SPL (base618). GarlicOS boots
+through the **stock** Android chain, so:
+
+1. Write `splloader-boot0.img` back to eMMC `boot0` (SPD/flash tool, or the
+   documented method in `docs/RECOVERY.md` / `07-...`).
+2. `boot1` was never touched (BootROM fallback) — leave it.
+3. Card out → Android must boot. Card in → the patched GarlicOS chain.
+
+## Study checklist while GarlicOS runs (the actual goal)
+
+1. **Buttons**: read the vendor `singleadcjoy.ko` bindings + GarlicOS's gamepad
+   daemon (`rg405.c` translation is already in
+   `recon/20261129-garlicos/package/gamepad/`) and note the physical button →
+   `BTN_*` mapping it produces; record what GarlicUI does with each. Compare
+   with our `24-...` mapping table.
+2. **Fan**: `cat /sys/class/...` for the fan nodes GarlicOS creates; `dmesg | grep -i fan`;
+   `ls /sys/class/hwmon`; read the vendor driver parameters (`modinfo`, `/sys/module/*`);
+   note the trip temperatures and the ON/OFF/PWM values. This is the curve we
+   never found on mainline.
+3. **Thermal/performance**: governor settings, CPU/GPU OPP caps, thermal zones
+   and trip points (`/sys/class/thermal`), and their userspace thermal daemon
+   if any.
+4. **Audio**: their mixer state (`amixer -c 0 contents` dump) and boot script
+   vs our routes script.
+5. **Wi-Fi/BT**: module parameters, firmware files, and the exact
+   `wpa_supplicant`/config used (WPA2 only confirmed earlier).
+6. **Power**: suspend/wake behaviour, power-key handling, and how shutdown/reboot
+   is implemented (they run the stock kernel, so reboot works — note the
+   mechanism: stock bootloader/PMIC).
+7. **RetroArch**: their config (video driver, rotation, input driver) and
+   autoconfig profiles.
+8. Dump everything to the host: `/etc`, `/root/.config`, dmesg, lsmod,
+   `/proc/device-tree` view from the *stock* kernel, and the SD rootfs tar.
+
+## Return to Arch (with the learned data)
+
+1. Re-flash `splloader.bin` (open SPL, base618) to `boot0`, restore the SD
+   layout (`21-sd-boot-chain.md`), and reinstall ALARM + restore the config tar
+   / artifacts (or keep an image of the SD from step 0 if space allows — the
+   rootfs is ~6 GB, fit it on the host).
+2. Apply the learned button mapping (bridge + launcher semantics) and the fan
+   curve (pwm-fan levels/trips, or a userspace controller) to the mainline DT.
+3. Update `24-rg405v-kernel-experience.md` with the vendor-verified values.
+
+## Risks / safety
+
+* Flashing writes only the SD card and eMMC `boot0`; Android on eMMC stays
+  intact (verified in doc 19/21 and by this project's earlier work).
+* Both SPL images are dumped on the host → `boot0` is reversible.
+* The Arch rootfs is reconstructible from ALARM + artifacts; take the
+  `boot-and-configs` tar first if the current system is reachable.
