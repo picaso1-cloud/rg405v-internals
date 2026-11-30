@@ -277,3 +277,23 @@ free from GarlicOS; no OS was flashed). BROM attempts left boot0 untouched (sect
 
 State: eMMC boot0 = base618 open SPL (fa259f), boot1 = stock. Card in = mainline 7.2.9 from SD;
 card out = stock U-Boot -> Android/GarlicOS chain per 21-sd-boot-chain.md.
+
+## 15. How GarlicOS actually booted (observed 2026-12-01, for future sessions)
+
+**Recipe that worked, no combo pressed:**
+1. GarlicOS card in the slot, device running Android, USB connected (adb working).
+2. `adb reboot fastboot` was issued (delivery uncertain — adb had dropped; device rebooted by itself
+   or the user power-cycled it).
+3. Device came up **directly in GarlicOS** — launcher UI, adb state `recovery`, **uid 0 root**, no
+   button combo involved.
+
+**Interpretation (consistent with all evidence):** the GarlicOS `vendor_boot` runs as the Android
+*recovery* ramdisk (`ro.bootmode=recovery`, adb device state `recovery`, and doc 26's "combo with
+USB → recovery"). With the GarlicOS card present, the boot chain lands in it — tonight a plain
+reboot sufficed; the doc-26 combo (power, +1.5 s home/back, release at logo, USB unplugged) is the
+fallback if a plain boot doesn't. Earlier combo attempts failed while a plain reboot succeeded —
+possibly USB-attach or misc state dependent; don't over-trust either path, just try plain reboot
+with card first.
+
+**Practical recipe for root access on this unit:**
+    GarlicOS card in → boot (plain, or combo if needed) → plug USB → `adb shell` = root.
