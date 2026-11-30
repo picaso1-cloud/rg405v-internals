@@ -1,0 +1,29 @@
+Warning: Permanently added '192.168.1.9' (ED25519) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+usage: tinymix [options] <command>
+options:
+	-h, --help               : prints this help message and exits
+	-v, --version            : prints this version of tinymix and exits
+	-D, --card NUMBER        : specifies the card number of the mixer
+
+commands:
+	get NAME|ID              : prints the values of a control
+	set NAME|ID VALUE(S) ... : sets the value of a control
+		VALUE(S): integers, percents, and relative values
+			Integers: 0, 100, -100 ...
+			Percents: 0%, 100% ...
+			Relative values: 1+, 1-, 1%+, 2%+ ...
+	controls                 : lists controls of the mixer
+	contents                 : lists controls of the mixer and their contents
+== audio ctl names
+HPL EAR Sel
+HPL Gain HPL Playback Volume
+HPL Mixer DACLHPL Switch
+HPR Gain HPR Playback Volume
+HPR Mixer DACRHPR Switch
+HPR Pin Switch
+Speaker Function
+Speaker Mute
+Speaker1 Function

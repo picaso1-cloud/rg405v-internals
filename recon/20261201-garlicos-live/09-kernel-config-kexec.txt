@@ -1,0 +1,210 @@
+Warning: Permanently added '192.168.1.9' (ED25519) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+== kexec
+-r--r--r--    1 root     root         38060 Nov 30 22:31 /proc/config.gz
+# CONFIG_KEXEC is not set
+# CONFIG_KEXEC_FILE is not set
+# CONFIG_HIBERNATION is not set
+CONFIG_DRM_SPRD=m
+CONFIG_DRM_SPRD_GSP=m
+CONFIG_DRM_SPRD_GSP_IPC_TRUSTY=y
+# CONFIG_DRM_SPRD_DUMMY is not set
+CONFIG_DRM_SPRD_DPU0=y
+CONFIG_DRM_SPRD_DSI=y
+# CONFIG_SND_SOC_SPRD is not set
+# CONFIG_SC2355 is not set
+CONFIG_SC2355_WLAN=y
+CONFIG_SC2355_SDIO_WLAN=m
+# CONFIG_SC2355_PCIE_WLAN is not set
+# CONFIG_SC2355_WLAN_NAN is not set
+# CONFIG_SC2355_WLAN_RTT is not set
+# CONFIG_SC2355_SIPC_WLAN is not set
+== modules loaded
+sc2355_sdio_wlan Live
+sprd_wlan Live
+wcn_bsp Live
+mipi_driver Live
+sprd_mipi Live
+sprd_compr_2stage_dma Live
+sprd_dmaengine_pcm Live
+snd_soc_sprd_vbc_fe Live
+snd_soc_sprd_vbc_v4 Live
+sprd_platform_pcm_routing Live
+snd_soc_sprd_dummy_codec Live
+snd_soc_sprd_codec_sc2730_power_dev Live
+snd_soc_sprd_codec_sc2730_power Live
+snd_soc_sprd_codec_sc2730 Live
+snd_soc_sprd_card Live
+sprd_audcp_boot Live
+sprd_audcp_dvfs Live
+mcdt_hw Live
+audio_pipe Live
+sprd_apipe Live
+ax88179_178a Live
+asix Live
+audio_dsp_dump Live
+audio_sipc Live
+audio_mem Live
+agdsp_access Live
+musb_sprd Live
+musb_hdrc Live
+misc_sprd_uid Live
+aw32257_charger Live
+sc27xx_fuel_gauge Live
+charger_manager Live
+sprd_battery_info Live
+sprd_vote Live
+spi_sprd Live
+sc27xx_vibra Live
+sc27xx_typec Live
+phy_sprd_sharkl5Pro Live
+sc27xx_poweroff Live
+sc27xx_adc Live
+rtc_sc27xx Live
+pwm_sprd Live
+pinctrl_sprd_sharkl5Pro Live
+pinctrl_sprd Live
+zram Live
+zsmalloc Live
+ledtrig_pattern Live
+leds_sc27xx_bltc Live
+jpg Live
+vsp Live
+pinctrl Live
+gpio Live
+core Live
+extcon_usb_gpio Live
+sprd_drm Live
+apsys_dvfs Live
+sprd_gsp Live
+twofish_generic Live
+twofish_common Live
+arc4 Live
+aes_neon_blk Live
+aes_ce_ccm Live
+ghash_ce Live
+sha1_ce Live
+sprd_cpp Live
+sprd_vsp_pw_domain Live
+sprd_camera Live
+sprd_sensor Live
+unisoc_iommu Live
+sprd_ion Live
+sprd_flash_drv Live
+ams495qa04_lcd Live
+sprd_dma Live
+virt_dma Live
+exfat Live
+ntfs Live
+singleadcjoy Live
+gt9xx_ts Live
+sblock_bridge Live
+sbuf_bridge Live
+slog_bridge Live
+sprd_iq Live
+usb_f_vser Live
+sprd_modem_loader Live
+sipx Live
+spool Live
+spipe Live
+sipc_core Live
+sprd_sipc_virt_bus Live
+unisoc_mailbox Live
+sprd_debugstat_sharkl5pro Live
+sprd_debugstat_core Live
+sprd_power_manager Live
+sprd_pmic_syscon Live
+sfp_core Live
+sdhci_sprd Live
+mmc_hsq Live
+mmc_swcq Live
+gpio_pmic_eic_sprd Live
+gpio_sprd Live
+gpio_eic_sprd Live
+mmdvfs Live
+sprd_camsys_pw_domain Live
+sprd_shm Live
+trusty_virtio Live
+trusty_ipc Live
+trusty_irq Live
+trusty_log Live
+trusty_pm Live
+trusty Live
+sprd_manufacturer_model Live
+sprd_7sreset Live
+sprd_cpufreq_public Live
+sprd_hwdvfs_policy Live
+sprd_hwdvfs_ums512_arch Live
+i2c_sprd_hw Live
+i2c_sprd Live
+nvmem_sprd_efuse Live
+nvmem_sprd_cache_efuse Live
+nvmem_sc27xx_efuse Live
+sprd_hwspinlock Live
+sprd_soc_id Live
+sc2730_regulator Live
+sprd_sc27xx_spi Live
+spi_sprd_adi Live
+ums512_clk Live
+clk_sprd Live
+sprd_time_sync_cp Live
+sprd_time_sync Live
+sprd_systimer Live
+sprd_sip_svc Live
+sprd_wdt_fiq Live
+== firmware
+EXEC_CALIBRATE_MAG_IMAGE
+PortraitSegHP.tflite
+PortraitSegHP_cadence.bin
+PortraitSegHP_network.bin
+PortraitSegLP.tflite
+PortraitSegLP_cadence.bin
+PortraitSegLP_network.bin
+PortraitSegMP_cadence.bin
+PortraitSegMP_network.bin
+audio_structure
+bt_configure_pskey.ini
+bt_configure_pskey.xpe.ini
+bt_configure_pskey_aa.ini
+bt_configure_rf.ini
+bt_configure_rf.xpe.ini
+bt_configure_rf_aa.ini
+cvs
+dsp_vbc
+face_analyze_cadence.bin
+face_analyze_network.bin
+facebeauty_cadence.bin
+faceid.elf
+faceid_fw.bin
+faceskin_seg_cadence.bin
+faceskin_seg_network.bin
+== drm modes
+/sys/class/drm/card0-DSI-1/modes: 480x640 
+== partitions
+major minor  #blocks  name
+
+   1        0       8192 ram0
+   1        1       8192 ram1
+   1        2       8192 ram2
+   1        3       8192 ram3
+   1        4       8192 ram4
+   1        5       8192 ram5
+   1        6       8192 ram6
+   1        7       8192 ram7
+   1        8       8192 ram8
+   1        9       8192 ram9
+   1       10       8192 ram10
+   1       11       8192 ram11
+   1       12       8192 ram12
+   1       13       8192 ram13
+   1       14       8192 ram14
+   1       15       8192 ram15
+   7        0    2097152 loop0
+ 259        0         64 pmem0
+ 179        0  122138624 mmcblk0
+ 179        1      10240 mmcblk0p1
+ 179        2       1024 mmcblk0p2
+ 179        3       1024 mmcblk0p3
+ 179        4       6144 mmcblk0p4
