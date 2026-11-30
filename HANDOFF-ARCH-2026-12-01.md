@@ -1,0 +1,155 @@
+# HANDOFF — 2026-12-01 · Arch-R on RG405V (dual-slot plan)
+
+Self-contained resume point. Read with `26-rg405v-garlicos-live-observations.md`
+(measured GarlicOS facts) and `24-rg405v-kernel-experience.md` (mainline port).
+
+## 1. Where the device is right now
+
+- **Booted GarlicOS from SD** (Buildroot), reached through the GarlicOS
+  `vendor_boot` first-stage; `garlicui`, `gamepad`, `audio` running.
+- Access: `ssh -i ~/.ssh/id_ed25519 root@192.168.1.9` (device on the LAN via
+  Wi-Fi we configured) and `adb` root over USB (`79783730379533`).
+- eMMC (hash-verified with root): `vbmeta_a/b` = `d22f30f9…` (GarlicOS `83.img`),
+  `vendor_boot_a/b` = `2d23135e…` (GarlicOS `YQ.img`), `boot_a/b` = stock PAC
+  (`ea410c1b`), `boot0` = stock SPL `dc56ff3b…`.
+- Android: factory **v1.23, Android 12** (SPD/PAC flash on 2026-11-30); boots
+  fine and is reachable by power-cycling without the SD combo.
+- Active slot: **b**. Bootloader: `verifiedbootstate=orange`, `flash.locked=0`.
+
+## 2. What this session established
+
+1. The earlier brick was an **AVB chain mix**, not corruption: GarlicOS `83.img`
+   chains `boot`/`dtbo` → `ea410c1b` (stock), while GammaOS re-signs them
+   `2597c218`. Never cross the families. Checker:
+   `~/Andr36oid/rg405v-backup/check-avb-chain.sh VBMETA BOOT DTBO VENDOR_BOOT`.
+2. GarlicOS's install = `vbmeta_a/b` + `vendor_boot_a/b` only (official
+   `Installer.apk` `res/83.img`, `res/YQ.img`); its boot combo needs **USB
+   unplugged** and goes to Android **recovery** when plugged in.
+3. BROM writes: bulk `rawdata` silently discards; `rawdata 0` commits; AVB
+   partitions (`vbmeta`) stall at the last chunk and wedge the eMMC. Use it only
+   for `boot0`-class partitions.
+4. **`CONFIG_KEXEC` is off** in the stock 5.4 kernel → no hand-off to mainline
+   from GarlicOS.
+5. **`fastboot` cannot write `boot0`** (eMMC boot hardware partition, no GPT entry).
+6. Fan is manual-only in the stock DT (`pwm-fan` has no cooling-levels/trips):
+   `echo 1 > /sys/class/hwmon/hwmon0/pwm_en; echo 255 > pwm1` → audible; `0 0` → silent.
+7. Backlight: `sprd_backlight` 0–255 (was 72). Audio volume: tinyalsa `HPL/HPR Gain`.
+
+> **Correction to an earlier claim:** mainline 7.2.9 **does** have Wi-Fi
+> (SC2355 SDIO, WPA2 only — see doc 24 §1). Plan B therefore keeps Wi-Fi; the
+> vendor `sc2355_sdio_wlan.ko` is *not* needed.
+
+## 3. Plan B2 — mainline via the `boot` partition (no BROM)
+
+Dual-slot: **slot b = Android (keep), slot a = Arch-R (experimental)**.
+`vbmeta`/`boot` are per-slot, so slot a work cannot break Android on b.
+
+Step 0 — preflight (5 min, no writes)
+```sh
+adb reboot bootloader && fastboot devices
+fastboot getvar current-slot          # expect b
+fastboot getvar partition-type:boot0  # expected: not found (confirms no fastboot boot0)
+```
+
+Step 1 — build the images
+```sh
+K=~/Andr36oid/rg405v-kernel/out            # kernel (31 M), dtb (42 K), ramdisk (645 K)
+AVB=~/Andr36oid/rg405v-backup/avbtool.py
+# 1a. initramfs: mount the SD rootfs (ext4/f2fs), switch_root, never touch /dev/watchdog*
+# 1b. boot.img v4 = our Image + that initramfs (page-size 4096)
+# 1c. disabled vbmeta
+python3 $AVB make_vbmeta_image --flags 2 --output vbmeta_disabled.img
+```
+
+Step 2 — the only unknown, tested without writing
+```sh
+fastboot boot boot.img        # runs from RAM; nothing on eMMC changes
+```
+- boots to Arch → proceed. Does not boot → stop and read the serial/console;
+  do not flash.
+
+Step 3 — commit to slot a only
+```sh
+fastboot flash boot_a boot.img
+fastboot flash vbmeta_a vbmeta_disabled.img
+fastboot --set-active=a
+fastboot reboot
+fastboot --set-active=b       # to return to Android
+```
+
+Rollback (per slot, all fastboot-only):
+```sh
+P=~/Andr36oid/rg405v-backup/pac-full-2026-11-30
+fastboot flash boot_a    $P/boot_a.img
+fastboot flash vbmeta_a  $P/vbmeta_a.img
+fastboot flash vendor_boot_a $P/vendor_boot_a.img
+```
+
+## 4. Fallback B1 — base618 SPL + SD U-Boot (needs BROM)
+
+Only if step 2 refuses an unsigned/disabled-vbmeta boot.
+- SD: write `~/Andr36oid/rg405v-kernel/artifacts/base618/base618-card.img`
+  (U-Boot + kernel + DTB + extlinux), then `artifacts/arch-install.sh /dev/<card>p3`.
+- `boot0`: base618 SPL, BROM **`rawdata 0`** only, read-back verified:
+  `spd_dump --wait 60 fdl fdl1 0x5500 fdl fdl2 0x9efffe00 exec rawdata 0 blk_size 65535 write_part boot0 <spl> read_part boot0 0 4096 chk.bin`
+- Known good way back: SPD Upgrade Tool (Windows VM, `spdflashtool/`) + PAC.
+
+## 5. Recovery matrix
+
+| symptom | cause | fix |
+|---|---|---|
+| bootloop → `1782:4d00` | AVB chain mismatch | restore matching set (checker first) |
+| device gone from USB | eMMC controller wedged by a stalled BROM write | unplug + hold power 15 s |
+| BROM write reports OK, data unchanged | bulk `rawdata` no-op | redo with `rawdata 0` |
+| Android won't boot after slot-a work | active slot is a | `fastboot --set-active=b` |
+| nothing works | — | SPD tool + PAC (Windows VM, `10.0.2.15` guest / host `10.0.2.2` SMB) |
+
+## 6. Artifact index
+
+| what | path |
+|---|---|
+| Avb checker + avbtool | `~/Andr36oid/rg405v-backup/check-avb-chain.sh`, `avbtool.py` |
+| Factory PAC images | `~/Andr36oid/rg405v-backup/pac-full-2026-11-30/` |
+| FDL1/FDL2 (BROM) | `~/Andr36oid/rg405v-backup/pac-extract-2026-11-30/` |
+| Mainline kernel build | `~/Andr36oid/rg405v-kernel/out/` |
+| Arch overlay (sway, archr, RA, pactl shim) | `~/Andr36oid/rg405v-kernel/artifacts/arch-overlay/` |
+| Arch install script | `~/Andr36oid/rg405v-kernel/artifacts/arch-install.sh` |
+| base618 SD image + SPL | `~/Andr36oid/rg405v-kernel/artifacts/base618/` |
+| GarlicOS payloads | `~/Andr36oid/rg405v-garlicos/payload/` (`83.img`, `YQ.img`) |
+| eMMC backups (pre-GarlicOS) | `~/Andr36oid/rg405v-backup/boot-slots-2026-11-28/` |
+| spd_dump (rebuildable) | `/tmp/opencode/spl_flash/spd_dump` — see §7 |
+| Live GarlicOS captures | `recon/20261201-garlicos-live/` |
+
+**Missing / must download:** `~/Andr36oid/downloads/ArchLinuxARM-aarch64-latest.tar.gz`
+(needed by `arch-install.sh`, only for fallback B1).
+
+## 7. Tooling notes
+
+- **spd_dump rebuild** (survives `/tmp` wipes):
+  clone `TomKing062/spreadtrum_flash`, patch `common.c` `unsigned long long time, unix;`
+  → `unixt` (3 replacements), build with
+  `-DUSE_LIBUSB=1 $(pkg-config --cflags libxml-2.0)` and `LIBS="-lm -lusb-1.0 $(pkg-config --libs libxml-2.0)"`.
+- **udev** for the console: `1782:4d00 MODE=0666` (qemu/libvirt needs it).
+- **Windows VM** (Boxes): USB controller must be `ich9-ehci1` + UHCI (Win7 has no
+  xHCI driver); hostdev is re-attached by `rg405v-usb-watch.service`; SMB shares
+  `\\10.0.2.2\pac` and `\share` (user `souhail`, pass `rg405v`).
+- Device shares Wi-Fi creds with the host: `Tenda_ED9470_5G / 1122334455`.
+
+## 8. Open questions
+
+1. Does the unlocked bootloader accept an **unsigned `boot.img`** or a
+   **`--flags 2` vbmeta**? → answered by `fastboot boot`.
+2. Is `fastboot --set-active` honoured on this bootloader? (never exercised here)
+3. Clean-boot resource numbers: GarlicOS vs Arch vs Android (current sample is a
+   hybrid recovery+chroot boot and invalid).
+4. PanVK feature level (unmeasured). Vulkan only exists on mainline.
+5. Fan on mainline: `fan-power-en-gpios` (ap_gpio 139) + userspace curve; the
+   stock DT has no trips, so a curve must be ours.
+
+## 9. Next actions (in order)
+
+- [ ] Preflight `getvar` (step 0) — no writes.
+- [ ] Build `boot.img` + `vbmeta_disabled.img`.
+- [ ] `fastboot boot` test.
+- [ ] If green: flash slot a, boot Arch-R, verify panel/touch/gamepad/audio/fan/Wi-Fi.
+- [ ] Then: PanVK measurement, Arch-R polish, Proton/FEX experiment (last).

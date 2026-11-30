@@ -7,6 +7,15 @@ be compacted and work resumed from this file alone. Mirrored in the device repos
 > `SHARED-KNOWLEDGE.md` (reusable findings) · `docs/DECISIONS.md` ·
 > `docs/RE-METHOD.md` · per-device repos below.
 
+> **2026-12-01 — RG405V: resume point for Arch-R.** The device is on the
+> factory **v1.23 Android 12** (SPD/PAC flash), bootloader unlocked, active slot
+> **b**; GarlicOS's `vbmeta`+`vendor_boot` are on eMMC (they enable SD boot and
+> are AVB-consistent with stock `boot`). Plan: keep Android on slot b, put
+> mainline 7.2.9 into **slot a** via `fastboot` (no BROM), tested first with
+> `fastboot boot`. Everything measured from a live GarlicOS session is in
+> `26-rg405v-garlicos-live-observations.md`; the step-by-step resume is
+> [`HANDOFF-ARCH-2026-12-01.md`](HANDOFF-ARCH-2026-12-01.md).
+
 ---
 
 > **2026-11-29 — RG405V Linux: a working system.** Mainline **7.2.9 boots from

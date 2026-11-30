@@ -151,8 +151,8 @@ A clean GarlicOS/Arch boot must be measured separately before any comparison wit
 
 Carries over unchanged:
 - Fan control: `hwmon0 pwm_en` + `pwm1`, userspace curve.
-- Wi-Fi driver stack and module order (mainline kernel will differ — sc2355 is vendor-only; on
-  mainline we need a different path, this is the one real regression risk).
+- Wi-Fi: the vendor stack (modules above) is *not* needed on mainline — doc 24 §1 confirms
+  SC2355 SDIO works on 7.2.9 (WPA2 only). The vendor path here is reference for bring-up only.
 - Input code targets (BTN 0x130–0x13e) and the Xbox-360 uinput identity.
 - Panel mode 480x640 portrait raster.
 
