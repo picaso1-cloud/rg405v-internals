@@ -259,3 +259,21 @@ documented base618 path and bypasses the wedging BROM entirely.
   boot gone; stock v1.23 gone. Rollback = factory PAC restore (SPD Upgrade Tool, proven).
 - After GammaOS root: dd boot0 (read-back verified), swap card to base618 → mainline auto-boots;
   card out → GammaOS.
+
+## 14. boot0 WRITE COMPLETE (2026-12-01 00:3x) — the safe path worked
+
+GarlicOS accidentally booted from its card (no combo needed with card present + USB once adb is up,
+adb shell = uid 0 root). From there, the kernel path committed instantly:
+
+    adb push spl-cm4.img /tmp/
+    echo 0 > /sys/block/mmcblk0/force_ro
+    dd if=/tmp/spl-cm4.img of=/dev/block/mmcblk0boot0 bs=1M conv=fsync
+    echo 1 > /sys/block/mmcblk0/force_ro
+    dd read-back 4 MiB -> sha256 fa259f... EXACT MATCH
+
+Pre-write backups on laptop: boot0/boot1-backup-2026-12-01.bin (both dc56ff3b stock), readback
+kept as boot0-readback-verified-2026-12-01.bin. GammaOS Next archive remains unused (root came
+free from GarlicOS; no OS was flashed). BROM attempts left boot0 untouched (section 12).
+
+State: eMMC boot0 = base618 open SPL (fa259f), boot1 = stock. Card in = mainline 7.2.9 from SD;
+card out = stock U-Boot -> Android/GarlicOS chain per 21-sd-boot-chain.md.
