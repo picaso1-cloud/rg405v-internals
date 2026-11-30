@@ -182,3 +182,38 @@ Only if step 2 refuses an unsigned/disabled-vbmeta boot.
   and use the BROM+`misc`+`set_active b` path as the rollback. Kernel iteration after that is a
   reflash of `boot_a` over fastboot.
 - If a reflash of `boot_a` over fastboot ever fails while in Android, the fallback is the SPD tool + PAC.
+
+## 11. Safety policy (agreed 2026-12-01)
+
+**No eMMC writes** (boot_a/b, boot0, uboot_a/b, vbmeta) until a deliberate decision is taken with
+the risk written down. Rationale: two of the three write paths are unproven (BROM stalls on AVB
+partitions; `fastboot boot` is a no-op, so a bad `boot_a` cannot be test-booted), and a brick costs
+a full SPD/PAC restore.
+
+### Zero-risk work that is still high value (SD card only)
+
+The eMMC already contains the SD-boot enabler (GarlicOS `vbmeta` + `vendor_boot`), and the stock
+5.4 kernel boots from `boot_a`. Everything on the SD card can be rewritten from the laptop, so this
+path cannot brick anything:
+
+1. Put an **Arch Linux ARM aarch64 rootfs** on the SD card, keeping `boot/init` (adapt it to Arch:
+   mount rootfs, bind mounts, chroot/exec).
+2. Copy the **vendor kernel modules + firmware** from the GarlicOS rootfs
+   (`/lib/modules/*.ko`, `/lib/firmware/`) — they match the running 5.4 kernel exactly.
+3. Bring up the same stack we documented: `retrogame_joypad` (singleadcjoy), `gpio-keys`,
+   sc2730 audio (tinyalsa / ALSA), `sprd_backlight`, `hwmon0 pwm_en`+`pwm1`, sc2355 Wi-Fi.
+4. GPU: the vendor **Mali blob** (GLES) — same driver family as Android, likely *faster* than
+   Panfrost for RetroArch/PPSSPP/Dolphin; no Vulkan.
+
+Outcome: an independent (non-Android) Arch system with full control and low overhead, built with
+zero eMMC risk. It also gives real numbers for the Android-vs-Linux comparison.
+
+### Deferred (needs exactly one eMMC write, decision later)
+
+- **boot0 ← base618 SPL** (BROM `rawdata 0`) → U-Boot + mainline kernel from SD. Kernel iteration
+  then lives on the card. Write type proven once (boot0), but the SPL changes the whole boot path.
+- **boot_a ← mainline image** (fastboot) + `vbmeta_a` flags 2. Faster to try, but a bad image
+  leaves slot a unbootable and fixable only via fastboot after booting slot b.
+
+Decision gate: only after the Arch-on-5.4 system is complete and measured do we decide whether
+Panfrost/PanVK/Vulkan is worth that single write.
