@@ -232,3 +232,30 @@ Risk comparison (revised):
 
 Procedure (boot0): BROM `rawdata 0` write → read back 4 MiB → compare to `fa259f…` → power on
 with the card → mainline. Iterate kernels by editing the card, never the eMMC.
+
+## 12. BROM boot0 write is IMPOSSIBLE on this unit (proven 2026-12-01, 3 attempts)
+
+- `write_part boot0` → `part not exist`: the FDL partition name is **`splloader`**, not `boot0`.
+- With `write_part splloader`: backup-read works, the write streams to **100 %** (42 Mb/s), then the
+  FDL link dies (`LIBUSB_ERROR_TIMEOUT`) and the content is **NOT committed** (verified with a fresh
+  session read-back: boot0 unchanged). `rawdata 0` did not help. Boot0 writes via Linux BROM are a
+  dead end on this unit. (Windows SPD Upgrade Tool wrote boot0 successfully on 11-30 via PAC.)
+- Root on factory Android v1.23 is blocked: `adb root` refused (production build), `/system/xbin/su`
+  exists but `/system` is mounted `nosuid` → `setgid failed`. Permissive SELinux doesn't help.
+- GarlicOS SD boot needs the exact combo (power, +1.5 s home/back, release at logo, USB unplugged)
+  and proved unreliable in practice.
+
+## 13. Decision: GammaOS Next (user, 2026-12-01)
+
+Factory Android → **GammaOS Next v1.1.0 Lite** (public release, Android 14, **Magisk root**).
+Purpose: a rooted eMMC OS so `boot0 ← base618 SPL` can be written through the kernel
+(`flash-spl-android.sh` method: `force_ro 0` → dd → read-back → `force_ro 1`), which is the
+documented base618 path and bypasses the wedging BROM entirely.
+
+- Release: `TheGammaSqueeze/GammaOSNext` tag `v.1.1.0-ANBERNICT618`, **RG405V Lite** (5 × 7z parts).
+- Flash: **fastbootd + FlashPartitions.sh (Linux)**, then `EraseUserData.sh`, reboot. No SPD tool.
+- Prereqs met: bootloader unlocked (`orange`), USB debugging on, microSD out during flash.
+- Consequences: GarlicOS-from-SD enabler (vbmeta/vendor_boot) is **replaced** → GarlicOS combo
+  boot gone; stock v1.23 gone. Rollback = factory PAC restore (SPD Upgrade Tool, proven).
+- After GammaOS root: dd boot0 (read-back verified), swap card to base618 → mainline auto-boots;
+  card out → GammaOS.
