@@ -608,3 +608,34 @@ systemctl {stop,start} emulationstation
 > cannot do WPA3/SAE), pacman, RetroArch + mesa installed. A full `pacman -Syu`
 > (421 packages, served from a locally seeded cache) is the resume point.
 > Start here: [`HANDOFF-ARCH-2026-11-29.md`](HANDOFF-ARCH-2026-11-29.md).
+
+---
+
+### 2026-11-30 — RG405V Linux: full handheld stack running (ArchR launcher)
+
+**Kernel + userspace end-to-end is working on the device.** The consolidated
+kernel-port knowledge (every block, every trap) is in
+[`24-rg405v-kernel-experience.md`](24-rg405v-kernel-experience.md).
+
+- **Frontend:** the **ArchR launcher** (`archr-linux/archr-launcher`, Rust +
+  SDL2) is ported and running under **sway** at boot — `archr-sway.service`
+  (enabled, `Restart=always`), games spawn through `/usr/bin/runemu.sh` into
+  RetroArch as a Wayland client (the compositor keeps the DRM master).
+  GarlicUI is retired (service disabled; the exit-and-loop `garlicui-run`
+  design is kept in the handoff as the KMSDRM alternative).
+- **Games verified:** Game Boy `dmg-acid2.gb` (sameboy) end-to-end from the
+  launcher; cores installed: sameboy, snes9x, pcsx_rearmed, mupen64plus_next.
+- **Buttons:** trainer-verified OEM codes, uinput bridge emits label-correct
+  slots; sdl2-compat/SDL3 auto-maps the pad (`A=b1 B=b2 X=b4 Y=b5`) and
+  **ignores** `SDL_GAMECONTROLLERCONFIG` — the bridge X/Y emission matches the
+  auto-map, RA profile uses `x=4 y=5`.
+- **Volume:** HPL/HPR gain (0..15, inverted) via `rg405v-volume`; `pactl` shim
+  feeds the launcher's slider; volume keys moved to their **own gpio-keys node**
+  because logind grabs any `power-switch` device (KEY_POWER) exclusively.
+- **Boot robustness:** session unit creates the `/storage` config layout and
+  seeds `system.cfg`; Wi-Fi is systemd-networkd and comes up unattended;
+  `RebootWatchdogUSec=20s` replaces systemd's 10-min default for the missing
+  restart handler.
+- **Open:** cooling fan (parked — trips hang the board; root-level `pwm-fan`
+  without maps, then manual `pwm1` test), reboot round-trip verification,
+  SNES/PSX/N64 library entries, display/UX polish (`libmali` dropdown is inert).
