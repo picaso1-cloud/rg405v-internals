@@ -208,12 +208,27 @@ path cannot brick anything:
 Outcome: an independent (non-Android) Arch system with full control and low overhead, built with
 zero eMMC risk. It also gives real numbers for the Android-vs-Linux comparison.
 
-### Deferred (needs exactly one eMMC write, decision later)
+### Correction (same day): the boot0 write is the LOW-risk route, not the risky one
 
-- **boot0 ← base618 SPL** (BROM `rawdata 0`) → U-Boot + mainline kernel from SD. Kernel iteration
-  then lives on the card. Write type proven once (boot0), but the SPL changes the whole boot path.
-- **boot_a ← mainline image** (fastboot) + `vbmeta_a` flags 2. Faster to try, but a bad image
-  leaves slot a unbootable and fixable only via fastboot after booting slot b.
+`21-sd-boot-chain.md` already documented the design: **one 4 MiB write to `boot0`** (open SPL),
+`boot1` untouched as hardware fallback, and *no card → stock U-Boot → Android*. We did exactly this
+on 2026-11-29 (mainline 7.2.9 booted from SD); the 11-30 recovery restored the stock SPL
+(`dc56ff3b`), and that single restore is the only reason mainline no longer boots.
 
-Decision gate: only after the Arch-on-5.4 system is complete and measured do we decide whether
-Panfrost/PanVK/Vulkan is worth that single write.
+Artifacts are ready:
+- SPL to write: `~/Andr36oid/rg405v-backup/base618-spl/spl-cm4.img`
+  = `fa259fd3527638db2ba01d194e83822ae65bb375299be0140dbb3f0944f65017` (4 MiB, DHTB header),
+  identical to the pre-restore dump `garlicos-emmc-2026-11-30/boot0.img`.
+- Stock to restore: `boot-slots-2026-11-28/splloader-boot0.img` = `dc56ff3b…`
+- Card image: `rg405v-kernel/artifacts/base618/base618-card.img` (2.1 GB, U-Boot + kernel + DTB + rootfs)
+
+Risk comparison (revised):
+
+| route | fallback | testability | verdict |
+|---|---|---|---|
+| **boot0 ← open SPL (4 MiB)** | `boot1` stock copy + BootROM check + user dump; no card → Android | proven 2026-11-29 | **preferred** |
+| `boot_a` ← mainline image | none; bad image = BROM only | none (`fastboot boot` is a no-op) | avoid |
+| SD-only (Arch on 5.4) | n/a | always | safe but no mainline/Panfrost |
+
+Procedure (boot0): BROM `rawdata 0` write → read back 4 MiB → compare to `fa259f…` → power on
+with the card → mainline. Iterate kernels by editing the card, never the eMMC.
