@@ -1,0 +1,40 @@
+Warning: Permanently added '192.168.1.9' (ED25519) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+== backlight
+sprd_backlight
+sprd_backlight max=255 cur=72
+== leds
+mmc0::
+mmc1::
+mmc2::
+sc27xx:blue
+sc27xx:green
+sc27xx:red
+== tinymix
+Number of controls: 284
+ctl	type	num	name                                    value
+0	INT	2	VBC DAC0 DSP MDG Set                    0, 1 (range 0->8191)
+1	INT	2	VBC DAC1 DSP MDG Set                    0, 4 (range 0->8191)
+2	INT	2	VBC DAC0 AUD MDG Set                    0, 1 (range 0->8191)
+3	INT	2	VBC DAC0 AUD23 MDG Set                  0, 0 (range 0->8191)
+4	INT	1	VBC_SRC_DAC0                            0 (range 0->48000)
+5	INT	1	VBC_SRC_DAC1                            0 (range 0->48000)
+6	INT	1	VBC_SRC_ADC0                            0 (range 0->48000)
+7	INT	1	VBC_SRC_ADC1                            0 (range 0->48000)
+8	INT	1	VBC_SRC_ADC2                            0 (range 0->48000)
+9	INT	1	VBC_SRC_ADC3                            0 (range 0->48000)
+10	INT	1	VBC_SRC_BT_DAC                          0 (range 0->48000)
+11	INT	1	VBC_SRC_BT_ADC                          0 (range 0->48000)
+12	INT	1	VBC_SRC_FM                              0 (range 0->48000)
+13	INT	2	VBC DAC0 DG Set                         30, 30 (range 0->127)
+14	INT	2	VBC DAC1 DG Set                         0, 0 (range 0->127)
+15	INT	2	VBC ADC0 DG Set                         0, 0 (range 0->127)
+16	INT	2	VBC ADC1 DG Set                         0, 0 (range 0->127)
+17	INT	2	VBC ADC2 DG Set                         0, 0 (range 0->127)
+18	INT	2	VBC ADC3 DG Set                         0, 0 (range 0->127)
+19	INT	2	VBC FM DG Set                           0, 0 (range 0->127)
+20	INT	2	VBC ST DG Set                           0, 0 (range 0->127)
+21	INT	2	OFFLOAD DG Set                          0, 0 (range 0->4096)
+22	INT	2	VBC_SMTHDG_DAC0                         0, 0 (range 0->65535)
