@@ -1,0 +1,54 @@
+Warning: Permanently added '192.168.1.9' (ED25519) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+Linux localhost 5.4.161 #1 SMP PREEMPT Fri Aug 11 22:50:30 CST 2023 aarch64 GNU/Linux
+== cmdline
+earlycon console=ttySPRD1,115200n8 loglevel=1 init=/init root=/dev/ram0 rw printk.devkmsg=on androidboot.boot_devices=soc/soc:ap-apb/71400000.sdio dummy_hcd.num=0 swiotlb=1 initcall_debug=1 androidboot.hardware=ums512_1h10 lcd_id=IDffff lcd_name=lcd_d53e6ea8966_mipi_2lane_960X544 lcd_base=9e000000 lcd_size=640x480 logo_bpix=24 androidboot.ddrsize=4096M androidboot.ddrsize.range=[4096,5120) androidboot.lwfq.type=0 androidboot.auto.efuse=T618 androidboot.auto.chipid=UMS512-AC  sysdump_magic=80001000 sysdump_re_flag=1  androidboot.wdten=e551  androidboot.dswdten=disable modem=shutdown androidboot.mode=recovery ltemode=lcsfb rfboard.id=0 rfhw.id=32816 crystal=6 32k.less=1 marlin.clktype=0 wifionly=1 dataonly=0 androidboot.product.hardware.sku=wifionly androidboot.pmic.chipid=2730 m androidboot.verifiedbootstate=orange androidboot.flash.locked=0  androidboot.serialno=79783730379533 buildvariant=user androidboot.dtbo_idx=1 androidboot.vbmeta.device=PARTUUID=1.0 androidboot.vbmeta.avb_version=1.1 androidboot.vbmeta.device_state=unlocked androidboot.vbmeta.hash_alg=sha256 androidboot.vbmeta.size=46400 androidboot.vbmeta.digest=a8999258cb4f23cf97e4ecbcaa0997733f60da5fbbdcd829fa0aa1e7422840a7 androidboot.vbmeta.invalidate_on_error=yes androidboot.veritymode=enforcing androidboot.slot_suffix=_b androidboot.force_normal_boot=0 bootcause="Keypad trigger to recovery" pwroffcause="write pwroff" charge.shutdown_rtc_time=-1  charge.charge_cycle=-1  charge.basp=-1  charge.total_mah=538317998  androidboot.vendor.skip.init=0
+== model
+Spreadtrum UMS512-1H10 SoC
+== cpuinfo
+processor	: 0
+BogoMIPS	: 52.00
+Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm lrcpc dcpop asimddp
+CPU implementer	: 0x41
+CPU architecture: 8
+CPU variant	: 0x1
+CPU part	: 0xd05
+CPU revision	: 0
+
+processor	: 1
+BogoMIPS	: 52.00
+Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm lrcpc dcpop asimddp
+CPU implementer	: 0x41
+CPU architecture: 8
+CPU variant	: 0x1
+CPU part	: 0xd05
+CPU revision	: 0
+
+processor	: 2
+BogoMIPS	: 52.00
+Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm lrcpc dcpop asimddp
+CPU implementer	: 0x41
+CPU architecture: 8
+CPU variant	: 0x1
+CPU part	: 0xd05
+CPU revision	: 0
+
+processor	: 3
+BogoMIPS	: 52.00
+Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm lrcpc dcpop asimddp
+== cpufreq
+/sys/devices/system/cpu/cpufreq/policy0 gov=performance avail=614400 768000 962000 1144000 1228800 1482000 1536000 1716000 1820000 2002000 
+/sys/devices/system/cpu/cpufreq/policy6 gov=performance avail=1228800 1482000 1536000 1742000 1872000 2002000 
+== devfreq
+cpp-dvfs cur=0 gov=cpp_dvfs
+dcam-axi-dvfs cur=0 gov=dcam_axi_dvfs
+dcam-if-dvfs cur=0 gov=dcam_if_dvfs
+dpu cur=307200000 gov=dpu_dvfs
+fd-dvfs cur=0 gov=fd_dvfs
+isp-dvfs cur=0 gov=isp_dvfs
+jpg-dvfs cur=0 gov=jpg_dvfs
+mtx-dvfs cur=0 gov=mtx_dvfs
+vdsp cur=512000000 gov=vdsp_dvfs
+vsp cur=384000000 gov=vsp_dvfs

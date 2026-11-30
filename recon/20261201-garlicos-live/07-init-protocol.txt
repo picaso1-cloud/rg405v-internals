@@ -1,0 +1,39 @@
+Warning: Permanently added '192.168.1.9' (ED25519) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+#!/bin/sh
+
+# Start the gamepad provider
+gamepad &
+
+# Start the audio provider
+audio &
+
+# Start the display provider
+display &
+
+# Be crash resistant
+while true
+do
+	if [ -f /tmp/command ]
+	then
+		# Move the command (so we don't risk getting deadlocked by crashing processes)
+		mv /tmp/command /tmp/current_command
+
+		# Execute the command
+		/bin/sh /tmp/current_command
+	else
+		# Start GarlicUI
+		garlicui
+	fi
+done
+== bins
+-rwxr-xr-x    1 root     root         34168 May  4  2024 /usr/bin/audio
+-rwxr-xr-x    1 root     root         19176 May  4  2024 /usr/bin/display
+-rwxr-xr-x    1 root     root         34240 May  4  2024 /usr/bin/gamepad
+-rwxr-xr-x    1 root     root       1034184 May  4  2024 /usr/bin/garlicui
+== cmds in launcher
+shutdown
+volume_down
+volume_up

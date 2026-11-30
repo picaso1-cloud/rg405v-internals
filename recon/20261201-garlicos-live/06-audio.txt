@@ -1,0 +1,17 @@
+Warning: Permanently added '192.168.1.9' (ED25519) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+== audio provider strings
+mixer_open
+mixer_close
+mixer_ctl_set_array
+mixer_ctl_get_percent
+mixer_ctl_get_value
+mixer_ctl_set_percent
+mixer_ctl_set_value
+mixer_ctl_get_num_values
+mixer_get_ctl
+mixer_get_ctl_by_name
+mixer_ctl_get_type
+mixer_ctl_set_enum_by_string

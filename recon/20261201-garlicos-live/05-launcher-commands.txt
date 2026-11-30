@@ -1,0 +1,49 @@
+Warning: Permanently added '192.168.1.9' (ED25519) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+-rwxr-xr-x    1 root     root         34168 May  4  2024 /usr/bin/audio
+-rwxr-xr-x    1 root     root         19176 May  4  2024 /usr/bin/display
+-rwxr-xr-x    1 root     root         34240 May  4  2024 /usr/bin/gamepad
+-rwxr-xr-x    1 root     root       1034184 May  4  2024 /usr/bin/garlicui
+== launcher cmds
+abi-note.c
+abort
+absolute_file_path
+absolute_path
+acceleration_multiplier
+access
+actions
+active
+active_context_menu
+alloca
+application
+argc
+argv
+array_size
+atomic_wide_counter.h
+attributes
+atype
+background
+background_color
+bars
+battery
+battery.c
+battery.h
+battery_capacity_path
+battery_charger_online_status_path
+battery_color
+battery_fill_padding
+battery_is_charging
+battery_outline_width
+battery_percentage
+battery_render
+begin_code.h
+bindtextdomain
+bitsperlong.h
+blit_fill
+blit_hw
+blit_sw
+block_end
+block_end_len
+block_start

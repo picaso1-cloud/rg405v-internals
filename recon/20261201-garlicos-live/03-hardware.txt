@@ -1,0 +1,92 @@
+Warning: Permanently added '192.168.1.9' (ED25519) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+== hwmon
+-- hwmon0 pwmfan
+   pwm1=0
+   pwm_en=0
+   waiting_for_supplier=0
+-- hwmon1 sc27xx_fgu
+   curr1_average=204
+   curr1_input=217
+   in0_average=4106
+   in0_input=4108
+   temp1_input=33900
+   temp1_label=temp
+   temp2_label=temp ambient
+   waiting_for_supplier=0
+-- hwmon2 aw32257
+   temp1_input=30000
+   waiting_for_supplier=0
+-- hwmon3 aw32257
+   temp1_input=30000
+   temp1_label=temp
+   temp2_label=temp ambient
+   waiting_for_supplier=0
+-- hwmon4 battery
+   curr1_average=194
+   curr1_input=141
+   curr1_max=496
+   in0_average=4105
+   in0_input=4100
+   in0_max=4300
+   temp1_input=33900
+   temp1_label=temp
+   temp2_input=
+   temp2_label=temp ambient
+   waiting_for_supplier=0
+-- hwmon5 wireless
+   temp1_label=temp
+   temp2_label=temp ambient
+   waiting_for_supplier=0
+-- hwmon6 ac
+   temp1_label=temp
+   temp2_label=temp ambient
+   waiting_for_supplier=0
+-- hwmon7 usb
+   temp1_label=temp
+   temp2_label=temp ambient
+   waiting_for_supplier=0
+== thermal
+thermal_zone0 board-thmzone 
+thermal_zone1 soc-thmzone 
+thermal_zone10 ank4-thmzone 
+thermal_zone11 ank5-thmzone 
+thermal_zone12 cputop-thmzone 
+thermal_zone13 gpuank2-thmzone 
+thermal_zone14 osctsen-thmzone 
+thermal_zone15 outtsen-thmzone 
+thermal_zone16 aw32257 30000
+thermal_zone2 prometheus6-tzone0 
+thermal_zone3 prometheus6-tzone1 
+thermal_zone4 prometheus7-thmzone 
+thermal_zone5 ank0-thmzone 
+thermal_zone6 ank1-thmzone 
+thermal_zone7 gpu-thmzone 
+thermal_zone8 ank2-thmzone 
+thermal_zone9 ank3-thmzone 
+== power
+-- ac
+-- aw32257
+   status=Charging
+   health=Unknown
+-- battery
+   capacity=100
+   status=Charging
+   voltage_now=4100000
+   current_now=141000
+   health=Good
+-- sc27xx-fgu
+   capacity=1000
+   status=Charging
+   voltage_now=4100000
+   current_now=141000
+   health=Good
+-- usb
+-- wireless
+== asound
+ 0 [sprdphonesc2730]: sprdphone-sc273 - sprdphone-sc2730
+                      sprdphone-sc2730
+== drm
+card0-DSI-1 connected enabled 480x640 

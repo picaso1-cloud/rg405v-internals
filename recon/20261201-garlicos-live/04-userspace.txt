@@ -1,0 +1,49 @@
+Warning: Permanently added '192.168.1.9' (ED25519) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+== os
+NAME=Buildroot
+VERSION=-g5693a10255
+ID=buildroot
+VERSION_ID=2023.05-git
+PRETTY_NAME="Buildroot 2023.05-git"
+== init.d
+S01syslogd
+S02klogd
+S02sysctl
+S10udev
+S20seedrng
+S40network
+S50dropbear
+rcK
+rcS
+== providers
+gamepad: missing
+audio: missing
+display: missing
+garlicui: missing
+== modules
+164
+== modinfo wlan
+== partitions
+avbmeta_rs_a
+avbmeta_rs_b
+boot_a
+boot_b
+cache
+common_rs1_a
+common_rs1_b
+common_rs2_a
+common_rs2_b
+dtb_a
+dtb_b
+dtbo_a
+dtbo_b
+fbootlogo
+gnssmodem_a
+gnssmodem_b
+hypervsior_a
+hypervsior_b
+init_boot_a
+init_boot_b

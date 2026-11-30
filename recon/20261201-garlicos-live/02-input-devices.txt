@@ -1,0 +1,88 @@
+Warning: Permanently added '192.168.1.9' (ED25519) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+I: Bus=0018 Vendor=dead Product=beef Version=28bb
+N: Name="goodix-ts"
+P: Phys=input/ts
+S: Sysfs=/devices/virtual/input/input0
+U: Uniq=
+H: Handlers=event0 sysdump 
+B: PROP=2
+B: EV=b
+B: KEY=1c00 0 0 0 0 0
+B: ABS=6e1800000000000
+
+I: Bus=0019 Vendor=0001 Product=0001 Version=0100
+N: Name="gpio-keys"
+P: Phys=gpio-keys/input0
+S: Sysfs=/devices/platform/gpio-keys/input/input1
+U: Uniq=
+H: Handlers=event1 sysdump 
+B: PROP=0
+B: EV=100003
+B: KEY=1c000000000000 0
+
+I: Bus=0019 Vendor=484b Product=1101 Version=0100
+N: Name="retrogame_joypad"
+P: Phys=retrogame_joypad/input0
+S: Sysfs=/devices/platform/singleadc-joypad/input/input3
+U: Uniq=
+H: Handlers=event2 sysdump 
+B: PROP=0
+B: EV=b
+B: KEY=6fdb000000000000 0 40000000 10 0
+B: ABS=30027
+
+I: Bus=0018 Vendor=abcd Product=abcd Version=01ab
+N: Name="touch_joypad"
+P: Phys=input/touch_joypad
+S: Sysfs=/devices/platform/singleadc-joypad/input/input2
+U: Uniq=
+H: Handlers=event3 sysdump 
+B: PROP=2
+B: EV=b
+B: KEY=400 6fdb000000000000 0 40000000 10 0
+B: ABS=265000000030027
+
+I: Bus=0000 Vendor=0000 Product=0000 Version=0000
+N: Name="sc27xx:vibrator"
+P: Phys=
+S: Sysfs=/devices/platform/soc/soc:aon/32100000.spi/spi_master/spi4/spi4.0/32100000.spi:pmic@0:vibrator@1b90/input/input4
+U: Uniq=
+H: Handlers=event4 
+B: PROP=0
+B: EV=200001
+B: FF=107030000 0
+
+I: Bus=0000 Vendor=0000 Product=0000 Version=0000
+N: Name="sprdphone-sc2730 Headset Jack"
+P: Phys=ALSA
+S: Sysfs=/devices/platform/sound@0/sound/card0/input5
+U: Uniq=
+H: Handlers=event5 
+B: PROP=0
+B: EV=21
+B: SW=14
+
+I: Bus=0000 Vendor=0000 Product=0000 Version=0000
+N: Name="sprdphone-sc2730 Headset Keyboard"
+P: Phys=ALSA
+S: Sysfs=/devices/platform/sound@0/sound/card0/input6
+U: Uniq=
+H: Handlers=event6 sysdump 
+B: PROP=0
+B: EV=3
+B: KEY=18 400000000 0 c000000000000 0
+
+I: Bus=0003 Vendor=045e Product=028e Version=0001
+N: Name="Internal Gamepad"
+P: Phys=
+S: Sysfs=/devices/virtual/input/input7
+U: Uniq=
+H: Handlers=event7 sysdump 
+B: PROP=0
+B: EV=b
+B: KEY=7cff000800000000 0 0 0 0
+B: ABS=3003f
+
