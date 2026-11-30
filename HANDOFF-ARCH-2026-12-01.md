@@ -153,3 +153,32 @@ Only if step 2 refuses an unsigned/disabled-vbmeta boot.
 - [ ] `fastboot boot` test.
 - [ ] If green: flash slot a, boot Arch-R, verify panel/touch/gamepad/audio/fan/Wi-Fi.
 - [ ] Then: PanVK measurement, Arch-R polish, Proton/FEX experiment (last).
+
+## 10. Test round results (2026-12-01 late) — read before flashing anything
+
+1. **`fastboot boot` is a no-op on this bootloader.** It transfers the image and prints
+   `Booting OKAY`, then the device lands in **fastbootd** (`ro.bootmode=fastboot`). Verified with
+   *both* our mainline image and the stock PAC `boot_a`. → There is no zero-write way to test a kernel.
+2. **`fastboot --set-active=a` works** (`Setting current slot to 'a' OKAY`).
+3. **Black screen + fan running + no USB + no LED** was *not* a bad slot. `misc` still had the old
+   **`bootonce-bootloader`** BCB at offset 0 (and `_b` at offset 2048). Every boot obeyed it →
+   download mode/fastbootd → black screen.
+4. **Recovery that worked** (from BROM, `1782:4d00`, retry until the FDL connects):
+   ```sh
+   spd_dump --wait 25 --verbose 1 fdl fdl1 0x5500 fdl fdl2 0x9efffe00 exec \
+       rawdata 0 blk_size 65535 write_part misc <PAC>/misc.img set_active b
+   ```
+   `misc` writes are the reliable class; after this Android booted normally on slot b.
+5. `spd_dump set_active b` alone works (writes `w_mem_to_part_offset: wrote to 1 part(s) for VAB device`),
+   but it does **not** clear the BCB command — always rewrite `misc` first if a stale command is suspected.
+
+### Revised plan
+
+- The `fastboot boot` step in §3 is **removed**. Testing the mainline kernel requires writing it
+  somewhere: `boot_a` (fastboot) or the SD (base618 SPL in `boot0`, BROM).
+- The safety net for a bad `boot_a` is now *proven*: device falls back to BROM → rewrite `misc` from
+  the PAC + `set_active b` → Android returns, with no writes to `boot_a` needed.
+- Therefore: **flash `boot_a` with the mainline image and `vbmeta_a` (flags 2)**, keep slot b Android,
+  and use the BROM+`misc`+`set_active b` path as the rollback. Kernel iteration after that is a
+  reflash of `boot_a` over fastboot.
+- If a reflash of `boot_a` over fastboot ever fails while in Android, the fallback is the SPD tool + PAC.
