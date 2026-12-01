@@ -165,3 +165,23 @@ autologin (direct-bash), fan GPIO (779 asserted = spinning), boot chain.
 **Open on this boot:** wlan0 up (driver loaded) but unassociated — wpa_supplicant + libnl being
 serial-transferred now (iwd retired on 7.2.9). Remaining Phase A after Wi-Fi: audio, buttons evtest
 confirmation, sticks, touch, then Phase B/C.
+
+## 11. FAN SOLVED (2026-12-02) + smart curve deployed
+
+Root cause of "fan never spun": the fan PWM is **PWM ch0 of the controller at physical 0x32260000**
+(= tree node `pwm@260000` under `bus@32000000` — the AON-bus address-translation trap from doc 24).
+thwonp's nested `pwm-fan` child under the pwm node was **never populated as a platform device**.
+Fix: root-level `pwm-fan` node (`pwms = <&pwm 0 40000>`, 25 kHz) + `fan-supply` =
+`regulator-fan-power` wrapping GPIO 139, compiled with cpp+dtc (kbuild dtb routing is broken on
+this host — use `scripts/dtc/dtc` directly, mind SIGPIPE when piping dtc).
+
+Result: `hwmon3` name=`pwmfan` appears, `pwm1` controls the fan (0 = silent, 255 = max).
+Control stack (deployed live, also in `rg405v-kernel/artifacts/rootfs-overlay/`):
+- `rg405v-fand.service` → `/usr/local/bin/rg405v-fanctl` (POSIX sh loop, 5 s)
+- `/etc/rg405v-fan.conf`: `CURVE="45:0 55:64 62:128 68:192 75:224 82:255"`, `HYSTERESIS=3`,
+  hottest of zones 0/1/2/10/11; **battery-first: off below 45 °C**, full at 82 °C
+- boot fan power: GPIO 779 (fan-gpio.service) asserted; speed = pwm1 only
+- verified live: idle 29 °C → pwm1=0 (silent); sweep 0..255 responsive
+
+Remaining Phase A on this 7.2.9 boot: audio (install pipewire after pacman fix), buttons evtest,
+sticks, touch; then Phase B (boot speed) + Phase C (Arch userland, launcher, cores).
