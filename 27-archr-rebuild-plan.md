@@ -134,3 +134,34 @@ Full GPT reformat (`build-card-fresh.sh`), nothing inherited:
 Known-unknowns for the device session: display on 7.1 (panel driver =y, blob identical to
 rotate's proven one — but untested on-device), serial console behavior on a fresh rootfs,
 first-boot network wait. Phase A checklist (doc 27 §2) is the acceptance list.
+
+## 10. First live boot of the fresh card — results (2026-12-01 late)
+
+**Working immediately:** display pipeline (panel probed at boot, fb0 live, backlight on), serial
+autologin (direct-bash), fan GPIO (779 asserted = spinning), boot chain.
+
+**Solved mysteries (root causes, not guesses):**
+1. "Black display" = **three stacked causes**: (a) `rg405v-console.service` correctly unbinds fbcon
+   after boot (panel black by design until a UI runs), (b) the card's DTB shipped the **Rotate's
+   720×720 panel blob** (thwonp reused it) — vendor DT proves this device is **480×640 raster
+   (hactive=0x1e0, vactive=0x280; glass 109×62; landscape = 640×480)**, (c) fbcon rendered into the
+   wrong geometry = the "shadow lines". Fix: proven panel blob (`ums512-rg405v-touch.dtb`, timings
+   `480,197,2,249 / 640,26,2,22` + full vendor init) → **landscape console visible**.
+2. "Boots straight to Android with card" = **vendor U-Boot boots extlinux via bootm → the kernel
+   MUST be a mkimage uImage** (bare Image = silent fallthrough to eMMC). Fix: gzip + mkimage wrap
+   (load/entry 0x80080000) — now in `build-card-fresh.sh`.
+3. "Still Android" (2nd attempt) = **SBL/partition identity**: the fresh GPT must carry the original
+   type GUIDs + names ("uboot"/"bootfs"/"rootfs") — the SPL locates p1 by them.
+4. "Login incorrect" = **2026-era ALARM tarballs no longer ship root/root** (yescrypt hash of an
+   unknown password). Fix: openssl `$6$` hash written into shadow + **direct-bash serial autologin**
+   (`bash --noprofile --norc` as the getty ExecStart — no login/PAM at all).
+5. **iwd cannot work on the vendor 7.2.9 kernel**: it needs AF_ALG (algif_hash/algif_skcipher),
+   absent from Anbernic's build. Fix: **wpa_supplicant** (OpenSSL userspace crypto) + networkd DHCP.
+6. Wi-Fi modules must match the *exact* running build: today's tree build (`7.2.9+`) refuses to load
+   (`Exec format error`). The real modules live in `base618-card.img` p3 — extracted and staged.
+7. Serial channel rules (final): paced 16-byte writes, `\r` endings, `cfmakeraw`, wait for prompt
+   markers — tools: `tools/console5.py` (login+cmd), `tools/xfer.py` (base64 bulk via dd).
+
+**Open on this boot:** wlan0 up (driver loaded) but unassociated — wpa_supplicant + libnl being
+serial-transferred now (iwd retired on 7.2.9). Remaining Phase A after Wi-Fi: audio, buttons evtest
+confirmation, sticks, touch, then Phase B/C.
