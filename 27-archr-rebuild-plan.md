@@ -100,3 +100,20 @@ PanVK/Vulkan measurement (mainline only), Proton/FEX x86 experiment, GammaOS Nex
 A GitHub token was pasted in chat; pushes use SSH (`git@github.com:picaso1-cloud/...`) and worked
 all session — the token is **not needed and must not be stored in the repo**. Revoke it at
 github.com/settings/tokens.
+
+## 8. Progress log
+
+- 2026-12-01: beebono tree cloned (`~/Andr36oid/rg-rotate-linux`, submodule linux-7-1-sprd).
+  **Discovery: the RG405V is a near-sibling of the RG Rotate** — same button GPIOs (26/25/97/86/
+  116/112/88/113/14/1/3/2/55/87/124), same hall (54), same vol (pmic_eic 4 / ap_gpio 30) and power
+  (pmic_eic 1), same panel (byte-identical `rocknix,generic-dsi` blob) + backlight (pwm ch2, 4095,
+  default 2650) + avdd/avee regulators (15/138). Deltas only: sticks (singleadc-joypad, amux on
+  pmic_adc ch2), THUMBL gpio20, THUMBR gpio23, Home gpio126 = KEY_F10, KEY_BACK on gpio124, fan.
+- Built: `ums512-rg405v.dts` (rotate + deltas; `make-rg405v-dts.py` in the kernel tree) + rocknix
+  singleadc driver port (`drivers/input/joystick/rocknix-singleadc-joypad.c`) extended with the
+  RG405V ADC power GPIOs (en/ctl1-4 asserted at probe). `CONFIG_INPUT_ROCKNIX_SINGLEADC_JOYPAD=y`,
+  `CONFIG_SENSORS_PWM_FAN=y` in `ums512_defconfig`. Kernel commit `63142bd9` (local).
+- Card iteration tool: `rg405v-kernel/build-card.sh` (kpath / full).
+- Fan power: GPIO 139 wrapped as `regulator-fan-power` (`fan-supply` of pwm-fan — mainline pwm-fan
+  has regulator support, no GPIO property).
+- Next: build Image+DTB (running), then on-device A0–A6 verification per phase A.
