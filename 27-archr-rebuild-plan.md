@@ -117,3 +117,20 @@ github.com/settings/tokens.
 - Fan power: GPIO 139 wrapped as `regulator-fan-power` (`fan-supply` of pwm-fan — mainline pwm-fan
   has regulator support, no GPIO property).
 - Next: build Image+DTB (running), then on-device A0–A6 verification per phase A.
+
+## 9. Card rebuilt fresh (2026-12-01 19:1x) — READY TO BOOT
+
+Full GPT reformat (`build-card-fresh.sh`), nothing inherited:
+- p1 16 MiB: U-Boot (DHTB, from proven base618 image)
+- p2 512 MiB: Image.uimg = beebono 7.1 (`7.1.0-rc1-sprd-ums512+`) + `ums512-rg405v.dtb` +
+  fresh extlinux (single `rg405v` entry, root=PARTUUID)
+- p3 238 G: **fresh Arch Linux ARM** — 7.1 modules + depmod, SC2355/AGDSP/BT firmware,
+  root ssh key (laptop `id_ed25519`, generated tonight), iwd seeded for Tenda + ISLA BLANCA 1,
+  bracketed-paste off, services: sshd/iwd/networkd/timesyncd/serial-getty@ttyGS0/
+  rg405v-console/rocknix-joypad-bind/pacman-keyring firstboot
+- p3 PARTUUID pinned `19236d76-…` (matches extlinux/fstab)
+- eMMC untouched: boot0 = base618 SPL (fa259f), boot1 stock.
+
+Known-unknowns for the device session: display on 7.1 (panel driver =y, blob identical to
+rotate's proven one — but untested on-device), serial console behavior on a fresh rootfs,
+first-boot network wait. Phase A checklist (doc 27 §2) is the acceptance list.
