@@ -185,3 +185,21 @@ Control stack (deployed live, also in `rg405v-kernel/artifacts/rootfs-overlay/`)
 
 Remaining Phase A on this 7.2.9 boot: audio (install pipewire after pacman fix), buttons evtest,
 sticks, touch; then Phase B (boot speed) + Phase C (Arch userland, launcher, cores).
+
+## 12. Phase C additions (2026-12-02): HUD/overlay + input test
+
+**C5 — HUD / status overlay (MangoHud-style):**
+- in-game: **MangoHud** (AUR; GL/GLES interposer works with Panfrost; Vulkan metrics once PanVK is
+  enabled on mainline). Metrics: FPS, frame time, CPU/GPU temps (thermal_zone*), RAM, battery
+  (/sys/class/power_supply/battery), **fan** (hwmon pwmfan pwm1 %), backend label (GLES/PanVK/FEX).
+- always-on top bar: minimal reader loop in the launcher session (SDL overlay or swaybar script):
+  cpu load/freq (policy*/scaling_cur_freq), gpu devfreq, meminfo, battery, fan pwm, temps.
+  Keep it a separate small daemon so the launcher stays untouched.
+
+**C6 — button test + canonical mapping:**
+- `zoltcode/Gamepad_Tester` is an Android APK (not applicable on Linux); equivalent coverage:
+  `evtest` (raw), `jstest-sdl` (archr-linux org repo — SDL gamepad view), plus the launcher itself.
+- mapping canonical from doc 26 (BTN 0x130–0x13e, sticks X/Y + Z/RZ, dpad); deliver as
+  SDL_GAMECONTROLLERCONFIG (archr-joypad repo from the same org may already hold the mapping).
+- acceptance: every physical button + both sticks + L3/R3 register, dpad + face labels match
+  the printed shell, and the launcher navigates fully on the pad alone.
