@@ -2,8 +2,26 @@
 
 **Date:** 2026-12-01 · **Status:** ACTIVE PLAN · supersedes the ad-hoc session ordering.
 Sources: docs 20/21/22/24/26, `HANDOFF-ARCH-2026-12-01.md` §10–15, tonight's session results.
-External reference: <https://wiki.nura.eco/wiki/Unisoc_Tiger_T610/T618_(UMS512)> (Anubis-blocked
-2026-12-01, retry via cache — boot chain + U-Boot logic notes expected there).
+External references (fetched 2026-12-01):
+- <https://wiki.nura.eco/wiki/Unisoc_Tiger_T610/T618_(UMS512)> — via `r.jina.ai` proxy. sharkl5pro;
+  key links: Veynamer/linux (close-to-mainline UMS512), codeberg.org/ums9230-mainline (the line
+  beebono's kernel forks), HMD-provided U-Boot source.
+- **`github.com/beebono/rg-rotate-linux`** (cloned to `~/Andr36oid/rg-rotate-linux`) — RG Rotate,
+  same SoC. Mainline 7.1 SPRD fork with PROVEN per-subsystem work we can adopt wholesale:
+  full DSP-mediated audio (AGDSP boot + VBC profile 961216512 + AW87391 amp + asound.state recipe),
+  from-scratch SC2355 Wi-Fi (176 Mbit/s) + Bluetooth hci0, register-level cpufreq + thermal trips,
+  Panfrost GPU (+ ums512 clk reset fix), UART, SD UHS-I, gpio-keys input with pad-mux map.
+
+### Strategy change (2026-12-01): adopt beebono's kernel tree, build an RG405V DTS
+
+The RG405V DTS = beebono `ums512-rg-rotate.dts` + our device blocks (extracted from the vendor
+GarlicOS DTB, facts in `rg405v-kernel/dts/rg405v-device-facts.md`):
+`pwm-fan` (PWM@32260000 ch0 + fan-power-en GPIO 139), `singleadc-joypad` (17-button GPIO map,
+amux 4-ch, ADC ch2, sticks X/Y+Z/RZ, dpad→HAT0), `sprd,generic-mipi-panel` (480×640) +
+pwm-backlight ch2, goodix gt911, vol/power gpio-keys, hall on GPIO 54.
+Boot chain stays ours (boot0 fa259f + base618 card p1/p2 — `rg405v-kernel/build-card.sh`
+stages kernel+DTB onto the card in seconds). Rootfs: Debian via beebono's
+`build_sdcard_debian.sh` (proven, unprivileged) first; Arch ARM swap per doc 22 stays Phase C.
 
 ## 0. Ground truth — what is proven and stays
 
