@@ -223,3 +223,26 @@ sticks, touch; then Phase B (boot speed) + Phase C (Arch userland, launcher, cor
   sway config exec (proven).
 - Next: install retroarch + cores so A Open launches; sticks need the rocknix joypad module for this
   kernel (not in thwonp build) or the 7.1 kernel; HUD/MangoHud; input test page.
+
+## 14. Userland round 2 (2026-12-02 ~02:00)
+
+- **Wi-Fi in the launcher**: `wifictl` re-implemented over wpa_cli (iwd impossible on the vendor
+  kernel). Contract: `scanlist --detail` -> `ssid<TAB>security<TAB>signal<TAB>connected<TAB>known`
+  (verified: `Tenda_ED9470_5G WPA2 -56 1 1`), `connect <ssid> <psk>`, `forget`, `enable`, `disable`.
+  `wpa_cli` (missing from the manual wpa_supplicant extraction) deployed.
+- **RetroArch + cores** installed (retroarch, gambatte, snes9x, pcsx_rearmed, mednafen_psx,
+  mupen64plus_next, mednafen_supergrafx). **ARMSX2 nightly Linux arm64 libretro core** (PS2) at
+  /usr/lib/libretro/armsx2_libretro.so; ps2 system in the catalog (T618 will be slow; test anyway).
+- **PortMaster**: full tree at /usr/config/PortMaster (24 MB) + start_portmaster.sh +
+  portmaster_sway_fullscreen.sh; entry `/storage/roms/ports/PortMaster.sh` -> `foot --fullscreen -e
+  start_portmaster.sh` (foot from the ArchR image; the TUI needs a terminal, which the launcher
+  handoff does not provide).
+- **Moonlight**: /usr/bin/moonlight deployed (collection appears when the binary exists).
+- **Volume keys/OSD**: input.service (input_sense) + archr-osd deployed; PulseAudio via pipewire +
+  pipewire-pulse now answering pactl (XDG_RUNTIME_DIR=/var/run/0-runtime-dir layout).
+- **Tools**: /usr/config/modules (18 scripts) synced to /storage/.config/modules; tools+ports systems
+  in the catalog.
+- Session: sway.service (transform 90) + archr-launcher-session.service (supervisor, restart on
+  exit) both enabled; XDG_RUNTIME_DIR=/var/run/0-runtime-dir everywhere (ArchR profile forces it).
+- Next: deep sleep (CM4 pm_sys + AGDSP + USB PHY per thwonp doc), HUD (MangoHud + status bar),
+  input test page, real ROMs.
