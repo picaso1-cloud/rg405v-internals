@@ -203,3 +203,23 @@ sticks, touch; then Phase B (boot speed) + Phase C (Arch userland, launcher, cor
   SDL_GAMECONTROLLERCONFIG (archr-joypad repo from the same org may already hold the mapping).
 - acceptance: every physical button + both sticks + L3/R3 register, dpad + face labels match
   the printed shell, and the launcher navigates fully on the pad alone.
+
+## 13. Launcher LIVE (2026-12-02 01:20) — working end to end
+
+- sway.service (XDG_RUNTIME_DIR=/run/user/0, WAYLAND_DISPLAY=wayland-1, WLR_BACKENDS=drm, LIBSEAT=seatd)
+  runs `sway -c /etc/sway/rg405v.conf`; config: `output DSI-1 mode 480x640 transform 90` (landscape)
+  and `exec /usr/local/bin/rg405v-session-run` -> SDL_VIDEODRIVER=wayland archr-launcher.
+- archr-launcher built natively (rust 1.100) from archr-linux/archr-launcher HEAD; first frame 120-290 ms.
+- **Catalog rule discovered**: the UI lists only systems with `game_count > 0` (library-centric).
+  Empty ROM dirs => "No systems found". systems.cfg needs `<emulators><emulator name="retroarch">
+  <cores><core default="true">…</core></cores>` — without a core pair the system is skipped.
+- Working catalog deployed: gb/gbc/snes/psx/n64 under /storage/roms/<name> (gb gambatte, snes snes9x,
+  psx pcsx_rearmed+beetle_psx, n64 mupen64plus_next). Placeholder demo.gb proves the chain; real ROMs
+  go into /storage/roms/<system>.
+- Settings stack: /storage/.config/system/configs/system.cfg (launcher settings store), archr-config +
+  volume + wifictl + runemu.sh deployed to /usr/bin, /usr/share/archr/systems.cfg.
+- Known: supervisor unit (archr-launcher-session) not used yet — its profile-arg clobbering needed a
+  patch (done in artifacts/rootfs-overlay/usr/local/bin/archr-launcher-session); current boot path =
+  sway config exec (proven).
+- Next: install retroarch + cores so A Open launches; sticks need the rocknix joypad module for this
+  kernel (not in thwonp build) or the 7.1 kernel; HUD/MangoHud; input test page.
