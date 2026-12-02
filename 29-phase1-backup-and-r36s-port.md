@@ -121,3 +121,27 @@ same card; the device is never bricked because boot0/eMMC are untouched (recover
   proves load-bearing.
 - **Their `archr.target`**: ArchR enables units via `archr.target` presets; Phase 1 used plain
   `multi-user`. Use ArchR's target and add our glue units to its `Wants=`.
+
+## 7. Execution log
+
+**Phase 1 backup (2026-12-02):** card `mmcblk0` (238.5 GB, label `arch_root`) read with the card
+unmounted. `gpt.sf` + p1 raw + p2 raw + `e2image -ra` p3 (5.8 GiB used / 238 GiB) → zstd:
+p1 263 K, p2 110 M, p3 2.2 G. `e2fsck -fn` clean; `zstd -t` clean; sha256 in `MANIFEST.sha256`.
+Restore script in the backup dir and in `phase1-image/`.
+
+**Phase 2 (executed, same session):** p1/p2 untouched (boot chain unchanged). R36S rootfs written to
+p3 (`skip=272 MiB`, `count=6144 MiB` from their image p2), `e2fsck -f -y` + `resize2fs` → 235 GiB.
+Key port findings:
+- ArchR points `/usr/lib/firmware` and `/usr/lib/modules` at `/run/kernel-overlays/*`, populated by
+  **their initramfs**. Our initrd does not, so both were replaced with real directories.
+- ArchR-R36S is trimmed: no `wpa_supplicant`, no `libnl`/`openssl`, but ships `iwd`+`connman`
+  (both masked — iwd is impossible on this kernel, connman would fight wpa_supplicant).
+  Copied `wpa_supplicant`, `wpa_cli` and their dependency closure (libnl, pcsclite, openssl 4,
+  brotli) from Phase 1; `wpa_supplicant-wlan0.service` + wlan0 DHCP via systemd-networkd.
+- ArchR's sway rotation is automatic: `111-sway-init` reads `/sys/class/graphics/fbcon/rotate` and
+  emits `output DSI-1 transform <angle>`; our cmdline already has `fbcon=rotate:1` → 90°.
+- Glue applied: 7.2.9 modules (36 M), firmware (1.1 G, parity with Phase 1), `wifictl` (wpa_cli
+  build), fan daemon, joypad bind, usb-gadget + serial autologin, kernel guard (IgnorePkg + hook),
+  SSH key, hostname `rg405v`, CPE-C391 network block.
+- `sshd.service` in ArchR only starts with `ssh` on the cmdline or
+  `/var/lib/archr/services/sshd.conf`; the file was created.

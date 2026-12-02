@@ -1,0 +1,11 @@
+label: gpt
+label-id: 644A0104-8B1F-4243-B32B-830807A0E7C9
+device: /dev/mmcblk0
+unit: sectors
+first-lba: 2048
+last-lba: 500170718
+sector-size: 512
+
+/dev/mmcblk0p1 : start=        2048, size=       32768, type=8DA63339-0007-60C0-C436-083AC8230908, uuid=FEDF2083-D717-405D-AF9F-82A7D16BBDCF, name="uboot"
+/dev/mmcblk0p2 : start=       34816, size=     1048576, type=BC13C2FF-59E6-4262-A352-B275FD6F7172, uuid=8D1E00AF-96A8-409E-AD7C-450AF4CE765A, name="bootfs"
+/dev/mmcblk0p3 : start=     1083392, size=   499085312, type=B921B045-1DF0-41C3-AF44-4C6F280D3FAE, uuid=19236D76-200C-41BC-B6BD-B1E01AC0E517, name="rootfs"
