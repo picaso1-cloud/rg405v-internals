@@ -145,3 +145,21 @@ Key port findings:
   SSH key, hostname `rg405v`, CPE-C391 network block.
 - `sshd.service` in ArchR only starts with `ssh` on the cmdline or
   `/var/lib/archr/services/sshd.conf`; the file was created.
+
+## 8. Live debugging log (ArchR on the device, 2026-12-02)
+
+Device reached over CPE-C391 → `root@192.168.0.198` (DHCP), root password `archr` (ArchR default).
+
+| symptom | root cause | fix |
+|---|---|---|
+| no Wi-Fi APs, UI hangs on scan | **`wpa_cli` crashes**: `libreadline.so.8: undefined symbol: UP` (ArchR readline/ncurses ABI) | `wifictl` rewritten: scan via `iw dev wlan0 scan`, control via config edit + `SIGHUP` to wpa_supplicant, DHCP via `udhcpc` |
+| wlan0 got no IP | ArchR ships **no systemd-networkd** (only connman/iwd, both unusable here) | busybox `udhcpc` lease script + `rg405v-wifi-dhcp.service` |
+| `wifi.enabled=0` at first boot | ArchR default setting → autostart rfkill-blocked the radio | set to 1 |
+| SSH key rejected | root `HOME=/storage` in ArchR (`/etc/passwd`), not `/root` | key installed in `/storage/.ssh/authorized_keys` |
+| no serial getty | ArchR has no `serial-getty@.service` template, no agetty | own `serial-console.service` = `/usr/bin/bash --noprofile --norc -i` on ttyGS0 (long options **before** `-i`) |
+| sideways UI | `111-sway-init` reads `fbcon/rotate` early → 0 | `rot=1` forced (90°) |
+| no launcher buttons | packaged SDL DB had no `gpio-keys-gamepad` entry | Phase 1 line appended (GUID `19007b94…`, A/Y swap) |
+| no sound | `CONFIG_SND_SOC_SC2730` was **not set**; built `snd-soc-sc2730.ko` (vermagic exact) | module loads, but the machine card still fails: vendor `sprd-sound-fe-be.dtsi` defines FE DAIs up to index 25, this kernel's `vbc-v4-dsp.c` registers 4 → `get dai name for 'cpu' failed (-517)` on dai-link@16. **Next:** trim/drop the FE links >3 (DUMP/BTCAP/…) or patch the card parser to skip failing links. |
+
+Working after fixes: landscape launcher 640×480, Wi-Fi association + 8-AP scan, SSH + USB serial bash,
+fan curve, sticks + buttons mapped (SDL sees `gpio-keys-gamepad` as a game controller), OSD running.
