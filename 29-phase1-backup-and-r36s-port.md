@@ -163,3 +163,29 @@ Device reached over CPE-C391 → `root@192.168.0.198` (DHCP), root password `arc
 
 Working after fixes: landscape launcher 640×480, Wi-Fi association + 8-AP scan, SSH + USB serial bash,
 fan curve, sticks + buttons mapped (SDL sees `gpio-keys-gamepad` as a game controller), OSD running.
+
+## 9. Input merged into one device (2026-12-02, live)
+
+The RG405V sticks are a single PMIC ADC channel behind a 4-way analog mux, driven by the
+ROCKNIX `rocknix-singleadc-joypad` driver. Final working config, verified by captures:
+
+- **Rails are ACTIVE_LOW** (macromorgan's RG405V overlay + factory DT: amux 36/37/15,
+  power en 16, ctl1..4 = 19/21/22/24, all flag 0x1). The driver asserts them to logical 1 →
+  physical low. Driving them high (ACTIVE_HIGH) phantom-fired buttons.
+- `adc-power-ctl1` is gpio 19 = the **SD-slot card-detect** (`cd-gpios eic_sync 19`): driving it
+  made the slot "eject" → I/O stalls, stuck inputs. With ACTIVE_LOW + asserted it reads
+  "card present" — correct.
+- Driver patches (artifacts/rocknix-joypad): optional `adc-power-en/ctl1..4` gpios asserted at
+  probe; ADC reads via `iio_read_channel_processed` (sc27xx-adc exposes only processed values —
+  `iio_read_channel_raw` always failed → every axis was 0).
+- All 16 buttons moved into the joypad node as gpio children → **one input device
+  "RG405V Joypad": 4 axes + 16 buttons** (no L3/R3 hardware; thumbl/thumbr nodes removed —
+  floating pads phantom-fired as stuck stick-clicks).
+- SDL mapping (GUID `1900fc33524734303556204a6f797000`, name-based): leftx:a0..righty:a3,
+  a:b3,b:b1,x:b2,y:b0 (OEM A/Y swap), back:b8,start:b9, shoulders b4/b5, triggers b6/b7,
+  dpad b10..b13. Button indices shifted after the merge — old b12..b15 dpad line was stale.
+- Lesson: `/proc/device-tree` is ground truth for what the kernel parsed; md5 of the live FDT
+  differs from the file (U-Boot fixups) — compare by decompiling, not by hash.
+
+Wi-Fi note: ArchR spawns `wifictl` with `PATH=/usr/bin:/usr/sbin` (no `/usr/local/sbin`); any
+device script must export its own PATH. `udhcpc` lease script needs the same.
