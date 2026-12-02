@@ -202,3 +202,21 @@ auto-recovers: if all axes peg simultaneously for ~1 s it re-centers (drift_coun
 Button indices for SDL: dpad b10-13, start/select b8/b9, shoulders b4/b5, triggers b6/b7,
 faces a:b3 b:b1 x:b2 y:b0 (OEM swap). The `test_gamepad_SDL2` + `jstest` pair on-device is the
 verification harness (SDL view = what games see; jstest = raw evdev).
+
+## 11. Late-session findings (2026-12-02)
+
+- **SSH dies at boot**: ArchR's autostart removes `/var/lib/archr/services/sshd.conf` when
+  `ssh.enabled=0` in `/storage/.config/system/configs/system.cfg`; the sshd unit then has
+  "no trigger condition" and is skipped. Fix: set `ssh.enabled=1` and recreate the conf file.
+- **Vendor driver extracted**: the factory Android `vendor_boot_a.img` is VNDRBOOT v4; its
+  vendor ramdisk (offset 4096, size from @24) is legacy-LZ4 → cpio → `lib/modules/singleadcjoy.ko`
+  (aarch64, symbols). Decoded: all `adc-power-ctl1..4` + `adc-power-en` driven **raw HIGH** at
+  probe, mux EN **raw LOW**, sel tables [0,1,0,1]/[0,0,1,1], processed ADC reads. Copy + notes in
+  `rg405v-kernel/artifacts/vendor-singleadcjoy/`.
+- **Kernel panic cause found**: the ROCKNIX driver dereferenced a missing `adc-power-ctl1` gpio
+  (NULL) at probe → black screen. A NULL guard is in the driver now.
+- **Sticks**: best-known config restored (amux/power/ctl ACTIVE_HIGH minus ctl1, deadzone 216,
+  driver with settle + stability recal). The axes respond but report one-sided values; the
+  remaining work is the vendor's ladder→axis synthesis (singleadcjoy's `joypad2touchpanel_abs*`).
+- Wi-Fi: home AP `Tenda_ED9470_5G` saved; the AP hands out different subnets on different days
+  (192.168.0.x / 1.x / 11.x) — check the device IP from the serial console when SSH fails.
