@@ -189,3 +189,16 @@ ROCKNIX `rocknix-singleadc-joypad` driver. Final working config, verified by cap
 
 Wi-Fi note: ArchR spawns `wifictl` with `PATH=/usr/bin:/usr/sbin` (no `/usr/local/sbin`); any
 device script must export its own PATH. `udhcpc` lease script needs the same.
+
+## 10. Sticks fully working (2026-12-02, live)
+
+Final stick chain, each layer verified: PMIC ADC ch2 (stable ~170-200 mV at rest) → 4-way amux
+(ACTIVE_LOW, stock) → rocknix driver (processed reads, power gpios asserted, ±1800 clamp) → one
+evdev device (ABS_X/Y/RX/RY + 16 buttons) → SDL map `sdl-rg405v-joypad.map`.
+
+Debug findings worth keeping: ArchR's PortMaster menu-loop was the axes reporting garbage
+(offsets ≫ declared range) — gptokeyb translated it into held arrow keys. The joypad driver now
+auto-recovers: if all axes peg simultaneously for ~1 s it re-centers (drift_count/joypad_recal).
+Button indices for SDL: dpad b10-13, start/select b8/b9, shoulders b4/b5, triggers b6/b7,
+faces a:b3 b:b1 x:b2 y:b0 (OEM swap). The `test_gamepad_SDL2` + `jstest` pair on-device is the
+verification harness (SDL view = what games see; jstest = raw evdev).
