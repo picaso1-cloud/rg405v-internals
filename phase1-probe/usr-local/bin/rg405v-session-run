@@ -1,0 +1,6 @@
+#!/bin/sh
+export SDL_JOYSTICK_ALLOW_BACKGROUND_EVENTS=1
+# wait for the launcher binary, then run it under this sway instance
+export SDL_VIDEODRIVER=wayland
+export SDL_VIDEO_WAYLAND_WMCLASS=archr-launcher
+exec /root/archr-launcher/target/release/archr-launcher

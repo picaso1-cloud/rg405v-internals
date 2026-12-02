@@ -1,0 +1,6 @@
+favorites = []
+recent = ["gb/demo.gb"]
+order = []
+imported_systems = ["gb", "ports"]
+
+[imported_times]

@@ -1,0 +1,13 @@
+[Unit]
+Description=RG405V smart fan curve (temperature-driven pwm-fan)
+After=multi-user.target
+StopWhenUnneeded=no
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/rg405v-fanctl
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

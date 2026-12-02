@@ -1,0 +1,27 @@
+[Unit]
+Description=GarlicUI launcher on the RG405V
+# GarlicUI is the frontend (GarlicOS style): it draws the menu; on game
+# launch it writes /tmp/command, quits SDL (releasing the DRM master) and
+# exits, and garlicui-run loops RetroArch back into the launcher.  Only one
+# kmsdrm client exists at a time - that is what keeps the kernel wedging.
+Before=graphical.target
+After=multi-user.target seatd.service rg405v-gamepad.service
+Wants=seatd.service rg405v-gamepad.service
+
+[Service]
+Type=simple
+Environment=HOME=/root
+Environment=LD_LIBRARY_PATH=/usr/local/lib/garlicui
+Environment=SDL_VIDEODRIVER=kmsdrm
+Environment=XDG_RUNTIME_DIR=/run/user/0
+RuntimeDirectory=user/0
+RuntimeDirectoryPreserve=yes
+ExecStartPre=/bin/sh -c 'mkdir -p /run/user/0 && chmod 700 /run/user/0'
+# Restart=on-failure: the bootstrap loops internally; systemd only steps in
+# if the loop itself dies.
+ExecStart=/usr/local/bin/garlicui-run
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=graphical.target

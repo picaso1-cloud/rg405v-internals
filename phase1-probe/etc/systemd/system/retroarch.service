@@ -1,0 +1,21 @@
+[Unit]
+Description=RetroArch on the RG405V framebuffer
+After=graphical.target
+Conflicts=getty@tty1.service
+
+[Service]
+Type=simple
+# RetroArch/ozone aborts without a runtime dir.
+RuntimeDirectory=retroarch
+Environment=XDG_RUNTIME_DIR=/run/retroarch
+# ALARM's retroarch has no kmsdrm video driver; drive SDL2's KMSDRM backend.
+Environment=SDL_VIDEO_DRIVER=kmsdrm
+Environment=SDL_VIDEODRIVER=kmsdrm
+ExecStart=/usr/bin/retroarch --config /etc/retroarch/retroarch.cfg
+Restart=on-failure
+RestartSec=3
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=graphical.target

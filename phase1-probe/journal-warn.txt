@@ -1,0 +1,340 @@
+Dec 02 12:36:17 rg405v kernel: KASLR disabled due to lack of seed
+Dec 02 12:36:17 rg405v kernel: [Firmware Bug]: Kernel image misaligned at boot, please fix your bootloader!
+Dec 02 12:36:17 rg405v kernel: arch_timer: [Firmware Bug]: VHE-capable CPU without EL2 virtual timer interrupt
+Dec 02 12:36:17 rg405v kernel: ipmi_si: Unable to find any System Interface(s)
+Dec 02 12:36:17 rg405v kernel: sprd-audcp-boot audcp-boot: Direct firmware load for agdsp.bin failed with error -2
+Dec 02 12:36:17 rg405v kernel: sprd-audcp-boot audcp-boot: error -ENOENT: failed to load agdsp firmware
+Dec 02 12:36:17 rg405v kernel: sprd-audcp-boot audcp-boot: probe with driver sprd-audcp-boot failed with error -2
+Dec 02 12:36:17 rg405v kernel: platform sc2730-adc.0.auto: DMA mask not set
+Dec 02 12:36:17 rg405v kernel: platform sc2730-audio-codec.1.auto: DMA mask not set
+Dec 02 12:36:17 rg405v kernel: platform sc2730-bltc.2.auto: DMA mask not set
+Dec 02 12:36:17 rg405v kernel: platform sc2730-efuse.3.auto: DMA mask not set
+Dec 02 12:36:17 rg405v kernel: platform sc2730-eic.4.auto: DMA mask not set
+Dec 02 12:36:17 rg405v kernel: platform sc2730-fgu.5.auto: DMA mask not set
+Dec 02 12:36:17 rg405v kernel: platform sc2730-pd.6.auto: DMA mask not set
+Dec 02 12:36:17 rg405v kernel: platform sc2730-rtc.9.auto: DMA mask not set
+Dec 02 12:36:17 rg405v kernel: platform sc2730-vibrator.10.auto: DMA mask not set
+Dec 02 12:36:17 rg405v kernel: platform sc2730-wdt.11.auto: DMA mask not set
+Dec 02 12:36:17 rg405v kernel: Goodix-TS 3-0014: Direct firmware load for goodix_927_cfg.bin failed with error -2
+Dec 02 12:36:17 rg405v kernel: aw87390 2-0058: aw87390_init read chipid error. ret = -5
+Dec 02 12:36:17 rg405v kernel: aw87390 2-0058: probe with driver aw87390 failed with error -5
+Dec 02 12:36:17 rg405v kernel: OF: /soc/agcp/agdsp-access: Read of boolean property 'sprd,ddr-addr-offset' with a value.
+Dec 02 12:36:17 rg405v kernel: [Audio:SIPC] audio_sipc_create successfully
+Dec 02 12:36:17 rg405v kernel: regulator-fan-power GPIO handle specifies active low - ignored
+Dec 02 12:36:17 rg405v kernel: panel-generic-dsi 20400000.dsi.0: supply vdd not found, using dummy regulator
+Dec 02 12:36:17 rg405v kernel: panel-generic-dsi 20400000.dsi.0: supply iovcc not found, using dummy regulator
+Dec 02 12:36:17 rg405v kernel: sprd-hw-cpufreq soc:hardware-dvfs-platform: Warning: no 'dvfs_bin' appointed
+Dec 02 12:36:17 rg405v kernel: sprd-hw-cpufreq soc:hardware-dvfs-platform: warning: no temp-threshold temp thresholds found
+Dec 02 12:36:17 rg405v kernel: cpu cpu0: EM: Access to CPUFreq policy failed
+Dec 02 12:36:17 rg405v kernel: sprd-hw-cpufreq soc:hardware-dvfs-platform: Warning: no 'dvfs_bin' appointed
+Dec 02 12:36:17 rg405v kernel: sprd-hw-cpufreq soc:hardware-dvfs-platform: warning: no temp-threshold temp thresholds found
+Dec 02 12:36:17 rg405v kernel: cpu cpu6: EM: Access to CPUFreq policy failed
+Dec 02 12:36:17 rg405v kernel: sprd_wcn sprd-marlin3: supply dvdd12 not found, using dummy regulator
+Dec 02 12:36:17 rg405v kernel: WCN BASEno memory-region specified
+Dec 02 12:36:17 rg405v kernel: WCN BASEmarlin_parse_dt:failed to find pmu_apb_gpr(26M)(ignore)
+Dec 02 12:36:17 rg405v kernel: [ASoC:SC2730] sprd_codec_ana_probe :adi_rgmp = (____ptrval____), val=0x1000
+Dec 02 12:36:17 rg405v kernel: platform 33750000.audio-codec: Get the sprd,anlg-phy-g-syscon failed!(-19)
+Dec 02 12:36:17 rg405v kernel: [sprd-aud-agdsp] ERR: agdsp_access_enable wait agdsp power up timeout!
+Dec 02 12:36:17 rg405v kernel: [ASoC:SC2730] sprd_codec_probe: could not pin AGDSP awake (-16); DP reg access may be unsafe
+Dec 02 12:36:17 rg405v kernel: sprd-codec-sc2730 sc2730-audio-codec.1.auto: supply MICBIAS not found, using dummy regulator
+Dec 02 12:36:17 rg405v kernel: OF: /sound@0: Read of boolean property 'sprd-audio-card,routing' with a value.
+Dec 02 12:36:17 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:17 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:17 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:17 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:17 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:17 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:17 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:17 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:17 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:17 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:17 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:17 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:17 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:17 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:17 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:17 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:17 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of get dai name for 'cpu' failed!(-517)
+Dec 02 12:36:17 rg405v kernel: vbc-rxpx-codec-sc27xx sound@0: asoc_sprd_card_parse_of: Parsing dai link 16 failed(-517)!
+Dec 02 12:36:17 rg405v kernel: [ASoC:BOARD] ERR: vbc_rxpx_codec_sc27xx_probe, asoc_sprd_card_probe failed!
+Dec 02 12:36:17 rg405v kernel: WCN BASExtal_26m clk type erro!
+Dec 02 12:36:17 rg405v kernel: OF: /sound@0: Read of boolean property 'sprd-audio-card,routing' with a value.
+Dec 02 12:36:17 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:17 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:17 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:17 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:17 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:17 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:17 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:17 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:17 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:17 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:17 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:17 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:17 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:17 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:17 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:17 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:17 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of get dai name for 'cpu' failed!(-517)
+Dec 02 12:36:17 rg405v kernel: vbc-rxpx-codec-sc27xx sound@0: asoc_sprd_card_parse_of: Parsing dai link 16 failed(-517)!
+Dec 02 12:36:17 rg405v kernel: [ASoC:BOARD] ERR: vbc_rxpx_codec_sc27xx_probe, asoc_sprd_card_probe failed!
+Dec 02 12:36:17 rg405v systemd[1]: multi-user.target: Found ordering cycle: archr-launcher-session.service/start after sway.service/start after multi-user.target/start - after archr-launcher-session.service
+Dec 02 12:36:17 rg405v systemd[1]: multi-user.target: Job archr-launcher-session.service/start deleted to break ordering cycle starting with multi-user.target/start
+Dec 02 12:36:17 rg405v systemd-modules-load[210]: Failed to find module 'pkcs8_key_parser'
+Dec 02 12:36:19 rg405v kernel: OF: /sound@0: Read of boolean property 'sprd-audio-card,routing' with a value.
+Dec 02 12:36:19 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:19 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:19 rg405v kernel: Kernel module BTF mismatch detected, BTF debug info may be unavailable for some modules
+Dec 02 12:36:19 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:19 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:19 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:19 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:19 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:19 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:19 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:19 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:19 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:19 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:19 rg405v kernel: faux_driver regulatory: Direct firmware load for regulatory.db failed with error -2
+Dec 02 12:36:19 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:19 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:19 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:19 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:19 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of get dai name for 'cpu' failed!(-517)
+Dec 02 12:36:19 rg405v kernel: vbc-rxpx-codec-sc27xx sound@0: asoc_sprd_card_parse_of: Parsing dai link 16 failed(-517)!
+Dec 02 12:36:19 rg405v kernel: [ASoC:BOARD] ERR: vbc_rxpx_codec_sc27xx_probe, asoc_sprd_card_probe failed!
+Dec 02 12:36:19 rg405v kernel: OF: /sound@0: Read of boolean property 'sprd-audio-card,routing' with a value.
+Dec 02 12:36:19 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:19 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:19 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:19 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:19 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:19 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:19 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:19 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:19 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:19 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:19 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:19 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:19 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:19 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:19 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:19 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:19 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of get dai name for 'cpu' failed!(-517)
+Dec 02 12:36:19 rg405v kernel: vbc-rxpx-codec-sc27xx sound@0: asoc_sprd_card_parse_of: Parsing dai link 16 failed(-517)!
+Dec 02 12:36:19 rg405v kernel: [ASoC:BOARD] ERR: vbc_rxpx_codec_sc27xx_probe, asoc_sprd_card_probe failed!
+Dec 02 12:36:20 rg405v kernel: OF: /sound@0: Read of boolean property 'sprd-audio-card,routing' with a value.
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of get dai name for 'cpu' failed!(-517)
+Dec 02 12:36:20 rg405v kernel: vbc-rxpx-codec-sc27xx sound@0: asoc_sprd_card_parse_of: Parsing dai link 16 failed(-517)!
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: vbc_rxpx_codec_sc27xx_probe, asoc_sprd_card_probe failed!
+Dec 02 12:36:20 rg405v kernel: OF: /sound@0: Read of boolean property 'sprd-audio-card,routing' with a value.
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of get dai name for 'cpu' failed!(-517)
+Dec 02 12:36:20 rg405v kernel: vbc-rxpx-codec-sc27xx sound@0: asoc_sprd_card_parse_of: Parsing dai link 16 failed(-517)!
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: vbc_rxpx_codec_sc27xx_probe, asoc_sprd_card_probe failed!
+Dec 02 12:36:20 rg405v kernel: OF: /sound@0: Read of boolean property 'sprd-audio-card,routing' with a value.
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of get dai name for 'cpu' failed!(-517)
+Dec 02 12:36:20 rg405v kernel: vbc-rxpx-codec-sc27xx sound@0: asoc_sprd_card_parse_of: Parsing dai link 16 failed(-517)!
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: vbc_rxpx_codec_sc27xx_probe, asoc_sprd_card_probe failed!
+Dec 02 12:36:20 rg405v kernel: OF: /sound@0: Read of boolean property 'sprd-audio-card,routing' with a value.
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of get dai name for 'cpu' failed!(-517)
+Dec 02 12:36:20 rg405v kernel: vbc-rxpx-codec-sc27xx sound@0: asoc_sprd_card_parse_of: Parsing dai link 16 failed(-517)!
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: vbc_rxpx_codec_sc27xx_probe, asoc_sprd_card_probe failed!
+Dec 02 12:36:20 rg405v kernel: OF: /sound@0: Read of boolean property 'sprd-audio-card,routing' with a value.
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of get dai name for 'cpu' failed!(-517)
+Dec 02 12:36:20 rg405v kernel: vbc-rxpx-codec-sc27xx sound@0: asoc_sprd_card_parse_of: Parsing dai link 16 failed(-517)!
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: vbc_rxpx_codec_sc27xx_probe, asoc_sprd_card_probe failed!
+Dec 02 12:36:20 rg405v kernel: OF: /sound@0: Read of boolean property 'sprd-audio-card,routing' with a value.
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of get dai name for 'cpu' failed!(-517)
+Dec 02 12:36:20 rg405v kernel: vbc-rxpx-codec-sc27xx sound@0: asoc_sprd_card_parse_of: Parsing dai link 16 failed(-517)!
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: vbc_rxpx_codec_sc27xx_probe, asoc_sprd_card_probe failed!
+Dec 02 12:36:20 rg405v kernel: rocknix-singleadc-joypad joypad-adc: saradc channels[0]!
+Dec 02 12:36:20 rg405v kernel: rocknix-singleadc-joypad joypad-adc: saradc channels[1]!
+Dec 02 12:36:20 rg405v kernel: rocknix-singleadc-joypad joypad-adc: saradc channels[2]!
+Dec 02 12:36:20 rg405v kernel: rocknix-singleadc-joypad joypad-adc: saradc channels[3]!
+Dec 02 12:36:20 rg405v kernel: WCN BASExtal_26m clk type erro!
+Dec 02 12:36:20 rg405v kernel: OF: /sound@0: Read of boolean property 'sprd-audio-card,routing' with a value.
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of get dai name for 'cpu' failed!(-517)
+Dec 02 12:36:20 rg405v kernel: vbc-rxpx-codec-sc27xx sound@0: asoc_sprd_card_parse_of: Parsing dai link 16 failed(-517)!
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: vbc_rxpx_codec_sc27xx_probe, asoc_sprd_card_probe failed!
+Dec 02 12:36:20 rg405v kernel: OF: /sound@0: Read of boolean property 'sprd-audio-card,routing' with a value.
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of get dai name for 'cpu' failed!(-517)
+Dec 02 12:36:20 rg405v kernel: vbc-rxpx-codec-sc27xx sound@0: asoc_sprd_card_parse_of: Parsing dai link 16 failed(-517)!
+Dec 02 12:36:20 rg405v kernel: [ASoC:BOARD] ERR: vbc_rxpx_codec_sc27xx_probe, asoc_sprd_card_probe failed!
+Dec 02 12:36:20 rg405v kernel: UDC core: g1: couldn't find an available UDC or it's busy
+Dec 02 12:36:20 rg405v systemd[1]: usb-gadget.service: Failed with result 'exit-code'.
+Dec 02 12:36:20 rg405v systemd[1]: Failed to start USB serial + ECM network gadget (configfs).
+Dec 02 12:36:21 rg405v kernel: rocknix-singleadc-joypad joypad-adc: saradc channels[0]!
+Dec 02 12:36:21 rg405v kernel: rocknix-singleadc-joypad joypad-adc: saradc channels[1]!
+Dec 02 12:36:21 rg405v kernel: rocknix-singleadc-joypad joypad-adc: saradc channels[2]!
+Dec 02 12:36:21 rg405v kernel: rocknix-singleadc-joypad joypad-adc: saradc channels[3]!
+Dec 02 12:36:30 rg405v kernel: OF: /sound@0: Read of boolean property 'sprd-audio-card,routing' with a value.
+Dec 02 12:36:30 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:30 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:30 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:30 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:30 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:30 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:30 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:30 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:30 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:30 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:30 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:30 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:30 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:31 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:31 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:31 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+Dec 02 12:36:31 rg405v kernel: [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of get dai name for 'cpu' failed!(-517)
+Dec 02 12:36:31 rg405v kernel: vbc-rxpx-codec-sc27xx sound@0: asoc_sprd_card_parse_of: Parsing dai link 16 failed(-517)!
+Dec 02 12:36:31 rg405v kernel: [ASoC:BOARD] ERR: vbc_rxpx_codec_sc27xx_probe, asoc_sprd_card_probe failed!
+Dec 02 12:36:31 rg405v kernel: platform 33490000.mcdt: deferred probe pending: platform: supplier audcp-boot not ready
+Dec 02 12:36:31 rg405v kernel: platform 33580000.dma-controller: deferred probe pending: platform: supplier audcp-boot not ready
+Dec 02 12:36:31 rg405v kernel: platform 33480000.vbc: deferred probe pending: platform: supplier audcp-boot not ready
+Dec 02 12:36:31 rg405v kernel: platform sound@0: deferred probe pending: (reason unknown)
+Dec 02 12:38:20 rg405v systemd-networkd-wait-online[310]: Timeout occurred while waiting for network connectivity.
+Dec 02 12:38:20 rg405v systemd[1]: systemd-networkd-wait-online.service: Failed with result 'exit-code'.
+Dec 02 12:38:20 rg405v systemd[1]: Failed to start Wait for Network to be Online.
+Dec 02 12:43:06 rg405v systemd-resolved[241]: Using degraded feature set UDP instead of UDP+EDNS0 for DNS server 192.168.1.1.
+Dec 02 12:43:12 rg405v systemd-resolved[241]: Using degraded feature set TCP instead of UDP for DNS server 192.168.1.1.
+Dec 02 12:43:21 rg405v systemd-resolved[241]: Using degraded feature set UDP instead of TCP for DNS server 192.168.1.1.
+Dec 02 12:43:28 rg405v systemd-resolved[241]: Using degraded feature set TCP instead of UDP for DNS server 192.168.1.1.
+Dec 02 12:43:37 rg405v systemd-resolved[241]: Using degraded feature set UDP instead of TCP for DNS server 192.168.1.1.
+Dec 02 12:43:43 rg405v systemd-resolved[241]: Using degraded feature set TCP instead of UDP for DNS server 192.168.1.1.
+Dec 02 12:43:52 rg405v systemd-resolved[241]: Using degraded feature set UDP instead of TCP for DNS server 192.168.1.1.
+Dec 02 12:43:58 rg405v systemd-resolved[241]: Using degraded feature set TCP instead of UDP for DNS server 192.168.1.1.
+Dec 02 12:44:08 rg405v systemd-resolved[241]: Using degraded feature set UDP instead of TCP for DNS server 192.168.1.1.
+Dec 02 12:44:14 rg405v systemd-resolved[241]: Using degraded feature set TCP instead of UDP for DNS server 192.168.1.1.
+Dec 02 12:44:23 rg405v systemd-resolved[241]: Using degraded feature set UDP instead of TCP for DNS server 192.168.1.1.
+Dec 02 12:44:29 rg405v systemd-resolved[241]: Using degraded feature set TCP instead of UDP for DNS server 192.168.1.1.
+Dec 02 12:44:38 rg405v systemd-resolved[241]: Using degraded feature set UDP instead of TCP for DNS server 192.168.1.1.
+Dec 02 12:44:44 rg405v systemd-resolved[241]: Using degraded feature set TCP instead of UDP for DNS server 192.168.1.1.
+Dec 02 12:44:54 rg405v systemd-resolved[241]: Using degraded feature set UDP instead of TCP for DNS server 192.168.1.1.
+Dec 02 12:45:00 rg405v systemd-resolved[241]: Using degraded feature set TCP instead of UDP for DNS server 192.168.1.1.

@@ -1,0 +1,13 @@
+[Unit]
+Description=RG405V first-boot setup: packages, backlight, frontend
+After=network-online.target iwd.service systemd-networkd.service
+Wants=network-online.target
+ConditionPathExists=!/var/lib/pacman/.rg405v-setup
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/bin/arch-setup.sh
+
+[Install]
+WantedBy=multi-user.target

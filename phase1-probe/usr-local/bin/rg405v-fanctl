@@ -1,0 +1,44 @@
+#!/bin/sh
+# RG405V smart fan daemon (2-wire fan): power is gated by pwm-fan's pwm1_enable.
+#   pwm1_enable=0 -> driver disables PWM + cuts the fan regulator -> SILENT
+#   pwm1_enable=2 -> powered (full speed; duty has no effect on this fan)
+# Battery-first: off until FAN_ON_TEMP, off again below FAN_OFF_TEMP (hysteresis).
+set -u
+CONF=/etc/rg405v-fan.conf
+. "$CONF"
+
+FAN=""
+for h in /sys/class/hwmon/hwmon*; do
+	[ "$(cat "$h/name" 2>/dev/null)" = "pwmfan" ] && FAN="$h" && break
+done
+[ -n "$FAN" ] || { echo "rg405v-fan: pwmfan hwmon not found" >&2; exit 1; }
+
+[ -w "$FAN/pwm1" ] && echo 255 > "$FAN/pwm1" 2>/dev/null
+
+state=0
+# enforce OFF at startup (below threshold until proven otherwise)
+echo 0 > "$FAN/pwm1_enable" 2>/dev/null
+
+read_temp() {
+	tmax=0
+	for z in $TEMP_ZONES; do
+		v=$(cat "/sys/class/thermal/$z/temp" 2>/dev/null) || continue
+		[ -n "$v" ] || continue
+		t=$((v / 1000))
+		[ "$t" -gt "$tmax" ] && tmax=$t
+	done
+	echo "$tmax"
+}
+
+state=0
+while :; do
+	t=$(read_temp)
+	if [ "$t" -gt 0 ]; then
+		if [ "$state" = 0 ] && [ "$t" -ge "$FAN_ON_TEMP" ]; then
+			echo 2 > "$FAN/pwm1_enable"; state=1
+		elif [ "$state" = 1 ] && [ "$t" -le "$FAN_OFF_TEMP" ]; then
+			echo 0 > "$FAN/pwm1_enable"; state=0
+		fi
+	fi
+	sleep "$INTERVAL"
+done

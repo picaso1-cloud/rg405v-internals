@@ -1,0 +1,1 @@
+19007b94010000000100000000010000,gpio-keys-gamepad,a:b3,b:b1,x:b2,y:b0,back:b8,start:b9,leftstick:b10,rightstick:b11,leftshoulder:b4,rightshoulder:b5,dpup:b12,dpdown:b13,dpleft:b14,dpright:b15,lefttrigger:b6,righttrigger:b7,platform:Linux,

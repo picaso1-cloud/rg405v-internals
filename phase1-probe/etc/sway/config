@@ -1,0 +1,49 @@
+# RG405V launcher session (Arch-R style: sway + bemenu).
+#
+# Derived from archr-linux/Arch-R's packages/wayland/compositor/sway, trimmed
+# for a 480x640 handheld with no keyboard: the gamepad drives bemenu.
+
+include /etc/sway/colorscheme
+
+set $mod Mod4
+set $term foot
+set $menu /usr/local/bin/rg405v-menu
+
+# The panel is driven 480x640 (portrait raster on landscape glass, see the
+# panel node in the DT).  Do not let sway pick a mode.
+output DSI-1 mode 480x640
+
+seat * hide_cursor 3000
+
+input * {
+	xkb_layout "us"
+}
+
+# Launch the gamepad-driven menu on startup and after the compositor reloads.
+exec $menu
+
+# Keyboard fallbacks (USB keyboard / serial console).
+bindsym $mod+Return exec $term
+bindsym $mod+d exec $menu
+bindsym $mod+Shift+c reload
+bindsym $mod+Shift+e exec swaynag -t warning -m 'Exit sway?' -b 'Exit' 'swaymsg exit'
+bindsym Escape exec $menu
+
+# Movement / focus for the terminal.
+bindsym $mod+Left focus left
+bindsym $mod+Down focus down
+bindsym $mod+Up focus up
+bindsym $mod+Right focus right
+bindsym $mod+Shift+Left move left
+bindsym $mod+Shift+Down move down
+bindsym $mod+Shift+Up move up
+bindsym $mod+Shift+Right move right
+bindsym $mod+f fullscreen
+bindsym $mod+Shift+q kill
+
+client.focused          $base05 $base0D $base00 $base0D $base0D
+client.focused_inactive $base01 $base01 $base05 $base03 $base01
+client.unfocused        $base01 $base00 $base05 $base01 $base01
+client.urgent           $base08 $base08 $base00 $base08 $base08
+client.placeholder      $base00 $base00 $base05 $base00 $base00
+client.background       $base07

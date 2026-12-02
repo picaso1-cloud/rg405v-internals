@@ -1,0 +1,31 @@
+checked = 1796176499
+
+[modules.bateria-detalhada]
+source = "archr-linux/archr-module-bateria-detalhada"
+version = "1.0.0"
+granted = []
+consent = true
+enabled = true
+failed = true
+digest = "sha256:823446196ab8c8857f71bde7708812853828cba53c87432db01f5f225b07b859"
+previous_digest = ""
+bad_digest = ""
+used = 1796176435
+auto_updated = 0
+
+[modules.perfil-cpu]
+source = "archr-linux/archr-module-perfil-cpu"
+version = "1.0.0"
+granted = []
+consent = true
+enabled = true
+failed = false
+digest = "sha256:ad517cbfb8b246cf338c973097a78c6f21671ac81b2d06c1afc09722a76f143f"
+previous_digest = ""
+bad_digest = ""
+used = 1796176711
+auto_updated = 0
+
+[uids]
+bateria-detalhada = 60800
+perfil-cpu = 61064

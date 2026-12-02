@@ -1,0 +1,15 @@
+[Unit]
+Description=Keep the kernel console off the RG405V panel
+# The DRM fbdev emulation is bound to the panel, so every kernel log line the
+# WCN driver prints is painted over the running frontend. Unbinding the
+# framebuffer console leaves the panel to RetroArch; the USB serial console
+# still receives the log.
+After=multi-user.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/sh -c 'for v in /sys/class/vtconsole/vtcon*; do [ "$(cat $v/name)" = "(M) frame buffer device" ] && echo 0 > $v/bind; done; dmesg -n 1'
+
+[Install]
+WantedBy=multi-user.target

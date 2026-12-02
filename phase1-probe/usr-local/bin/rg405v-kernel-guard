@@ -1,0 +1,14 @@
+#!/bin/sh
+# Abort any transaction that tries to install/replace the distro kernel.
+# The RG405V boots OUR kernel from the SD FAT partition; distro kernel packages
+# must never land (they would drag in /usr/lib/modules/linux-aarch64 + boot hooks).
+while read -r line; do
+	case "$line" in
+	linux-aarch64*|linux-api-headers*)
+		echo "rg405v-kernel-guard: REFUSING to touch $line (custom kernel on SD)." >&2
+		echo "rg405v-kernel-guard: remove it from the transaction or use IgnorePkg." >&2
+		exit 1
+		;;
+	esac
+done
+exit 0

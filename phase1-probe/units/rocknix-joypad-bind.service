@@ -1,0 +1,14 @@
+[Unit]
+Description=Bind the ROCKNIX singleadc joypad platform device
+# The platform device exists before the module loads and nothing re-probes it.
+# depmod is run first because a kernel package upgrade can wipe modules.dep,
+# and modprobe then refuses to find the module that is still on disk.
+After=sysinit.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/sh -c 'depmod -a >/dev/null 2>&1; modprobe rocknix_singleadc_joypad; [ -e /sys/bus/platform/devices/joypad-adc ] && echo joypad-adc > /sys/bus/platform/drivers/rocknix-singleadc-joypad/bind || true'
+
+[Install]
+WantedBy=multi-user.target

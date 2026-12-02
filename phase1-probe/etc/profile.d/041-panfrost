@@ -1,0 +1,19 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0
+# Copyright (C) 2024-present ArchR (https://github.com/archr-linux/Arch-R)
+
+# Panfrost / Mali-G31 (Bifrost) tuning. Sourced by /etc/profile so the vars
+# reach login shells AND every emulator launched from runemu.sh / start_*.sh
+# (which both do `. /etc/profile`). Previously these lived in a quirks/
+# autostart subshell that exited immediately, so the shader cache and Mesa
+# error-skip flags never reached emulator processes.
+
+# Skip GL error checking — emulators don't query glGetError defensively.
+export MESA_NO_ERROR=1
+
+# Persistent shader cache via the FHS bridge symlink set up by the
+# archr meta-package: /var/cache/mesa -> /storage/.cache/mesa_shader_cache.
+# Surfaces an Arch-friendly path while the writes still land on the rw
+# storage overlay so the cache survives reboots.
+export MESA_SHADER_CACHE_DIR=/var/cache/mesa
+export MESA_SHADER_CACHE_MAX_SIZE=128MB

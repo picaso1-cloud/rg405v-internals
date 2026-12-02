@@ -1,0 +1,12 @@
+[Unit]
+Description=Initialise the Arch Linux ARM pacman keyring once
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=!/var/lib/pacman/.rg405v-init
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c 'pacman-key --init && pacman-key --populate archlinuxarm && touch /var/lib/pacman/.rg405v-init'
+
+[Install]
+WantedBy=multi-user.target

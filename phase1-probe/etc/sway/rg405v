@@ -1,0 +1,16 @@
+# sway session for the archr-launcher port on the RG405V.
+# The panel raster is 480x640 portrait; the shell (and the user) hold it
+# landscape, so the whole session is rotated by the compositor.
+output DSI-1 transform 90
+
+# No keyboard/mouse on this device; the launcher reads the gamepad through
+# SDL's evdev backend directly.
+seat * hide_cursor 1000
+
+# The volume keys are plain evdev keys on gpio-keys-system; the compositor
+# is the only thing that can act on them globally.
+bindsym XF86AudioRaiseVolume exec --no-startup-id /usr/local/bin/rg405v-volume up
+bindsym XF86AudioLowerVolume exec --no-startup-id /usr/local/bin/rg405v-volume down
+bindsym XF86AudioMute exec --no-startup-id /usr/local/bin/rg405v-volume mute
+
+exec /usr/local/bin/archr-launcher

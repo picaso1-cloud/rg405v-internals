@@ -1,0 +1,239 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Copyright (C) 2019-present Shanti Gilbert (https://github.com/shantigilbert)
+# Copyright (C) 2023 JELOS (https://github.com/JustEnoughLinuxOS)
+
+. /etc/os-release
+
+export XDG_RUNTIME_DIR=/var/run/0-runtime-dir
+export PATH="/usr/bin:/usr/local/bin:/storage/bin:${PATH}"
+export SDL_GAMECONTROLLERCONFIG_FILE="/storage/.config/SDL-GameControllerDB/gamecontrollerdb.txt"
+
+J_DIR="/storage/.config/system"
+J_CONF="${J_DIR}/configs/system.cfg"
+J_CONF_LOCK="/tmp/.system.cfg.lock"
+
+function tocon() {
+  echo -ne "\033[1000H\033[2K==> ${*}" >/dev/console
+}
+
+function log() {
+  SOURCE=${1//\/*\//}
+  MESSAGE=${*#${1}}
+  MESSAGE=${MESSAGE# }
+  logger -t ${SOURCE} "${MESSAGE}"
+  echo "$(date) ${SOURCE}: ${MESSAGE}" >>/var/log/messages
+}
+
+# The value of the first line whose key is exactly $1. A plain prefix
+# comparison, no regex: ROM names hold [ ] ( ) + . * and the like.
+function config_value() {
+  KEY="${1}=" awk 'BEGIN { key = ENVIRON["KEY"] }
+    index($0, key) == 1 { print substr($0, length(key) + 1); exit }' "${J_CONF}"
+}
+
+# get_setting KEY [SYSTEM [ROM]]: the first non-empty of SYSTEM["ROM"].KEY,
+# SYSTEM.KEY, system.KEY, KEY, then global.KEY.
+function get_setting() {
+  local value key keys=()
+  [ -n "${2:-}" ] && [ -n "${3:-}" ] && keys+=("${2}[\"${3}\"].${1}")
+  [ -n "${2:-}" ] && keys+=("${2}.${1}")
+  keys+=("system.${1}" "${1}")
+  for key in "${keys[@]}"
+  do
+    value=$(config_value "${key}")
+    if [ -n "${value}" ]
+    then
+      echo "${value}"
+      return
+    fi
+  done
+  config_value "global.${1}"
+}
+
+function wait_lock() {
+  while true
+  do
+    if (set -o noclobber; echo "$$" > "${J_CONF_LOCK}") 2>/dev/null
+    then
+      # Se o script morrer segurando a trava, o trap a solta. A trava só é
+      # apagada por quem a criou (release_lock confere o PID): um trap
+      # disparado depois, no EXIT, não pode apagar a trava de outro dono.
+      trap 'release_lock; exit $?' INT TERM EXIT
+      break
+    else
+     sleep 1
+    fi
+  done
+}
+
+function release_lock() {
+  if [ "$(cat "${J_CONF_LOCK}" 2>/dev/null)" = "$$" ]
+  then
+    rm -f "${J_CONF_LOCK}"
+  fi
+  trap - INT TERM EXIT
+}
+
+# Replace J_CONF with the output of "$@" under one lock. The new content
+# goes to a temp file in J_CONF's directory (same filesystem, same mode)
+# and is renamed over J_CONF only when every write succeeded, so a failed
+# update leaves the old file intact. Returns the update status.
+function rewrite_config() {
+  local tmp rc=1
+  wait_lock
+  if tmp=$(mktemp "${J_CONF}.XXXXXX" 2>/dev/null)
+  then
+    if "$@" >"${tmp}" && chmod --reference="${J_CONF}" "${tmp}" && mv -f "${tmp}" "${J_CONF}"
+    then
+      rc=0
+    else
+      rm -f "${tmp}"
+    fi
+  fi
+  release_lock
+  return ${rc}
+}
+
+# J_CONF without key $1, plus "$1=$2" when a value is given.
+function config_with() {
+  grep -v "^${1}=" "${J_CONF}"
+  [ $? -le 1 ] || return 1
+  [ $# -lt 2 ] || echo "${1}=${2}"
+}
+
+function config_sorted() {
+  grep '^[a-z0-9]' "${J_CONF}" | sort
+  local st=("${PIPESTATUS[@]}")
+  [ "${st[0]}" -le 1 ] && [ "${st[1]}" = 0 ]
+}
+
+function del_setting() {
+  [[ "${1}" =~ ^[[:alnum:]] ]] || return 1
+  rewrite_config config_with "${1}"
+}
+
+function sort_settings() {
+  rewrite_config config_sorted
+}
+
+function set_kill() {
+  if [ "${1}" = "set" ]
+  then
+    cat <<EOF >/tmp/.process-kill-data
+${2}
+EOF
+  elif [ "${1}" = "stop" ]
+  then
+    if [ -e "/tmp/.process-kill-data" ]
+    then
+      rm -f "/tmp/.process-kill-data"
+    fi
+  fi
+}
+
+function set_setting() {
+
+  if [ ! -d "/storage/.config/system/configs" ]
+  then
+    mkdir -p /storage/.config/system/configs
+  fi
+  if [ ! -e "/storage/.config/system/configs/system.cfg" ]
+  then
+    cp -f /usr/config/system/configs/system.cfg /storage/.config/system/configs/system.cfg
+  fi
+
+  [[ "${1}" =~ ^[[:alnum:]] ]] || return 1
+  if [ "${2}" = "default" ]
+  then
+    rewrite_config config_with "${1}"
+  else
+    rewrite_config config_with "${1}" "${2}"
+  fi
+}
+
+function battery_percent() {
+  awk 'BEGIN {FS="="} /POWER_SUPPLY_CAPACITY=/ {print $2}' /sys/class/power_supply/[Bb][Aa][Tt]*/uevent 2>/dev/null
+}
+
+function fbwidth() {
+  local ORIENTATION=$(</sys/devices/virtual/graphics/fbcon/rotate)
+  if [ "${ORIENTATION}" = "0" ]
+  then
+    fbset | awk '/geometry/ {print $2}'
+  else
+    fbset | awk '/geometry/ {print $3}'
+  fi
+}
+
+function fbheight() {
+  local ORIENTATION=$(</sys/devices/virtual/graphics/fbcon/rotate)
+  if [ "${ORIENTATION}" = "0" ]
+  then
+    fbset | awk '/geometry/ {print $3}'
+  else
+    fbset | awk '/geometry/ {print $2}'
+  fi
+}
+
+function cpu_vendor() {
+  awk '/vendor_id/ {print $3;exit}' /proc/cpuinfo
+}
+
+# sway window manager utility function to enable fullscreen on a window for an input app_id
+function sway_fullscreen {
+  # value for swaymsg criteria
+  # for 'virtual' attributes pidof / pgrep this is the process to look up pid for
+  local VALUE="${1}"
+  
+  # attribute for swaymsg criteria - default to app_id for backwards compatibility
+  # 'virtual' attributes pidof / pgrep result in the value being evaluted at runtime
+  local ATTRIBUTE="${2:-app_id}"
+
+  # retry control vars
+  local QUERY_LIMIT=5
+  local QUERY_COUNT=0
+
+  if echo "${UI_SERVICE}" | grep "sway"; then
+    while [ $QUERY_COUNT -lt $QUERY_LIMIT ]; do
+      # loop, attempting to fullscreen window for app_id
+      ((QUERY_COUNT++))
+
+      # Derive swaymsg criteria attribute and value where they are dynamic
+      if [[ "${ATTRIBUTE}" = @(pidof|pgrep) ]]; then
+        local PID=""
+
+        case "${ATTRIBUTE}" in
+          "pidof")
+            PID=$(pidof "${VALUE}")
+            ;;
+          "pgrep")
+            PID=$(pgrep "${VALUE}")
+            ;;
+        esac
+
+        if [ -z "${PID}" ]; then
+          echo "No PID found for VALUE=${VALUE}"
+          sleep 1
+          continue
+        else
+          ATTRIBUTE="pid"
+          VALUE="${PID}"
+        fi
+      fi
+
+      echo "Attempting to fullscreen ${ATTRIBUTE}=${VALUE}"
+      swaymsg '['"${ATTRIBUTE}"'='"${VALUE}"'] fullscreen enable'
+      local RESULT=$?
+
+      if [ $RESULT -eq 0 ]; then
+        echo "Successful, exiting"
+        break
+      else
+        echo "Failed, waiting to try again"
+        sleep 1
+      fi
+    done
+  else
+    echo "sway is not running, exiting"
+  fi
+}

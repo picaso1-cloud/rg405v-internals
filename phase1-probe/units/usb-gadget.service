@@ -1,0 +1,14 @@
+[Unit]
+Description=USB serial + ECM network gadget (configfs)
+After=systemd-modules-load.service
+Before=serial-getty@ttyGS0.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStartPre=/bin/sh -c 'grep -qs usb_gadget /proc/mounts || mount -t configfs configfs /sys/kernel/config'
+ExecStart=/bin/sh -c 'modprobe libcomposite 2>/dev/null || true; mkdir -p /sys/kernel/config/usb_gadget/g1 && cd /sys/kernel/config/usb_gadget/g1 || exit 0; echo 0x1d6b > idVendor; echo 0x0104 > idProduct; echo 0x0100 > bcdDevice; echo 0x0200 > bcdUSB; mkdir -p strings/0x409 configs/c.1/strings/0x409 functions/acm.0; echo Anbernic > strings/0x409/manufacturer; echo "RG405V console" > strings/0x409/product; echo "CDC ACM" > configs/c.1/strings/0x409/configuration; ln -sf functions/acm.0 configs/c.1/acm.0; for u in /sys/class/udc/*; do udc=$${u##*/}; echo $$udc > UDC 2>/dev/null; done'
+ExecStop=/bin/sh -c 'echo "" > /sys/kernel/config/usb_gadget/g1/UDC 2>/dev/null || true; rm -rf /sys/kernel/config/usb_gadget/g1'
+
+[Install]
+WantedBy=multi-user.target

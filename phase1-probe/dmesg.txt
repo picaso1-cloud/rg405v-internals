@@ -1,0 +1,1724 @@
+[    0.083874] /soc/etm@3f540000: Fixed dependency cycle(s) with /soc/funnel@3e001000
+[    0.083988] /soc/funnel@3e005000: Fixed dependency cycle(s) with /soc/etm@3f640000
+[    0.084034] /soc/etm@3f640000: Fixed dependency cycle(s) with /soc/funnel@3e005000
+[    0.084145] /soc/funnel@3e001000: Fixed dependency cycle(s) with /soc/etm@3f740000
+[    0.084189] /soc/etm@3f740000: Fixed dependency cycle(s) with /soc/funnel@3e001000
+[    0.085214] /soc/bus@32000000/spi@100000/pmic@0/pd@e00/connector: Fixed dependency cycle(s) with /soc/usb@5fff0000
+[    0.085498] /soc/bus@32000000/spi@100000/pmic@0/pd@e00/connector: Fixed dependency cycle(s) with /soc/usb@5fff0000
+[    0.086474] /soc/bus@32000000/spi@100000/pmic@0/pd@e00/connector: Fixed dependency cycle(s) with /soc/usb@5fff0000
+[    0.086520] /soc/usb@5fff0000: Fixed dependency cycle(s) with /soc/bus@32000000/spi@100000/pmic@0/pd@e00/connector
+[    0.086641] /soc/mm/dpu@20300000: Fixed dependency cycle(s) with /soc/mm/dsi@20400000
+[    0.086724] /soc/mm/dsi@20400000: Fixed dependency cycle(s) with /soc/mm/dsi@20400000/panel@0
+[    0.086745] /soc/mm/dsi@20400000: Fixed dependency cycle(s) with /soc/mm/dpu@20300000
+[    0.086768] /soc/mm/dsi@20400000/panel@0: Fixed dependency cycle(s) with /soc/mm/dsi@20400000
+[    0.086879] /soc/mm/dpu@20300000: Fixed dependency cycle(s) with /soc/mm/dsi@20400000
+[    0.087066] /soc/mm/dpu@20300000: Fixed dependency cycle(s) with /soc/mm/dsi@20400000
+[    0.087108] /soc/mm/dsi@20400000: Fixed dependency cycle(s) with /soc/mm/dsi@20400000/panel@0
+[    0.087129] /soc/mm/dsi@20400000: Fixed dependency cycle(s) with /soc/mm/dpu@20300000
+[    0.087203] /soc/mm/dsi@20400000/panel@0: Fixed dependency cycle(s) with /soc/mm/dsi@20400000
+[    0.091118] HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+[    0.091139] HugeTLB: 0 KiB vmemmap can be freed for a 1.00 GiB page
+[    0.091150] HugeTLB: registered 32.0 MiB page size, pre-allocated 0 pages
+[    0.091159] HugeTLB: 0 KiB vmemmap can be freed for a 32.0 MiB page
+[    0.091170] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[    0.091178] HugeTLB: 0 KiB vmemmap can be freed for a 2.00 MiB page
+[    0.091188] HugeTLB: registered 64.0 KiB page size, pre-allocated 0 pages
+[    0.091197] HugeTLB: 0 KiB vmemmap can be freed for a 64.0 KiB page
+[    0.093174] iommu: Default domain type: Translated
+[    0.093190] iommu: DMA domain TLB invalidation policy: strict mode
+[    0.096265] SCSI subsystem initialized
+[    0.096395] libata version 3.00 loaded.
+[    0.096511] usbcore: registered new interface driver usbfs
+[    0.096540] usbcore: registered new interface driver hub
+[    0.096562] usbcore: registered new device driver usb
+[    0.096757] mc: Linux media interface: v0.10
+[    0.096785] videodev: Linux video capture interface: v2.00
+[    0.096822] pps_core: LinuxPPS API ver. 1 registered
+[    0.096832] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.096850] PTP clock support registered
+[    0.097056] scmi_core: SCMI protocol bus registered
+[    0.097282] Advanced Linux Sound Architecture Driver Initialized.
+[    0.097675] Bluetooth: Core ver 2.22
+[    0.097700] NET: Registered PF_BLUETOOTH protocol family
+[    0.097709] Bluetooth: HCI device and connection manager initialized
+[    0.097721] Bluetooth: HCI socket layer initialized
+[    0.097731] Bluetooth: L2CAP socket layer initialized
+[    0.097745] Bluetooth: SCO socket layer initialized
+[    0.098069] [ASoC:POWER] Probe 1
+[    0.098255] [ASoC:POWER] Probe 2
+[    0.098352] [ASoC:POWER] Probe 3
+[    0.098442] [ASoC:POWER] Probe 4
+[    0.098529] [ASoC:POWER] Probe 5
+[    0.098614] [ASoC:POWER] Probe 6
+[    0.098699] [ASoC:POWER] Probe 7
+[    0.098781] [ASoC:POWER] Probe 8
+[    0.098864] [ASoC:POWER] Probe 9
+[    0.098947] [ASoC:POWER] Probe 10
+[    0.099027] [ASoC:POWER] Probe 11
+[    0.099296] clocksource: Switched to clocksource arch_sys_counter
+[    0.099589] VFS: Disk quotas dquot_6.6.0
+[    0.099609] VFS: Dquot-cache hash table entries: 512 (4096 bytes)
+[    0.100234] AppArmor: AppArmor Filesystem Enabled
+[    0.105893] NET: Registered PF_INET protocol family
+[    0.106089] IP idents hash table entries: 65536 (order: 7, 524288 bytes, linear)
+[    0.108354] tcp_listen_portaddr_hash hash table entries: 2048 (order: 3, 32768 bytes, linear)
+[    0.108383] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.108403] TCP established hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    0.108501] TCP bind hash table entries: 32768 (order: 8, 1048576 bytes, linear)
+[    0.108847] TCP: Hash tables configured (established 32768 bind 32768)
+[    0.108943] UDP hash table entries: 2048 (order: 5, 131072 bytes, linear)
+[    0.109102] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.109509] RPC: Registered named UNIX socket transport module.
+[    0.109524] RPC: Registered udp transport module.
+[    0.109533] RPC: Registered tcp transport module.
+[    0.109541] RPC: Registered tcp-with-tls transport module.
+[    0.109550] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[    0.109805] Unpacking initramfs...
+[    0.110517] Freeing initrd memory: 4K
+[    0.112615] kvm [1]: nv: 570 coarse grained trap handlers
+[    0.112750] kvm [1]: nv: 710 fine grained trap handlers
+[    0.112947] kvm [1]: IPA Size Limit: 40 bits
+[    0.112983] kvm [1]: GICv3: no GICV resource entry
+[    0.112995] kvm [1]: disabling GICv2 emulation
+[    0.113044] kvm [1]: GIC system register CPU interface enabled
+[    0.113071] kvm [1]: vgic interrupt IRQ9
+[    0.113128] kvm [1]: VHE mode initialized successfully
+[    0.114535] Initialise system trusted keyrings
+[    0.114741] workingset: timestamp_bits=42 (anon: 37) max_order=20 bucket_order=0 (anon: 0)
+[    0.115001] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    0.115227] NFS: Registering the id_resolver key type
+[    0.115254] Key type id_resolver registered
+[    0.115263] Key type id_legacy registered
+[    0.115290] nfs4filelayout_init: NFSv4 File Layout Driver Registering...
+[    0.115335] nfs4flexfilelayout_init: NFSv4 Flexfile Layout Driver Registering...
+[    0.115491] fuse: init (API version 7.45)
+[    0.115690] 9p: Installing v9fs 9p2000 file system support
+[    0.115936] NET: Registered PF_ALG protocol family
+[    0.115967] Key type asymmetric registered
+[    0.115977] Asymmetric key parser 'x509' registered
+[    0.116022] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 239)
+[    0.116165] io scheduler mq-deadline registered
+[    0.116176] io scheduler kyber registered
+[    0.116202] io scheduler bfq registered
+[    0.122055] ledtrig-cpu: registered to indicate activity on CPUs
+[    0.122216] IPMI message handler: version 39.2
+[    0.122281] ipmi device interface
+[    0.122429] ipmi_si: IPMI System Interface driver
+[    0.122628] ipmi_si: Unable to find any System Interface(s)
+[    0.128358] sprd-audcp-boot audcp-boot: Direct firmware load for agdsp.bin failed with error -2
+[    0.128389] sprd-audcp-boot audcp-boot: error -ENOENT: failed to load agdsp firmware
+[    0.128404] sprd-audcp-boot audcp-boot: probe with driver sprd-audcp-boot failed with error -2
+[    0.300040] platform 20300000.dpu: Adding to iommu group 0
+[    0.302213] /soc/mm/dsi@20400000: Fixed dependency cycle(s) with /soc/mm/dsi@20400000/panel@0
+[    0.302279] /soc/mm/dsi@20400000/panel@0: Fixed dependency cycle(s) with /soc/mm/dsi@20400000
+[    0.311052] loop: module loaded
+[    0.323442] sprd-adi 32100000.spi: no hardware spinlock supplied
+[    0.323936] /soc/bus@32000000/spi@100000/pmic@0/pd@e00/connector: Fixed dependency cycle(s) with /soc/usb@5fff0000
+[    0.324342] platform sc2730-adc.0.auto: DMA mask not set
+[    0.324599] platform sc2730-audio-codec.1.auto: DMA mask not set
+[    0.324728] platform sc2730-bltc.2.auto: DMA mask not set
+[    0.325429] platform sc2730-efuse.3.auto: DMA mask not set
+[    0.325594] platform sc2730-eic.4.auto: DMA mask not set
+[    0.325768] platform sc2730-fgu.5.auto: DMA mask not set
+[    0.325981] platform sc2730-pd.6.auto: DMA mask not set
+[    0.326058] /soc/bus@32000000/spi@100000/pmic@0/pd@e00/connector: Fixed dependency cycle(s) with /soc/usb@5fff0000
+[    0.326278] platform sc2730-rtc.9.auto: DMA mask not set
+[    0.326441] platform sc2730-vibrator.10.auto: DMA mask not set
+[    0.326544] platform sc2730-wdt.11.auto: DMA mask not set
+[    0.328908] tun: Universal TUN/TAP device driver, 1.6
+[    0.329345] pegasus: Pegasus/Pegasus II USB Ethernet driver
+[    0.329414] usbcore: registered new interface driver pegasus
+[    0.329475] usbcore: registered new interface driver rtl8150
+[    0.329507] usbcore: registered new device driver r8152-cfgselector
+[    0.329553] usbcore: registered new interface driver r8152
+[    0.329604] usbcore: registered new interface driver lan78xx
+[    0.329654] usbcore: registered new interface driver asix
+[    0.329701] usbcore: registered new interface driver ax88179_178a
+[    0.329753] usbcore: registered new interface driver cdc_ether
+[    0.329859] usbcore: registered new interface driver dm9601
+[    0.329911] usbcore: registered new interface driver CoreChips
+[    0.329965] usbcore: registered new interface driver smsc75xx
+[    0.330027] usbcore: registered new interface driver smsc95xx
+[    0.330077] usbcore: registered new interface driver net1080
+[    0.330131] usbcore: registered new interface driver plusb
+[    0.330189] usbcore: registered new interface driver cdc_subset
+[    0.330235] usbcore: registered new interface driver zaurus
+[    0.330282] usbcore: registered new interface driver MOSCHIP usb-ethernet driver
+[    0.330343] usbcore: registered new interface driver cdc_ncm
+[    0.330396] usbcore: registered new interface driver r8153_ecm
+[    0.330666] VFIO - User Level meta-driver version: 0.3
+[    0.331689] usbcore: registered new interface driver usb-storage
+[    0.332011] vddldo1: Bringing 1800000uV into 3300000-3300000uV
+[    0.332692] UDC core: g_serial: couldn't find an available UDC
+[    0.334028] input: sc27xx:vibrator as /devices/platform/soc/soc:bus@32000000/32100000.spi/spi_master/spi0/spi0.0/sc2730-vibrator.10.auto/input/input0
+[    0.335160] sprd-rtc sc2730-rtc.9.auto: registered as rtc0
+[    0.335241] sprd-rtc sc2730-rtc.9.auto: setting system clock to 2026-12-02T12:36:06 UTC (1796214966)
+[    0.335352] i2c_dev: i2c /dev entries driver
+[    0.427846] Goodix-TS 3-0014: ID 927, version: 1040
+[    0.428003] Goodix-TS 3-0014: Direct firmware load for goodix_927_cfg.bin failed with error -2
+[    0.430091] usbcore: registered new interface driver uvcvideo
+[    0.432794] input: Goodix Capacitive TouchScreen as /devices/platform/soc/soc:apb@70000000/70600000.i2c/i2c-3/3-0014/input/input1
+[    0.434857] bq2415x-charger 4-006a: automode not supported
+[    0.435251] bq2415x-charger 4-006a: charge temperature guard: 0.0C to 60.0C
+[    0.435265] bq2415x-charger 4-006a: driver registered
+[    0.437036] device-mapper: ioctl: 4.50.0-ioctl (2025-04-28) initialised: dm-devel@lists.linux.dev
+[    0.437065] Bluetooth: HCI UART driver ver 2.3
+[    0.437077] Bluetooth: HCI UART protocol H4 registered
+[    0.437733] sprd,hwdvfs-drv 322a8000.cpudvfs-dev: dcdc-cpu0 supply[dcdc-cpu-dvfs-cfg]
+[    0.437753] sprd,hwdvfs-drv 322a8000.cpudvfs-dev: dcdc-cpu1 supply[dcdc-cpu-dvfs-cfg]
+[    0.437771] sprd,hwdvfs-drv 322a8000.cpudvfs-dev: finish to parse the cpu hardware dvfs device
+[    0.438020] sprd,hwdvfs-drv 322a8000.cpudvfs-dev: the dcdc0 does not need an i2c channel
+[    0.438034] sprd,hwdvfs-drv 322a8000.cpudvfs-dev: no dvfs block shutdown syscon, skipping
+[    0.438046] sprd,hwdvfs-drv 322a8000.cpudvfs-dev: the dcdc1 use the i2c channel alone
+[    0.438061] sprd,hwdvfs-drv 322a8000.cpudvfs-dev: no dvfs block shutdown syscon, skipping
+[    0.438090] sprd,hwdvfs-drv 322a8000.cpudvfs-dev: finish to probe the cpu hardware dvfs device
+[    0.438340] sprd_top_dvfs: Succeeded to register a top dvfs device
+[    0.439970] sdhci_sprd_r11 71100000.mmc: Got CD GPIO
+[    0.441123] usbcore: registered new interface driver usbhid
+[    0.441139] usbhid: USB HID core driver
+[    0.446186] gnss: GNSS driver registered with major 507
+[    0.447150] aw87390 2-0058: aw87390_init read chipid error. ret = -5
+[    0.447216] aw87390 2-0058: probe with driver aw87390 failed with error -5
+[    0.447654] OF: /soc/agcp/agdsp-access: Read of boolean property 'sprd,ddr-addr-offset' with a value.
+[    0.447679] [sprd-aud-agdsp] agdsp_access_probe auto agcp access = 0
+[    0.447695] [sprd-aud-agdsp] audcp_pmu_sleep_ctrl:reg:cc,mask:20
+[    0.447705] [sprd-aud-agdsp] audcp_pmu_slp_status:reg:d4,mask:f000
+[    0.447715] [sprd-aud-agdsp] audcp_pmu_pwr_status4:reg:b8,mask:ff000000
+[    0.447725] [sprd-aud-agdsp] audcp_pmu_pwr_status3:reg:10c,mask:ff
+[    0.447734] [sprd-aud-agdsp] ap_access_ena:reg:14c,mask:20
+[    0.447849] [Audio:SIPC] audio_sipc_probe in
+[    0.447858] [Audio:SIPC] aud_ipc_init
+[    0.447862] [Audio:MEM] audio_mem_alloc mem_type=7 addr = 0x87780400, size=0xa10
+[    0.447903] [Audio:SIPC] audio_sipc_create: ioremap txbuf: vbase=0xffffffc082af5400, pbase=0x87780400, size=0x500
+[    0.447917] [Audio:SIPC] audio_sipc_create successfully
+[    0.447925] [Audio:MEM] audio_mem_alloc mem_type=6 addr = 0x87780000, size=0x400
+[    0.447942] [Audio:MEM] audio_mem_alloc mem_type=0 addr = 0x87780e10, size=0x400
+[    0.447958] [Audio:MEM] audio_mem_alloc mem_type=1 addr = 0x87781210, size=0x1400
+[    0.447973] [Audio:MEM] audio_mem_alloc mem_type=2 addr = 0x87782610, size=0x400
+[    0.447987] [Audio:MEM] audio_mem_alloc mem_type=3 addr = 0x87783a10, size=0x400
+[    0.448000] [Audio:MEM] audio_mem_alloc mem_type=4 addr = 0x87782a10, size=0x1000
+[    0.448027] [Audio:SIPC] mailbox request success
+[    0.448938] GACT probability NOT on
+[    0.448954] Mirror/redirect action on
+[    0.449142] NET: Registered PF_INET6 protocol family
+[    0.449737] Segment Routing with IPv6
+[    0.449774] In-situ OAM (IOAM) with IPv6
+[    0.449819] NET: Registered PF_PACKET protocol family
+[    0.449845] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[    0.450012] 9pnet: Installing 9P2000 support
+[    0.450060] Key type dns_resolver registered
+[    0.458008] registered taskstats version 1
+[    0.458433] Loading compiled-in X.509 certificates
+[    0.464268] Demotion targets for Node 0: null
+[    0.464417] Key type encrypted registered
+[    0.464428] AppArmor: AppArmor sha256 policy hashing enabled
+[    0.465003] logo: boot-logo.ppm 407x82, 142 colours, 547 us
+[    0.467319] mmc1: SDHCI controller on 71200000.mmc [71200000.mmc] using ADMA 64-bit
+[    0.467339] mmc3: SDHCI controller on 71400000.mmc [71400000.mmc] using ADMA 64-bit
+[    0.467676] mmc0: SDHCI controller on 71100000.mmc [71100000.mmc] using ADMA 64-bit
+[    0.472665] [ASoC:POWER] Probe 1
+[    0.472923] regulator-fan-power GPIO handle specifies active low - ignored
+[    0.473121] [ASoC:POWER] Register VREG Success!
+[    0.473192] [ASoC:POWER] Probe 2
+[    0.473349] [ASoC:POWER] Register VB Success!
+[    0.473395] [ASoC:POWER] Probe 3
+[    0.473552] [ASoC:POWER] Register BG Success!
+[    0.473599] [ASoC:POWER] Probe 4
+[    0.473849] [ASoC:POWER] Register BIAS Success!
+[    0.473897] [ASoC:POWER] Probe 5
+[    0.474022] [ASoC:POWER] Register MICBIAS1 Success!
+[    0.474068] [ASoC:POWER] Probe 6
+[    0.474205] [ASoC:POWER] Register MICBIAS2 Success!
+[    0.474256] [ASoC:POWER] Probe 7
+[    0.474385] [ASoC:POWER] Register HEADMICBIAS Success!
+[    0.474438] [ASoC:POWER] Probe 8
+[    0.474566] [ASoC:POWER] Register DCL Success!
+[    0.474612] [ASoC:POWER] Probe 9
+[    0.474742] [ASoC:POWER] Register DIG_CLK_INTC Success!
+[    0.474789] [ASoC:POWER] Probe 10
+[    0.474925] [ASoC:POWER] Register DIG_CLK_HID Success!
+[    0.474972] [ASoC:POWER] Probe 11
+[    0.475113] [ASoC:POWER] Register CLK_DCL_32K Success!
+[    0.479902] panel-generic-dsi 20400000.dsi.0: supply vdd not found, using dummy regulator
+[    0.480032] panel-generic-dsi 20400000.dsi.0: supply iovcc not found, using dummy regulator
+[    0.480232] panel-generic-dsi 20400000.dsi.0: lanes 2, format 0, mode 3
+[    0.482714] sprd-drm-drv display-subsystem: bound 20300000.dpu (ops dpu_component_ops)
+[    0.482936] sprd-drm-drv display-subsystem: bound 20400000.dsi (ops dsi_component_ops)
+[    0.483547] [drm] Initialized sprd 1.0.0 for display-subsystem on minor 0
+[    0.542189] mmc0: Host Software Queue enabled
+[    0.542208] mmc0: new UHS-I speed SDR104 SDXC card at address 0001
+[    0.543489] mmcblk0: mmc0:0001 EE8QT 239 GiB
+[    0.548966]  mmcblk0: p1 p2 p3
+[    0.627380] mmc3: Host Software Queue enabled
+[    0.627401] mmc3: new HS400 Enhanced strobe MMC card at address 0001
+[    0.628485] mmcblk3: mmc3:0001 DV6DMB 116 GiB
+[    0.637097]  mmcblk3: p1 p2 p3 p4 p5 p6 p7 p8 p9 p10 p11 p12 p13 p14 p15 p16 p17 p18 p19 p20 p21 p22 p23 p24 p25 p26 p27 p28 p29 p30 p31 p32 p33 p34 p35 p36 p37 p38 p39 p40 p41 p42 p43 p44 p45 p46 p47 p48 p49 p50 p51 p52 p53 p54 p55 p56 p57 p58 p59 p60 p61 p62 p63 p64 p65 p66 p67 p68 p69 p70 p71 p72 p73 p74 p75 p76 p77
+[    0.646693] mmcblk3boot0: mmc3:0001 DV6DMB 4.00 MiB
+[    0.649539] mmcblk3boot1: mmc3:0001 DV6DMB 4.00 MiB
+[    0.651262] mmcblk3rpmb: mmc3:0001 DV6DMB 16.0 MiB, chardev (508:0)
+[    0.963548] panel-generic-dsi 20400000.dsi.0: display_on (cmd-mode) ret=0
+[    1.091555] sprd-drm-drv display-subsystem: [drm] LAYDUMP[1] idx=0 base=90000000 size=028001e0 pitch=480 fmt=00000030 num_planes=1
+[    1.091572] sprd-drm-drv display-subsystem: [drm] DPUDUMP[1] stopped=1 CTRL=00000000 INT_EN=00000037 INT_STS=00000000 DPI_CTRL=00000000
+[    1.091580] sprd-drm-drv display-subsystem: [drm] DPUDUMP[1] PANEL=028001e0 LAY_CTRL=00010039 LAY_SIZE=028001e0 LAY_PITCH=000001e0 LAY_BASE0=90000000 LAY_POS=00000000
+[    1.108873] sprd-drm-drv display-subsystem: [drm] LAYDUMP[2] idx=0 base=90000000 size=028001e0 pitch=480 fmt=00000030 num_planes=1
+[    1.108884] sprd-drm-drv display-subsystem: [drm] DPUDUMP[2] stopped=0 CTRL=00000000 INT_EN=00000037 INT_STS=00000000 DPI_CTRL=00000000
+[    1.108892] sprd-drm-drv display-subsystem: [drm] DPUDUMP[2] PANEL=028001e0 LAY_CTRL=00010039 LAY_SIZE=028001e0 LAY_PITCH=000001e0 LAY_BASE0=90000000 LAY_POS=00000000
+[    1.142504] Console: switching to colour frame buffer device 80x30
+[    1.142554] sprd-drm-drv display-subsystem: [drm] LAYDUMP[3] idx=0 base=90000000 size=028001e0 pitch=480 fmt=00000030 num_planes=1
+[    1.142564] sprd-drm-drv display-subsystem: [drm] DPUDUMP[3] stopped=0 CTRL=00000000 INT_EN=00000037 INT_STS=00000000 DPI_CTRL=00000000
+[    1.142572] sprd-drm-drv display-subsystem: [drm] DPUDUMP[3] PANEL=028001e0 LAY_CTRL=00010039 LAY_SIZE=028001e0 LAY_PITCH=000001e0 LAY_BASE0=90000000 LAY_POS=00000000
+[    1.191537] sprd-drm-drv display-subsystem: [drm] fb0: sprddrmfb frame buffer device
+[    1.192606] sprd-drm-drv display-subsystem: [drm] LAYDUMP[4] idx=0 base=90000000 size=028001e0 pitch=480 fmt=00000030 num_planes=1
+[    1.193591] sprd-drm-drv display-subsystem: [drm] DPUDUMP[4] stopped=0 CTRL=00000000 INT_EN=00000037 INT_STS=00000000 DPI_CTRL=00000000
+[    1.194575] sprd-drm-drv display-subsystem: [drm] DPUDUMP[4] PANEL=028001e0 LAY_CTRL=00010039 LAY_SIZE=028001e0 LAY_PITCH=000001e0 LAY_BASE0=90000000 LAY_POS=00000000
+[    1.227238] musb-hdrc musb-hdrc.13.auto: MUSB HDRC host driver
+[    1.227811] musb-hdrc musb-hdrc.13.auto: new USB bus registered, assigned bus number 1
+[    1.230079] hub 1-0:1.0: USB hub found
+[    1.230590] hub 1-0:1.0: 1 port detected
+[    1.231669] printk: legacy console [ttyGS0] enabled
+[    1.233345] g_serial gadget.0: Gadget Serial v2.4
+[    1.233796] g_serial gadget.0: g_serial ready
+[    1.374377] thermal_sys: No trip points found for thermal@220000 id=0
+[    1.375554] sprd-hw-cpufreq soc:hardware-dvfs-platform: cpu cluster has no different versions
+[    1.376424] sprd-hw-cpufreq soc:hardware-dvfs-platform: Warning: no 'dvfs_bin' appointed
+[    1.377267] sprd-hw-cpufreq soc:hardware-dvfs-platform: warning: no temp-threshold temp thresholds found
+[    1.378714] sprd,hwdvfs-drv 322a8000.cpudvfs-dev: update dvfs index map table for host cluster0 host-tbl-name: lit_core_cluster_tbl
+[    1.379726] cpu cpu0: EM: OPP:768000 is inefficient
+[    1.379735] cpu cpu0: EM: OPP:614400 is inefficient
+[    1.379744] cpu cpu0: EM: Access to CPUFreq policy failed
+[    1.380388] cpu cpu0: EM: created perf domain
+[    1.382522] sprd-hw-cpufreq soc:hardware-dvfs-platform: cpu cluster has no different versions
+[    1.383150] sprd-hw-cpufreq soc:hardware-dvfs-platform: Warning: no 'dvfs_bin' appointed
+[    1.383964] sprd-hw-cpufreq soc:hardware-dvfs-platform: warning: no temp-threshold temp thresholds found
+[    1.384910] sprd,hwdvfs-drv 322a8000.cpudvfs-dev: update dvfs index map table for host cluster1 host-tbl-name: big_core_cluster_tbl
+[    1.385609] cpu cpu6: EM: Access to CPUFreq policy failed
+[    1.386055] cpu cpu6: EM: created perf domain
+[    1.389006] sprd-hw-cpufreq soc:hardware-dvfs-platform: Succeeded to register cpufreq driver
+[    1.443505] sc27xx-fgu sc2730-fgu.5.auto: boot capacity 97% (saved 97%, ocv 4234 mV -> 94%)
+[    1.446157] WCN BOOT: sprd_wcn_init entry!
+[    1.447127] WCN BOOT: wcn out probe 
+[    1.447498] WCN BASEmarlin_probe: device node name: sprd-marlin3
+[    1.448240] WCN BASEvddgen1-bound-chip config enable:1
+[    1.448576] WCN BASEavdd12-bound-wbreq config status:1
+[    1.448899] WCN BASEavdd33-bound-wbreq config status:1
+[    1.449309] WCN BASExtal-26m-clk gpio not config
+[    1.449649] sprd_wcn sprd-marlin3: supply dvdd12 not found, using dummy regulator
+[    1.450356] WCN BASEdo avdd12 power ctrl
+[    1.450886] WCN BASEdo dcxo18 power ctrl
+[    1.451244] WCN BASEno memory-region specified
+[    1.451550] WCN BASENo WCN mem.
+[    1.451821] WCN BASEBTWF_FIRMWARE_PATH len=0
+[    1.452089] WCN BASEbtwf firmware name:/lib/firmware/wcnmodem.bin
+[    1.452353] WCN BASEBTWG path is /lib/firmware/wcnmodem.bin
+[    1.452610] WCN BASEBTWF_FIRMWARE_PATH2 len=26
+[    1.452856] WCN BASEgnss firmware name:/lib/firmware/gnssmodem.bin
+[    1.453114] WCN BASEBTWG path:/lib/firmware/wcnmodem.bin
+                GNSS path:/lib/firmware/gnssmodem.bin
+[    1.453604] WCN BASEcmd config clk 0
+[    1.453840] WCN BASEmarlin_parse_dt:failed to find pmu_apb_gpr(26M)(ignore)
+[    1.454078] WCN BASEmarlin parse_dt some para not config
+[    1.454311] WCN SLP_MGR: slp_mgr_init enter
+[    1.454536] WCN BOOT: : 0X1 pub_int_RegCb
+[    1.454759] WCN BOOT: : 0X2 pub_int_RegCb
+[    1.454976] WCN SLP_MGR: slp_mgr_init ok!
+[    1.455197] WCN BASEboot from emmc 
+[    1.455542] WCN SDIO: adma enable tx:1, rx:1
+[    1.455763] WCN SDIO: sdiohal_parse_dt sdio pwrseq enable:0
+[    1.456046] WCN SDIO: host_mmc:(____ptrval____) parent:(____ptrval____), pdev->dev:(____ptrval____)
+[    1.456475] WCN SDIO: get host ok!!!
+[    1.458813] WCN SDIO: sdiohal_init sdiohal driver init successful
+[    1.459335] WCN BOOT: : public_int, gpio-734
+[    1.459975] WCN BOOT: : sdio_pub_int_init ok!
+[    1.460205] WCN MEM_PD: mem_pd_init enter
+[    1.460432] WCN BOOT: : 0X3 pub_int_RegCb
+[    1.460653] WCN BOOT: : 0X5 pub_int_RegCb
+[    1.460866] WCN BOOT: : 0X4 pub_int_RegCb
+[    1.461075] WCN BOOT: : 0X6 pub_int_RegCb
+[    1.461276] WCN BOOT: : 0X0 pub_int_RegCb
+[    1.461469] WCN MEM_PD: mem_pd_init ok!
+[    1.461669] WCN BUS: [+]bus_chn_init(0, 0)
+[    1.461860] WCN BUS: [-]bus_chn_init(0)
+[    1.462040] WCN BUS: [+]bus_chn_init(12, 0)
+[    1.462216] WCN BUS: [-]bus_chn_init(12)
+[    1.462383] WCN BUS: [+]bus_chn_init(13, 0)
+[    1.462548] WCN BUS: [-]bus_chn_init(13)
+[    1.462713] WCN BUS: [+]bus_chn_init(14, 0)
+[    1.462877] WCN BUS: [-]bus_chn_init(14)
+[    1.463090] WCN BASE: mdbg_pt_ring_reg
+[    1.463249] WCN BUS: [+]bus_chn_init(15, 0)
+[    1.463424] WCN BUS: [-]bus_chn_init(15)
+[    1.463571] WCN BASE: success!
+[    1.463574] WCN BASE: log_cdev_init
+[    1.463852] WCN BASE: log dev major=255,minor=0
+[    1.464356] WCN BASE: log dev major=255,minor=1
+[    1.464814] wcn_op_init
+[    1.465249] WCN BASE: init_wcn_sysfs
+[    1.465682] WCN BASEmarlin_probe driver match successful v2!
+[    1.466873] input: gpio-keys-system as /devices/platform/gpio-keys-system/input/input3
+[    1.468112] input: gpio-keys-volume as /devices/platform/gpio-keys-volume/input/input4
+[    1.470263] input: gpio-keys-gamepad as /devices/platform/gpio-keys-gamepad/input/input5
+[    1.472738] [ASoC:SC2730] sprd_codec_probe
+[    1.472967] [ASoC:SC2730] sprd_codec_ana_probe :adi_rgmp = (____ptrval____), val=0x1000
+[    1.473418] [ASoC:SC2730] sprd_codec_probe No set-offset attribute !
+[    1.473654] [ASoC:SC2730] sprd_codec_probe No clr-offset attribute !
+[    1.473890] [ASoC: COM ] set_agcp_ahb_offset agcp_ahb_set_offset 0x100, agcp_ahb_clr_offset 0x200
+[    1.473894] [ASoC:SC2730] sprd_codec_probe Don't need lrdat_sel attribute !
+[    1.507376] platform 33750000.audio-codec: Get the sprd,anlg-phy-g-syscon failed!(-19)
+[    1.507964] [sprd-aud-agdsp] agdsp_access_enable, ap_access_ena_reg (wake up dsp) val = 0x20
+[    6.147312] random: crng init done
+[   10.249714] [sprd-aud-agdsp] ERR: agdsp_access_enable wait agdsp power up timeout!
+[   10.250372] [ASoC:SC2730] sprd_codec_probe: could not pin AGDSP awake (-16); DP reg access may be unsafe
+[   10.250390] WCN BASEmarlin_power_wq start
+[   10.250828] [ASoC:SC2730] ana_chip_id is 0x2730
+[   10.251138] WCN BASEmarlin power state:0, subsys: [WCN_AUTO] power 1
+[   10.251393] sprd-codec-sc2730 sc2730-audio-codec.1.auto: supply MICBIAS not found, using dummy regulator
+[   10.251671] WCN BASEthe first power on start
+[   10.252342] [ASoC:POWER] audio power  1  enable, vreg_enable
+[   10.252378] WCN BASEavdd12-parent-bound-chip unbound
+[   10.252666] [ASoC:POWER] vreg_disable, line: 505
+[   10.254938] WCN BASEavdd18_dcxo set 1v8
+[   10.255385] WCN BASEavdd18_dcxo power enable
+[   10.255738] WCN BASEmarlin marlin_clk_enable successfully!
+[   10.256047] WCN BASEmarlin_digital_power_enable D1v2 1
+[   10.258364] WCN BASEmarlin chip en pull up
+[   10.268318] WCN BASEmarlin_analog_power_enable avdd12 set 1.2v
+[   10.268685] WCN BASEmarlin_analog_power_enable avdd12 power enable
+[   10.268999] WCN BASEavdd12-bound-wbreq bound
+[   10.271368] WCN BASEwifipa 3v3 1
+[   10.273616] clk: Disabling unused clocks
+[   10.273970] PM: genpd: Disabling unused power domains
+[   10.274347] OF: /sound@0: Read of boolean property 'sprd-audio-card,routing' with a value.
+[   10.274677] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   10.274989] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   10.275332] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_NORMAL_AP01
+[   10.275502] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_NORMAL_AP01
+[   10.275679] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   10.276005] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   10.276349] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_NORMAL_AP23
+[   10.276529] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_NORMAL_AP23
+[   10.276718] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   10.276719] WCN BASEavdd33-bound-wbreq bound
+[   10.277081] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   10.277085] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_CAPTURE_DSP
+[   10.277971] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_CAPTURE_DSP
+[   10.278183] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   10.278595] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   10.279016] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_FAST
+[   10.279227] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_FAST
+[   10.279303] WCN SDIO: sdiohal_scan_card
+[   10.279442] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   10.280141] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   10.280553] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_VOICE
+[   10.280761] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_VOICE
+[   10.280969] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   10.281367] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   10.281777] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_VOIP
+[   10.281982] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_VOIP
+[   10.282193] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   10.282591] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   10.283001] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_FM
+[   10.283211] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_FM
+[   10.283425] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   10.283824] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   10.284232] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_FM_C
+[   10.284442] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_FM_C
+[   10.284653] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   10.285052] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   10.285456] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_VOICE_C
+[   10.285666] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_VOICE_C
+[   10.285878] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   10.286280] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   10.286686] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_LOOP
+[   10.286895] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_LOOP
+[   10.287106] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   10.287511] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   10.287915] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_A2DP_PCM
+[   10.288127] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_A2DP_PCM
+[   10.288341] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   10.288748] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   10.289156] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_CAPTURE_FM_DSP
+[   10.289370] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_CAPTURE_FM_DSP
+[   10.289784] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   10.290193] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   10.290615] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_CAPTURE_BTSCO_DSP
+[   10.290834] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_CAPTURE_BTSCO_DSP
+[   10.291253] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   10.291673] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   10.292108] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_FM_DSP
+[   10.292327] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_FM_DSP
+[   10.292548] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   10.292970] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   10.293404] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_DUMP
+[   10.293624] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_DUMP
+[   10.293842] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   10.294257] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   10.294686] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_BTCAP_AP
+[   10.294903] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_BTCAP_AP
+[   10.295132] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of get dai name for 'cpu' failed!(-517)
+[   10.295546] vbc-rxpx-codec-sc27xx sound@0: asoc_sprd_card_parse_of: Parsing dai link 16 failed(-517)!
+[   10.295965] [ASoC:BOARD] ERR: vbc_rxpx_codec_sc27xx_probe, asoc_sprd_card_probe failed!
+[   10.296386] [ASoC:BOARD] sprd_asoc_card_ext_hook_free_gpio, spk cnt = 1, ext_ctrl_type = 0
+[   10.296967] ALSA device list:
+[   10.297175]   No soundcards found.
+[   10.297454] md: Waiting for all devices to be available before autodetect
+[   10.297668] md: If you don't use raid, use raid=noautodetect
+[   10.297878] md: Autodetecting RAID arrays.
+[   10.298082] md: autorun ...
+[   10.298277] md: ... autorun DONE.
+[   10.453822] EXT4-fs (mmcblk0p3): mounted filesystem de63fdd6-fee8-4d42-9a31-fa3f2d7bd369 r/w with ordered data mode. Quota mode: none.
+[   10.454280] VFS: Mounted root (ext4 filesystem) on device 179:3.
+[   10.455541] devtmpfs: mounted
+[   10.456083] VFS: Pivoted into new rootfs
+[   10.458395] Freeing unused kernel memory: 2624K
+[   10.458671] Run /sbin/init as init process
+[   10.458859]   with arguments:
+[   10.458863]     /sbin/init
+[   10.458866]   with environment:
+[   10.458869]     HOME=/
+[   10.458871]     TERM=linux
+[   10.781419] systemd[1]: systemd 262.2-1-arch running in system mode (+PAM +AUDIT -SELINUX +APPARMOR -IMA +IPE +SMACK +SECCOMP +GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK -BTF +XKBCOMMON +UTMP +LIBARCHIVE)
+[   10.782990] systemd[1]: Detected architecture arm64.
+[   10.794436] systemd[1]: Hostname set to <rg405v>.
+[   10.891038] mmc1: new UHS-I speed SDR104 SDIO card at address 8800
+[   10.891667] WCN SDIO: sdiohal_probe func num is 1!!!
+[   10.891754] WCN SDIO: enable sdio func1 ok
+[   10.892579] WCN SDIO: reg_value: 0x0
+[   10.893303] WCN SDIO: reg_value: 0x0
+[   10.893655] WCN BASEmarlin_scan_finish!
+[   10.893924] WCN SDIO: sdiohal_probe scaffcard successful! nodify callback:0000000060e42cd1
+[   10.894487] WCN SDIO: scan end
+[   10.894757] WCN MEM_PD: mem_pd_chip_poweroff_deinit
+[   10.895016] WCN BASExtal_26m clk type erro!
+[   10.895204] OF: /sound@0: Read of boolean property 'sprd-audio-card,routing' with a value.
+[   10.895841] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   10.896376] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   10.896921] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_NORMAL_AP01
+[   10.897197] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_NORMAL_AP01
+[   10.897481] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   10.898019] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   10.898595] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_NORMAL_AP23
+[   10.898894] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_NORMAL_AP23
+[   10.899203] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   10.899809] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   10.900454] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_CAPTURE_DSP
+[   10.900789] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_CAPTURE_DSP
+[   10.901126] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   10.901780] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   10.902463] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_FAST
+[   10.902808] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_FAST
+[   10.903156] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   10.903818] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   10.904478] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_VOICE
+[   10.904818] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_VOICE
+[   10.905164] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   10.905789] WCN BASEread AD_DCXO_BONDING_OPT val:0x618c
+[   10.905806] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   10.906135] WCN BASExtal_26m clock Buffer mode
+[   10.906781] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_VOIP
+[   10.907099] WCN BASEGNSS start to auto download
+[   10.907436] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_VOIP
+[   10.907757] WCN BASEpre_gnss_download_firmware: GNSS download skipped (deferred); proceeding to btwifi
+[   10.908063] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   10.908696] WCN BASEgnss auto download finished and run ok
+[   10.909308] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   10.909628] WCN BASEgnss_powerdomain_close
+[   10.910259] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_FM
+[   10.910847] WCN BASEgnss_powerdomain_close R_CGM_GNSS_FAKE_CFG:0x0
+[   10.910891] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_FM
+[   10.911611] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   10.911942] WCN BASEgnss_powerdomain_close PD_GNSS_SS_AON_CFG4:0x4041000
+[   10.912241] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   10.912553] WCN BASEgnss_powerdomain_close PD_GNSS_SS_AON_CFG4:0x4041008
+[   10.913203] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_FM_C
+[   10.913737] WCN BASEthen marlin start to download
+[   10.913833] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_FM_C
+[   10.914163] WCN BASEmarlin btwifi_download_firmware from /system/etc/firmware/ start!
+[   10.914480] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   10.915821] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   10.916505] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_VOICE_C
+[   10.916854] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_VOICE_C
+[   10.917201] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   10.917847] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   10.918516] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_LOOP
+[   10.918876] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_LOOP
+[   10.919243] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   10.919932] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   10.920606] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_A2DP_PCM
+[   10.920946] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_A2DP_PCM
+[   10.921292] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   10.921980] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   10.922677] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_CAPTURE_FM_DSP
+[   10.923036] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_CAPTURE_FM_DSP
+[   10.923722] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   10.924376] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   10.925075] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_CAPTURE_BTSCO_DSP
+[   10.925441] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_CAPTURE_BTSCO_DSP
+[   10.926139] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   10.926807] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   10.927540] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_FM_DSP
+[   10.927907] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_FM_DSP
+[   10.928285] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   10.928951] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   10.929645] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_DUMP
+[   10.929994] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_DUMP
+[   10.930382] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   10.931064] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   10.931775] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_BTCAP_AP
+[   10.932124] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_BTCAP_AP
+[   10.932479] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of get dai name for 'cpu' failed!(-517)
+[   10.933135] vbc-rxpx-codec-sc27xx sound@0: asoc_sprd_card_parse_of: Parsing dai link 16 failed(-517)!
+[   10.933827] [ASoC:BOARD] ERR: vbc_rxpx_codec_sc27xx_probe, asoc_sprd_card_probe failed!
+[   10.934548] [ASoC:BOARD] sprd_asoc_card_ext_hook_free_gpio, spk cnt = 1, ext_ctrl_type = 0
+[   10.938865] WCN BASEbtwifi_download_firmware image magic 0x1a0aa0, SEC_IMAGE_MAGIC =  0x42544844
+[   10.939614] WCN BASEdownload count=29,len =0,trans_size=32768
+[   10.942039] WCN BASEdownload count=29,len =32768,trans_size=32768
+[   10.944439] WCN BASEdownload count=29,len =65536,trans_size=32768
+[   10.946801] WCN BASEdownload count=29,len =98304,trans_size=32768
+[   10.949164] WCN BASEdownload count=29,len =131072,trans_size=32768
+[   10.951511] WCN BASEdownload count=29,len =163840,trans_size=32768
+[   10.953847] WCN BASEdownload count=29,len =196608,trans_size=32768
+[   10.956181] WCN BASEdownload count=29,len =229376,trans_size=32768
+[   10.958509] WCN BASEdownload count=29,len =262144,trans_size=32768
+[   10.960832] WCN BASEdownload count=29,len =294912,trans_size=32768
+[   10.963151] WCN BASEdownload count=29,len =327680,trans_size=32768
+[   10.965450] WCN BASEdownload count=29,len =360448,trans_size=32768
+[   10.967792] WCN BASEdownload count=29,len =393216,trans_size=32768
+[   10.970080] WCN BASEdownload count=29,len =425984,trans_size=32768
+[   10.972366] WCN BASEdownload count=29,len =458752,trans_size=32768
+[   10.974627] WCN BASEdownload count=29,len =491520,trans_size=32768
+[   10.976887] WCN BASEdownload count=29,len =524288,trans_size=32768
+[   10.979148] WCN BASEdownload count=29,len =557056,trans_size=32768
+[   10.981441] WCN BASEdownload count=29,len =589824,trans_size=32768
+[   10.983645] WCN BASEdownload count=29,len =622592,trans_size=32768
+[   10.985846] WCN BASEdownload count=29,len =655360,trans_size=32768
+[   10.988066] WCN BASEdownload count=29,len =688128,trans_size=32768
+[   10.990234] WCN BASEdownload count=29,len =720896,trans_size=32768
+[   10.992408] WCN BASEdownload count=29,len =753664,trans_size=32768
+[   10.993039] systemd[1]: bpf-restrict-fs: LSM BPF program attached
+[   10.994563] WCN BASEdownload count=29,len =786432,trans_size=32768
+[   10.996741] WCN BASEdownload count=29,len =819200,trans_size=32768
+[   10.998878] WCN BASEdownload count=29,len =851968,trans_size=32768
+[   11.001084] WCN BASEdownload count=29,len =884736,trans_size=32768
+[   11.003235] WCN BASEdownload count=29,len =917504,trans_size=29616
+[   11.005285] WCN BASEmarlin btwifi_download_firmware successfully!
+[   11.005419] WCN BASEmarlin_start_run
+[   11.005543] WCN BASEtsx cali init flag 0
+[   11.005670] WCN BASEtsx cali read fail! default 0xffff
+[   11.005845] WCN BOOT: : sdio_pub_int_btwf_en0 ok!
+[   11.006192] WCN BASEmarlin_start_run read reset reg val:0x1
+[   11.006563] WCN BASE: s_marlin_bootup_time=11006562650
+[   11.006820] WCN BASEmarlin_start_run after reset reg val:0x0
+[   11.007132] WCN BASEcheck_cp_clock_mode
+[   11.007306] WCN BASExtal_26m clock use BUFFER mode
+[   11.007494] WCN BASEavdd18_dcxo power disable
+[   11.007688] WCN BASEtsx_dac_data:65535
+[   11.007859] WCN BASEcali_data_offset:0x18
+[   11.052637] WCN BASEmarlin_write_cali_data finish
+[   11.052876] WCN MEM_PD: mem_pd_save_bin entry
+[   11.164363] WCN BOOT: : PUB_INT_STS0-0x1
+[   11.164639] WCN MEM_PD: save_bin_cp_ready ,cp while(1) state
+[   11.164864] WCN MEM_PD: cp first power on
+[   11.166069] WCN BASEmarlin: chipid=2355b001, marlin_get_wcn_chipid
+[   11.166566] WCN MEM_PD: sdio_read_mem_from_cp  read wifi/bt mem bin
+[   11.196517] WCN MEM_PD: sdio_read_mem_from_cp save wifi/bt mem bin ok
+[   11.196758] WCN MEM_PD: mem_pd_power_switch
+[   11.197645] WCN MEM_PD: wifi irammem power down
+[   11.198314] WCN MEM_PD: wifi drammem power down
+[   11.198743] WCN MEM_PD: mem_pd_power_switch
+[   11.199638] WCN MEM_PD: bt iram power down
+[   11.200060] WCN MEM_PD: wifi/bt mem power down
+[   11.200288] WCN MEM_PD: sdio_ap_int_cp_save_cp_mem, cp while(1) break
+[   11.200390] WCN MEM_PD: save_bin_cp_ready ,wifi/bt power down, wait event
+[   11.205732] WCN SDIO: sdiohal_runtime_get enable irq ok
+[   11.205949] WCN BASEpre_btwifi_download_sdio is not pcie
+[   11.206180] WCN BASEthen marlin download finished and run ok
+[   11.206392] WCN BASEavdd33-bound-wbreq unbound
+[   11.208645] WCN BASEwifipa 3v3 0
+[   11.210439] WCN SDIO: : at cmd read:WCN_VER:Platform Version:MARLIN3_20A_W22.52.3~Project Version:sc2355_marlin3_lite~12-28-2022 03:32:58~
+[   11.210737] WCN BASE: wcn_set_armlog_status:at+armlog=1
+[   11.211016] WCN BOOT: : PUB_INT_STS0-0x4
+[   11.211701] WCN SDIO: : at cmd read:OK
+[   11.212701] WCN SDIO: : at cmd read:+LOGLEVEL: 3
+[   11.213911] WCN BASEmarlin close, need to notify loopcheck
+[   11.214147] WCN BASEmarlin power state:100, subsys: [WCN_AUTO] power 0
+[   11.214377] WCN BASEmarlin close, need to notify loopcheck
+[   11.214601] WCN BASEwcn chip start power off!
+[   11.214825] WCN SDIO: sdiohal_runtime_put disable device
+[   11.215053] WCN BASEavdd12-bound-wbreq unbound
+[   11.217323] WCN BASEavdd33-bound-wbreq unbound
+[   11.219311] WCN BASEavdd12-parent-bound-chip bound
+[   11.221568] WCN BASEwifipa 3v3 0
+[   11.226853] WCN BASEmarlin chip en pull down
+[   11.227085] WCN BASEmarlin_digital_power_enable D1v2 0
+[   11.232359] WCN BASEmarlin_analog_power_enable avdd12 power disable
+[   11.232621] WCN MEM_PD: mem_pd_chip_poweroff_deinit
+[   11.497924] systemd[1]: multi-user.target: Found ordering cycle: archr-launcher-session.service/start after sway.service/start after multi-user.target/start - after archr-launcher-session.service
+[   11.498693] systemd[1]: multi-user.target: Job archr-launcher-session.service/start deleted to break ordering cycle starting with multi-user.target/start
+[   11.501533] systemd[1]: Queued start job for default target Graphical Interface.
+[   11.511594] systemd[1]: Created slice Slice /system/dirmngr.
+[   11.513682] systemd[1]: Created slice Slice /system/getty.
+[   11.515695] systemd[1]: Created slice Slice /system/gpg-agent.
+[   11.517710] systemd[1]: Created slice Slice /system/gpg-agent-browser.
+[   11.519771] systemd[1]: Created slice Slice /system/gpg-agent-extra.
+[   11.521773] systemd[1]: Created slice Slice /system/gpg-agent-ssh.
+[   11.523795] systemd[1]: Created slice Slice /system/keyboxd.
+[   11.525839] systemd[1]: Created slice Slice /system/modprobe.
+[   11.527885] systemd[1]: Created slice Slice /system/serial-getty.
+[   11.529492] systemd[1]: Created slice User and Session Slice.
+[   11.530495] systemd[1]: Started Dispatch Password Requests to Console Directory Watch.
+[   11.531750] systemd[1]: Started Forward Password Requests to Wall Directory Watch.
+[   11.532956] systemd[1]: Arbitrary Executable File Formats File System Automount Point skipped, unmet condition check ConditionPathExists=/proc/sys/fs/binfmt_misc
+[   11.534048] systemd[1]: Expecting device /dev/ttyGS0...
+[   11.534862] systemd[1]: Reached target Local dm-clone Devices.
+[   11.535721] systemd[1]: Reached target Image Downloads.
+[   11.536518] systemd[1]: Reached target Local Integrity Protected Volumes.
+[   11.537400] systemd[1]: Reached target Path Units.
+[   11.538213] systemd[1]: Reached target Remote File Systems.
+[   11.539014] systemd[1]: Reached target Slice Units.
+[   11.539755] systemd[1]: Reached target Swaps.
+[   11.540240] systemd[1]: Reached target Local Verity Protected Volumes.
+[   11.540854] systemd[1]: Listening on Device-mapper event daemon FIFOs.
+[   11.543337] systemd[1]: Listening on Query the User Interactively for a Password.
+[   11.546082] systemd[1]: Listening on Process Core Dump Socket.
+[   11.547986] systemd[1]: Listening on Credential Encryption/Decryption.
+[   11.549869] systemd[1]: Listening on Disk Encryption Enrollment Service Socket.
+[   11.552101] systemd[1]: Listening on Factory Reset Management.
+[   11.552743] systemd[1]: Listening on Hostname Service Socket.
+[   11.553405] systemd[1]: Listening on Journal Socket (/dev/log).
+[   11.554076] systemd[1]: Listening on Journal Sockets.
+[   11.556736] systemd[1]: Listening on Console Output Muting Service Socket.
+[   11.557545] systemd[1]: Listening on Network Management Metrics Varlink Socket.
+[   11.558510] systemd[1]: Listening on Network Management Varlink Socket.
+[   11.559186] systemd[1]: Listening on Network Management Netlink Socket.
+[   11.559790] systemd[1]: TPM PCR Measurements skipped, unmet condition check ConditionSecurity=measured-os
+[   11.560250] systemd[1]: Make TPM PCR Policy skipped, unmet condition check ConditionSecurity=measured-uki
+[   11.562080] systemd[1]: Listening on Disk Repartitioning Service Socket.
+[   11.562774] systemd[1]: Listening on Resolve Monitor Varlink Socket.
+[   11.563422] systemd[1]: Listening on Resolve Service Varlink Socket.
+[   11.565437] systemd[1]: Listening on Simple Block Device Backed Storage Provider.
+[   11.567711] systemd[1]: Listening on Simple File System Backed Storage Provider.
+[   11.569804] systemd[1]: Listening on System Install Tool.
+[   11.572175] systemd[1]: Listening on System Updates.
+[   11.572832] systemd[1]: Listening on udev Kernel Socket.
+[   11.573523] systemd[1]: Listening on udev Varlink Socket.
+[   11.574155] systemd[1]: Listening on User Database Manager Socket.
+[   11.577740] systemd[1]: Mounting Huge Pages File System...
+[   11.579894] systemd[1]: Mounting POSIX Message Queue File System...
+[   11.582188] systemd[1]: Mounting Kernel Debug File System...
+[   11.584667] systemd[1]: Mounting Kernel Trace File System...
+[   11.588044] systemd[1]: Starting Create List of Static Device Nodes...
+[   11.588730] systemd[1]: Load Kernel Module configfs skipped, unmet condition check ConditionKernelModuleLoaded=!configfs
+[   11.591000] systemd[1]: Mounting Kernel Configuration File System...
+[   11.591759] systemd[1]: Load Kernel Module drm skipped, unmet condition check ConditionKernelModuleLoaded=!drm
+[   11.592268] systemd[1]: Load Kernel Module fuse skipped, unmet condition check ConditionKernelModuleLoaded=!fuse
+[   11.594543] systemd[1]: Mounting FUSE Control File System...
+[   11.595419] systemd[1]: File System Check on Root Device skipped, unmet condition check ConditionPathIsReadWrite=!/
+[   11.596091] systemd[1]: Clear Stale Hibernate Storage Info skipped, unmet condition check ConditionPathExists=/sys/firmware/efi/efivars/HibernateLocation-8cf2644b-4b0b-428f-9387-6d876050dc67
+[   11.602463] systemd[1]: Starting Journal Service...
+[   11.607517] systemd[1]: Starting Load Kernel Modules...
+[   11.610118] systemd[1]: Starting Generate Network Units from Kernel Command Line...
+[   11.611071] systemd[1]: TPM PCR Machine ID Measurement skipped, unmet condition check ConditionSecurity=measured-os
+[   11.611778] systemd[1]: TPM PCR OS Separator skipped, unmet condition check ConditionSecurity=measured-os
+[   11.614306] systemd[1]: Starting Remount Root and Kernel File Systems...
+[   11.615144] systemd[1]: Early TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-os
+[   11.615706] systemd[1]: TPM PCR NvPCR Initialization Separator skipped, unmet condition check ConditionPathExists=/etc/initrd-release
+[   11.616212] systemd[1]: Reached target Local Encrypted Volumes.
+[   11.616913] systemd[1]: TPM NvPCR Product ID Measurement skipped, unmet condition check ConditionSecurity=measured-os
+[   11.619189] systemd[1]: Starting Load udev Rules from Credentials...
+[   11.622278] systemd[1]: Starting Coldplug All udev Devices...
+[   11.647529] systemd[1]: Mounted Huge Pages File System.
+[   11.650666] systemd[1]: Mounted POSIX Message Queue File System.
+[   11.652779] systemd[1]: Mounted Kernel Debug File System.
+[   11.653780] systemd[1]: Mounted Kernel Trace File System.
+[   11.655270] systemd[1]: Finished Create List of Static Device Nodes.
+[   11.664863] systemd[1]: Mounted Kernel Configuration File System.
+[   11.665767] systemd[1]: Mounted FUSE Control File System.
+[   11.666923] systemd[1]: Finished Load Kernel Modules.
+[   11.668320] systemd[1]: Finished Generate Network Units from Kernel Command Line.
+[   11.669525] systemd[1]: Reached target Preparation for Network.
+[   11.670409] systemd[1]: Listening on Network Management Resolve Hook Socket.
+[   11.671440] EXT4-fs (mmcblk0p3): re-mounted de63fdd6-fee8-4d42-9a31-fa3f2d7bd369.
+[   11.672780] systemd[1]: Starting Apply Kernel Variables...
+[   11.675641] systemd[1]: Starting Create Static Device Nodes in /dev gracefully...
+[   11.677202] systemd[1]: Finished Remount Root and Kernel File Systems.
+[   11.680810] systemd-journald[209]: Collecting audit messages is disabled.
+[   11.682176] systemd[1]: Finished Load udev Rules from Credentials.
+[   11.684088] systemd[1]: Rebuild Hardware Database skipped, unmet condition check ConditionNeedsUpdate=/etc
+[   11.686579] systemd[1]: Starting Load/Save OS Random Seed...
+[   11.687240] systemd[1]: TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-os
+[   11.717907] systemd[1]: Finished Apply Kernel Variables.
+[   11.731720] systemd[1]: Started Journal Service.
+[   11.774824] systemd-journald[209]: Received client request to flush runtime journal.
+[   11.919775] WCN SDIO: remove card end
+[   11.919777] WCN SDIO: sdiohal_remove remove card successful
+[   11.920521] WCN BASEmarlin power off!
+[   11.920554] mmc1: card 8800 removed
+[   11.920837] WCN BASEmarlin_subsys_init start
+[   13.498332] WCN BUS: [+]bus_chn_init(17, 0)
+[   13.498664] WCN BUS: [-]bus_chn_init(17)
+[   13.498916] WCN BUS: [+]bus_chn_init(3, 0)
+[   13.499167] WCN BUS: [-]bus_chn_init(3)
+[   13.500340] btsprdsdio sprd-marlin3:sprd-mtty: registered hci0 (pskey 160 B, rf 252 B, tx chn 3, rx chn 17)
+[   13.500510] WCN BASEstart_marlin [MARLIN_BLUETOOTH]
+[   13.501154] WCN BASEmarlin power state:0, subsys: [MARLIN_BLUETOOTH] power 1
+[   13.501421] WCN BASEno module to power on, start to power on
+[   13.501683] WCN BASEavdd12-parent-bound-chip unbound
+[   13.501785] OF: /sound@0: Read of boolean property 'sprd-audio-card,routing' with a value.
+[   13.502493] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.503034] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.503643] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_NORMAL_AP01
+[   13.503941] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_NORMAL_AP01
+[   13.504254] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.504798] WCN BASEavdd18_dcxo set 1v8
+[   13.505035] Kernel module BTF mismatch detected, BTF debug info may be unavailable for some modules
+[   13.505199] WCN BASEavdd18_dcxo power enable
+[   13.506149] WCN BASEmarlin marlin_clk_enable successfully!
+[   13.506464] WCN BASEmarlin_digital_power_enable D1v2 1
+[   13.506964] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[   13.508798] WCN BASEmarlin chip en pull up
+[   13.508945] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.509796] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_NORMAL_AP23
+[   13.510126] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_NORMAL_AP23
+[   13.510477] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.511106] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.513674] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_CAPTURE_DSP
+[   13.514046] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_CAPTURE_DSP
+[   13.514394] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.515018] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.515690] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_FAST
+[   13.516020] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_FAST
+[   13.516360] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.516979] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.517632] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_VOICE
+[   13.517967] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_VOICE
+[   13.518306] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.518952] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.519220] WCN BASEmarlin_analog_power_enable avdd12 set 1.2v
+[   13.519988] WCN BASEmarlin_analog_power_enable avdd12 power enable
+[   13.520372] WCN BASEavdd12-bound-wbreq bound
+[   13.522055] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_VOIP
+[   13.522430] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_VOIP
+[   13.522776] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.523418] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.524066] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_FM
+[   13.524384] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_FM
+[   13.524711] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.525322] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.525953] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_FM_C
+[   13.526279] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_FM_C
+[   13.526627] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.527246] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.527459] WCN BASEwifipa 3v3 1
+[   13.527915] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_VOICE_C
+[   13.528495] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_VOICE_C
+[   13.528819] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.529431] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.530072] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_LOOP
+[   13.530400] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_LOOP
+[   13.530734] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.533275] WCN BASEavdd33-bound-wbreq bound
+[   13.533576] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.534295] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_A2DP_PCM
+[   13.534623] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_A2DP_PCM
+[   13.534966] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.535387] WCN SDIO: sdiohal_scan_card
+[   13.535450] Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+[   13.535608] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.535872] Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+[   13.537119] faux_driver regulatory: Direct firmware load for regulatory.db failed with error -2
+[   13.537428] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_CAPTURE_FM_DSP
+[   13.538147] cfg80211: failed to load regulatory.db
+[   13.538400] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_CAPTURE_FM_DSP
+[   13.539412] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.540073] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.540748] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_CAPTURE_BTSCO_DSP
+[   13.541097] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_CAPTURE_BTSCO_DSP
+[   13.541775] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.542474] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.543192] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_FM_DSP
+[   13.543777] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_FM_DSP
+[   13.544204] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.544901] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.545607] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_DUMP
+[   13.545968] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_DUMP
+[   13.546327] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.546999] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.548140] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_BTCAP_AP
+[   13.548538] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_BTCAP_AP
+[   13.548904] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of get dai name for 'cpu' failed!(-517)
+[   13.549567] vbc-rxpx-codec-sc27xx sound@0: asoc_sprd_card_parse_of: Parsing dai link 16 failed(-517)!
+[   13.550237] [ASoC:BOARD] ERR: vbc_rxpx_codec_sc27xx_probe, asoc_sprd_card_probe failed!
+[   13.550914] [ASoC:BOARD] sprd_asoc_card_ext_hook_free_gpio, spk cnt = 1, ext_ctrl_type = 0
+[   13.552953] OF: /sound@0: Read of boolean property 'sprd-audio-card,routing' with a value.
+[   13.553722] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.554423] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.555139] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_NORMAL_AP01
+[   13.555525] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_NORMAL_AP01
+[   13.555900] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.556602] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.557313] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_NORMAL_AP23
+[   13.557679] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_NORMAL_AP23
+[   13.558046] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.558750] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.559492] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_CAPTURE_DSP
+[   13.559856] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_CAPTURE_DSP
+[   13.560228] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.560919] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.561608] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_FAST
+[   13.561953] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_FAST
+[   13.562303] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.562955] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.563659] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_VOICE
+[   13.564006] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_VOICE
+[   13.564362] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.565009] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.565666] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_VOIP
+[   13.566005] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_VOIP
+[   13.566353] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.566995] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.567687] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_FM
+[   13.568039] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_FM
+[   13.568387] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.569024] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.569670] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_FM_C
+[   13.570006] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_FM_C
+[   13.570348] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.570985] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.571647] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_VOICE_C
+[   13.571986] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_VOICE_C
+[   13.572335] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.572983] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.573634] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_LOOP
+[   13.573999] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_LOOP
+[   13.574377] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.575022] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.575702] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_A2DP_PCM
+[   13.576049] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_A2DP_PCM
+[   13.576396] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.577057] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.577710] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_CAPTURE_FM_DSP
+[   13.578051] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_CAPTURE_FM_DSP
+[   13.578713] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.579381] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.580057] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_CAPTURE_BTSCO_DSP
+[   13.580409] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_CAPTURE_BTSCO_DSP
+[   13.581091] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.581756] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.582470] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_FM_DSP
+[   13.582825] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_FM_DSP
+[   13.583179] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.583861] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.584558] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_DUMP
+[   13.584908] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_DUMP
+[   13.585272] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.585941] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.586626] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_BTCAP_AP
+[   13.586971] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_BTCAP_AP
+[   13.587337] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of get dai name for 'cpu' failed!(-517)
+[   13.588006] vbc-rxpx-codec-sc27xx sound@0: asoc_sprd_card_parse_of: Parsing dai link 16 failed(-517)!
+[   13.588011] [ASoC:BOARD] ERR: vbc_rxpx_codec_sc27xx_probe, asoc_sprd_card_probe failed!
+[   13.588019] [ASoC:BOARD] sprd_asoc_card_ext_hook_free_gpio, spk cnt = 1, ext_ctrl_type = 0
+[   13.688561] WCN BUS: [+]bus_chn_init(22, 0)
+[   13.688944] WCN BUS: [-]bus_chn_init(22)
+[   13.689270] WCN BUS: [+]bus_chn_init(23, 0)
+[   13.689588] WCN BUS: [-]bus_chn_init(23)
+[   13.689890] WCN BUS: [+]bus_chn_init(24, 0)
+[   13.690181] WCN BUS: [-]bus_chn_init(24)
+[   13.690462] WCN BUS: [+]bus_chn_init(8, 0)
+[   13.690467] WCN BUS: [-]bus_chn_init(8)
+[   13.690469] WCN BUS: [+]bus_chn_init(10, 0)
+[   13.690482] WCN BUS: [-]bus_chn_init(10)
+[   13.691441] WCN BASEstart_marlin [MARLIN_WIFI]
+[   13.691446] WCN BASEstart_marlin wait for lock release
+[   13.864453] OF: /sound@0: Read of boolean property 'sprd-audio-card,routing' with a value.
+[   13.864798] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.865076] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.865358] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_NORMAL_AP01
+[   13.865499] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_NORMAL_AP01
+[   13.865641] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.865907] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.866196] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_NORMAL_AP23
+[   13.866362] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_NORMAL_AP23
+[   13.866536] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.866878] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.867240] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_CAPTURE_DSP
+[   13.868939] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_CAPTURE_DSP
+[   13.869491] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.869939] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.870375] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_FAST
+[   13.870592] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_FAST
+[   13.870815] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.871229] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.873472] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_VOICE
+[   13.873900] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_VOICE
+[   13.874252] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.874680] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.875084] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_VOIP
+[   13.875323] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_VOIP
+[   13.875538] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.875968] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.876391] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_FM
+[   13.876598] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_FM
+[   13.876808] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.877211] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.877631] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_FM_C
+[   13.878109] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_FM_C
+[   13.878389] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.879026] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.879580] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_VOICE_C
+[   13.879806] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_VOICE_C
+[   13.880032] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.880585]  cs_system_cfg: CoreSight Configuration manager initialised
+[   13.882072] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.882533] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_LOOP
+[   13.882755] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_LOOP
+[   13.882975] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.883421] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.883835] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_A2DP_PCM
+[   13.884044] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_A2DP_PCM
+[   13.884268] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.884674] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.885104] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_CAPTURE_FM_DSP
+[   13.885312] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_CAPTURE_FM_DSP
+[   13.885567] rocknix-singleadc-joypad joypad-adc: invert-absx = 0, inveret-absy = 0, invert-absrx = 0, invert-absry = 0
+[   13.885714] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.886497] rocknix-singleadc-joypad joypad-adc: adc key cnt = 4, gpio key cnt = 0
+[   13.886775] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.887500] rocknix-singleadc-joypad joypad-adc: SCALE = 2, ABS min = -1800, max = 1800, fuzz = 64, flat = 32, deadzone = 216
+[   13.888594] rocknix-singleadc-joypad joypad-adc: adc tuning_p = 400, adc_tuning_n = 400
+
+[   13.889187] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_CAPTURE_BTSCO_DSP
+[   13.889653] rocknix-singleadc-joypad joypad-adc: SCALE = 2, ABS min = -1800, max = 1800, fuzz = 64, flat = 32, deadzone = 216
+[   13.889893] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_CAPTURE_BTSCO_DSP
+[   13.890568] rocknix-singleadc-joypad joypad-adc: adc tuning_p = 400, adc_tuning_n = 400
+
+[   13.890573] rocknix-singleadc-joypad joypad-adc: SCALE = 2, ABS min = -1800, max = 1800, fuzz = 64, flat = 32, deadzone = 216
+[   13.891025] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.892356] rocknix-singleadc-joypad joypad-adc: adc tuning_p = 400, adc_tuning_n = 400
+
+[   13.892485] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.892491] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_FM_DSP
+[   13.893257] rocknix-singleadc-joypad joypad-adc: SCALE = 2, ABS min = -1800, max = 1800, fuzz = 64, flat = 32, deadzone = 216
+[   13.893807] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_FM_DSP
+[   13.893818] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.894478] rocknix-singleadc-joypad joypad-adc: adc tuning_p = 400, adc_tuning_n = 400
+
+[   13.894674] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.894679] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_DUMP
+[   13.897210] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_DUMP
+[   13.897463] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.897865] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.898270] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_BTCAP_AP
+[   13.898470] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_BTCAP_AP
+[   13.898672] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of get dai name for 'cpu' failed!(-517)
+[   13.899056] vbc-rxpx-codec-sc27xx sound@0: asoc_sprd_card_parse_of: Parsing dai link 16 failed(-517)!
+[   13.899462] [ASoC:BOARD] ERR: vbc_rxpx_codec_sc27xx_probe, asoc_sprd_card_probe failed!
+[   13.899865] [ASoC:BOARD] sprd_asoc_card_ext_hook_free_gpio, spk cnt = 1, ext_ctrl_type = 0
+[   13.901526] OF: /sound@0: Read of boolean property 'sprd-audio-card,routing' with a value.
+[   13.902021] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.902444] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.902891] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_NORMAL_AP01
+[   13.903115] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_NORMAL_AP01
+[   13.903366] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.903804] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.904249] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_NORMAL_AP23
+[   13.904475] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_NORMAL_AP23
+[   13.904709] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.905151] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.905598] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_CAPTURE_DSP
+[   13.905824] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_CAPTURE_DSP
+[   13.906052] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.906479] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.906911] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_FAST
+[   13.907127] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_FAST
+[   13.907425] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.907861] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.907923] input: RG405V Joypad as /devices/platform/joypad-adc/input/input6
+[   13.909244] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_VOICE
+[   13.909480] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_VOICE
+[   13.909700] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.910080] panfrost 60000000.gpu: clock rate = 384000000
+[   13.910102] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.910107] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_VOIP
+[   13.910452] panfrost 60000000.gpu: bus_clock rate = 26000000
+[   13.910831] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_VOIP
+[   13.911180] panfrost 60000000.gpu: mem_clock rate = 26000000
+[   13.911380] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.911382] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.911386] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_FM
+[   13.911388] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_FM
+[   13.911396] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.913552] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.913950] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_FM_C
+[   13.914151] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_FM_C
+[   13.914350] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.914736] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.915135] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_VOICE_C
+[   13.915349] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_VOICE_C
+[   13.915558] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.915942] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.916339] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_LOOP
+[   13.916539] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_LOOP
+[   13.916742] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.917125] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.917513] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_A2DP_PCM
+[   13.917717] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_A2DP_PCM
+[   13.917920] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.918307] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.918708] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_CAPTURE_FM_DSP
+[   13.918911] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_CAPTURE_FM_DSP
+[   13.919316] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.919711] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.920116] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_CAPTURE_BTSCO_DSP
+[   13.920324] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_CAPTURE_BTSCO_DSP
+[   13.920723] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.921120] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.921538] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_FM_DSP
+[   13.921749] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_FM_DSP
+[   13.921963] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.922368] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.922788] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_DUMP
+[   13.923006] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_DUMP
+[   13.923217] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.923640] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.924067] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_BTCAP_AP
+[   13.924285] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_BTCAP_AP
+[   13.924510] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of get dai name for 'cpu' failed!(-517)
+[   13.924927] vbc-rxpx-codec-sc27xx sound@0: asoc_sprd_card_parse_of: Parsing dai link 16 failed(-517)!
+[   13.925350] [ASoC:BOARD] ERR: vbc_rxpx_codec_sc27xx_probe, asoc_sprd_card_probe failed!
+[   13.925762] [ASoC:BOARD] sprd_asoc_card_ext_hook_free_gpio, spk cnt = 1, ext_ctrl_type = 0
+[   13.939001] rocknix-singleadc-joypad joypad-adc: probe success
+[   13.942632] OF: /sound@0: Read of boolean property 'sprd-audio-card,routing' with a value.
+[   13.943101] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.943541] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.943999] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_NORMAL_AP01
+[   13.944220] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_NORMAL_AP01
+[   13.944331] panfrost 60000000.gpu: mali-g52 id 0x7402 major 0x1 minor 0x0 status 0x0
+[   13.944454] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.945231] panfrost 60000000.gpu: features: 00000000,00000df7, issues: 00000000,00000400
+[   13.945555] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.945560] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_NORMAL_AP23
+[   13.945562] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_NORMAL_AP23
+[   13.945570] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.946298] panfrost 60000000.gpu: Features: L2:0x07110206 Shader:0x00000003 Tiler:0x00000209 Mem:0x1 MMU:0x00002823 AS:0xff JS:0x7
+[   13.946703] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.946708] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_CAPTURE_DSP
+[   13.947106] panfrost 60000000.gpu: shader_present=0x3 l2_present=0x1
+[   13.947281] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_CAPTURE_DSP
+[   13.949504] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.949667] panfrost 60000000.gpu: [drm] Using Transparent Hugepage
+[   13.949920] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.949924] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_FAST
+[   13.950916] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_FAST
+[   13.951136] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.951551] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.951970] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_VOICE
+[   13.952180] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_VOICE
+[   13.952395] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.952823] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.953229] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_VOIP
+[   13.953439] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_VOIP
+[   13.953650] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.954040] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.954435] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_FM
+[   13.954635] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_FM
+[   13.954839] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.955220] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.955629] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_FM_C
+[   13.955830] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_FM_C
+[   13.956033] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.956422] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.956808] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_VOICE_C
+[   13.957012] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_VOICE_C
+[   13.957220] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.957602] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.957998] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_LOOP
+[   13.958201] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_LOOP
+[   13.958405] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.958794] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.959188] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_A2DP_PCM
+[   13.959423] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_A2DP_PCM
+[   13.959644] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.960034] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.960430] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_CAPTURE_FM_DSP
+[   13.960637] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_CAPTURE_FM_DSP
+[   13.961049] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.961474] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.961900] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_CAPTURE_BTSCO_DSP
+[   13.962118] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_CAPTURE_BTSCO_DSP
+[   13.962524] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.962923] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.963345] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_FM_DSP
+[   13.963558] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_FM_DSP
+[   13.963775] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.964178] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.964604] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_DUMP
+[   13.964818] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_DUMP
+[   13.965028] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.965427] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.965844] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_BTCAP_AP
+[   13.966065] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_BTCAP_AP
+[   13.966277] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of get dai name for 'cpu' failed!(-517)
+[   13.966677] vbc-rxpx-codec-sc27xx sound@0: asoc_sprd_card_parse_of: Parsing dai link 16 failed(-517)!
+[   13.967097] [ASoC:BOARD] ERR: vbc_rxpx_codec_sc27xx_probe, asoc_sprd_card_probe failed!
+[   13.967516] [ASoC:BOARD] sprd_asoc_card_ext_hook_free_gpio, spk cnt = 1, ext_ctrl_type = 0
+[   13.970123] OF: /sound@0: Read of boolean property 'sprd-audio-card,routing' with a value.
+[   13.970584] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.971007] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.971502] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_NORMAL_AP01
+[   13.971718] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_NORMAL_AP01
+[   13.971940] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.972364] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.972791] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_NORMAL_AP23
+[   13.973010] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_NORMAL_AP23
+[   13.973232] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.973656] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.974094] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_CAPTURE_DSP
+[   13.974313] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_CAPTURE_DSP
+[   13.974493] [drm] Initialized panfrost 1.6.0 for 60000000.gpu on minor 1
+[   13.974532] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.975286] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.975732] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_FAST
+[   13.975939] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_FAST
+[   13.976159] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.976553] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.976956] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_VOICE
+[   13.977158] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_VOICE
+[   13.977361] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.977749] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.978148] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_VOIP
+[   13.978349] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_VOIP
+[   13.978557] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.978941] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.979353] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_FM
+[   13.979555] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_FM
+[   13.979757] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.980139] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.980523] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_FM_C
+[   13.980725] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_FM_C
+[   13.980925] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.981307] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.981705] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_VOICE_C
+[   13.981914] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_VOICE_C
+[   13.982119] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.982517] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.982928] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_LOOP
+[   13.983133] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_LOOP
+[   13.983352] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.983759] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.984178] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_A2DP_PCM
+[   13.984393] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_A2DP_PCM
+[   13.984601] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.984998] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.985402] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_CAPTURE_FM_DSP
+[   13.985608] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_CAPTURE_FM_DSP
+[   13.986019] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.986421] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.986834] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_CAPTURE_BTSCO_DSP
+[   13.987047] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_CAPTURE_BTSCO_DSP
+[   13.987492] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.987894] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.988319] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_FM_DSP
+[   13.988533] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_FM_DSP
+[   13.988749] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.989156] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.989574] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_DUMP
+[   13.989789] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_DUMP
+[   13.990005] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.990411] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.990830] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_BTCAP_AP
+[   13.991040] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_BTCAP_AP
+[   13.991261] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of get dai name for 'cpu' failed!(-517)
+[   13.991710] vbc-rxpx-codec-sc27xx sound@0: asoc_sprd_card_parse_of: Parsing dai link 16 failed(-517)!
+[   13.992156] [ASoC:BOARD] ERR: vbc_rxpx_codec_sc27xx_probe, asoc_sprd_card_probe failed!
+[   13.992574] [ASoC:BOARD] sprd_asoc_card_ext_hook_free_gpio, spk cnt = 1, ext_ctrl_type = 0
+[   13.995829] OF: /sound@0: Read of boolean property 'sprd-audio-card,routing' with a value.
+[   13.996600] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.997301] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.998015] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_NORMAL_AP01
+[   13.998407] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_NORMAL_AP01
+[   13.998661] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   13.999094] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   13.999757] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_NORMAL_AP23
+[   13.999994] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_NORMAL_AP23
+[   14.000236] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   14.000663] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   14.001149] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_CAPTURE_DSP
+[   14.001371] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_CAPTURE_DSP
+[   14.001595] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   14.002019] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   14.002439] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_FAST
+[   14.002654] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_FAST
+[   14.002865] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   14.003260] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   14.003698] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_VOICE
+[   14.003906] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_VOICE
+[   14.004122] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   14.004512] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   14.004909] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_VOIP
+[   14.005112] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_VOIP
+[   14.005317] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   14.005704] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   14.006093] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_FM
+[   14.006293] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_FM
+[   14.006500] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   14.006885] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   14.007277] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_FM_C
+[   14.007491] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_FM_C
+[   14.007697] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   14.008084] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   14.008472] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_VOICE_C
+[   14.008676] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_VOICE_C
+[   14.008883] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   14.009267] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   14.009666] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_LOOP
+[   14.009869] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_LOOP
+[   14.010074] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   14.010463] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   14.010853] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_A2DP_PCM
+[   14.011059] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_A2DP_PCM
+[   14.011265] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   14.011673] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   14.012074] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_CAPTURE_FM_DSP
+[   14.012281] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_CAPTURE_FM_DSP
+[   14.012685] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   14.013080] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   14.013485] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_CAPTURE_BTSCO_DSP
+[   14.013697] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_CAPTURE_BTSCO_DSP
+[   14.014099] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   14.014501] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   14.014926] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_FM_DSP
+[   14.015137] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_FM_DSP
+[   14.015359] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   14.015775] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   14.016197] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_DUMP
+[   14.016410] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_DUMP
+[   14.016626] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   14.017031] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   14.017444] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_BTCAP_AP
+[   14.017662] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_BTCAP_AP
+[   14.017875] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of get dai name for 'cpu' failed!(-517)
+[   14.018277] vbc-rxpx-codec-sc27xx sound@0: asoc_sprd_card_parse_of: Parsing dai link 16 failed(-517)!
+[   14.018684] [ASoC:BOARD] ERR: vbc_rxpx_codec_sc27xx_probe, asoc_sprd_card_probe failed!
+[   14.019088] [ASoC:BOARD] sprd_asoc_card_ext_hook_free_gpio, spk cnt = 1, ext_ctrl_type = 0
+[   14.035313] OF: /sound@0: Read of boolean property 'sprd-audio-card,routing' with a value.
+[   14.035783] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   14.036212] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   14.036648] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_NORMAL_AP01
+[   14.036868] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_NORMAL_AP01
+[   14.037092] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   14.037515] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   14.037943] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_NORMAL_AP23
+[   14.038165] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_NORMAL_AP23
+[   14.038390] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   14.038824] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   14.039260] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_CAPTURE_DSP
+[   14.039490] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_CAPTURE_DSP
+[   14.039724] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   14.040136] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   14.040550] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_FAST
+[   14.040760] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_FAST
+[   14.040971] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   14.041368] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   14.041764] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_VOICE
+[   14.041970] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_VOICE
+[   14.042184] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   14.042575] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   14.042973] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_VOIP
+[   14.043175] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_VOIP
+[   14.043398] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   14.043792] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   14.044184] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_FM
+[   14.044387] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_FM
+[   14.044591] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   14.044981] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   14.045386] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_FM_C
+[   14.045589] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_FM_C
+[   14.045796] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   14.046191] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   14.046580] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_VOICE_C
+[   14.046782] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_VOICE_C
+[   14.046985] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   14.047395] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   14.047789] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_LOOP
+[   14.047994] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_LOOP
+[   14.048213] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   14.048600] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   14.048993] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_A2DP_PCM
+[   14.049196] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_A2DP_PCM
+[   14.049402] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   14.049797] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   14.050189] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_CAPTURE_FM_DSP
+[   14.050403] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_CAPTURE_FM_DSP
+[   14.050805] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   14.051204] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   14.051617] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_CAPTURE_BTSCO_DSP
+[   14.051834] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_CAPTURE_BTSCO_DSP
+[   14.052244] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   14.052647] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   14.053065] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_FM_DSP
+[   14.053279] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_FM_DSP
+[   14.053496] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   14.053892] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   14.054320] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_DUMP
+[   14.054530] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_DUMP
+[   14.054738] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   14.055138] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   14.055562] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_BTCAP_AP
+[   14.055778] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_BTCAP_AP
+[   14.055991] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of get dai name for 'cpu' failed!(-517)
+[   14.056390] vbc-rxpx-codec-sc27xx sound@0: asoc_sprd_card_parse_of: Parsing dai link 16 failed(-517)!
+[   14.056790] [ASoC:BOARD] ERR: vbc_rxpx_codec_sc27xx_probe, asoc_sprd_card_probe failed!
+[   14.057197] [ASoC:BOARD] sprd_asoc_card_ext_hook_free_gpio, spk cnt = 1, ext_ctrl_type = 0
+[   14.078417] rocknix-singleadc-joypad joypad-adc: saradc channels[0]!
+[   14.078886] rocknix-singleadc-joypad joypad-adc: saradc channels[1]!
+[   14.079363] rocknix-singleadc-joypad joypad-adc: saradc channels[2]!
+[   14.079789] rocknix-singleadc-joypad joypad-adc: saradc channels[3]!
+[   14.309881] mmc1: new UHS-I speed SDR104 SDIO card at address 8800
+[   14.310544] WCN SDIO: sdiohal_probe func num is 1!!!
+[   14.310631] WCN SDIO: enable sdio func1 ok
+[   14.311553] WCN SDIO: reg_value: 0x0
+[   14.312285] WCN SDIO: reg_value: 0x0
+[   14.312700] WCN BASEmarlin_scan_finish!
+[   14.312931] WCN SDIO: scan end
+[   14.312979] WCN SDIO: sdiohal_probe scaffcard successful! nodify callback:0000000060e42cd1
+[   14.313252] WCN MEM_PD: mem_pd_chip_poweroff_deinit
+[   14.314047] WCN BASExtal_26m clk type erro!
+[   14.314288] OF: /sound@0: Read of boolean property 'sprd-audio-card,routing' with a value.
+[   14.314307] WCN BASEonly marlin start to download
+[   14.314637] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   14.314913] WCN BASEmarlin btwifi_download_firmware from /system/etc/firmware/ start!
+[   14.315189] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   14.316031] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_NORMAL_AP01
+[   14.316221] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_NORMAL_AP01
+[   14.316442] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   14.316849] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   14.317224] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_NORMAL_AP23
+[   14.317412] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_NORMAL_AP23
+[   14.317612] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   14.317719] WCN BASEbtwifi_download_firmware image magic 0x1a0aa0, SEC_IMAGE_MAGIC =  0x42544844
+[   14.317996] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   14.318000] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_CAPTURE_DSP
+[   14.318676] WCN BASEdownload count=29,len =0,trans_size=32768
+[   14.319077] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_CAPTURE_DSP
+[   14.319858] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   14.320273] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   14.320692] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_FAST
+[   14.320905] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_FAST
+[   14.321122] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   14.321532] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   14.321568] WCN BASEdownload count=29,len =32768,trans_size=32768
+[   14.321953] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_VOICE
+[   14.322509] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_VOICE
+[   14.322722] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   14.323130] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   14.323544] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_VOIP
+[   14.323746] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_VOIP
+[   14.323955] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   14.324351] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   14.324432] WCN BASEdownload count=29,len =65536,trans_size=32768
+[   14.324756] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_FM
+[   14.325288] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_FM
+[   14.325489] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   14.325880] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   14.326281] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_FM_C
+[   14.326480] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_FM_C
+[   14.326677] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   14.327058] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   14.327206] WCN BASEdownload count=29,len =98304,trans_size=32768
+[   14.327455] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_VOICE_C
+[   14.327458] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_VOICE_C
+[   14.327466] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   14.328577] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   14.328976] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_LOOP
+[   14.329179] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_LOOP
+[   14.329386] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   14.329771] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   14.329840] WCN BASEdownload count=29,len =131072,trans_size=32768
+[   14.330167] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_A2DP_PCM
+[   14.330699] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_A2DP_PCM
+[   14.330904] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   14.331299] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   14.331706] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_CAPTURE_FM_DSP
+[   14.331911] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_CAPTURE_FM_DSP
+[   14.332307] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   14.332619] WCN BASEdownload count=29,len =163840,trans_size=32768
+[   14.332703] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   14.332708] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_CAPTURE_BTSCO_DSP
+[   14.333651] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_CAPTURE_BTSCO_DSP
+[   14.334050] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   14.334462] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   14.334878] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_FM_DSP
+[   14.335078] WCN BASEdownload count=29,len =196608,trans_size=32768
+[   14.335085] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_FM_DSP
+[   14.335092] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   14.336045] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   14.336457] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_DUMP
+[   14.336664] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_DUMP
+[   14.336874] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   14.337278] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   14.337486] WCN BASEdownload count=29,len =229376,trans_size=32768
+[   14.337695] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_BTCAP_AP
+[   14.338245] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_BTCAP_AP
+[   14.338453] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of get dai name for 'cpu' failed!(-517)
+[   14.338849] vbc-rxpx-codec-sc27xx sound@0: asoc_sprd_card_parse_of: Parsing dai link 16 failed(-517)!
+[   14.339254] [ASoC:BOARD] ERR: vbc_rxpx_codec_sc27xx_probe, asoc_sprd_card_probe failed!
+[   14.339657] [ASoC:BOARD] sprd_asoc_card_ext_hook_free_gpio, spk cnt = 1, ext_ctrl_type = 0
+[   14.340108] WCN BASEdownload count=29,len =262144,trans_size=32768
+[   14.342493] WCN BASEdownload count=29,len =294912,trans_size=32768
+[   14.344874] WCN BASEdownload count=29,len =327680,trans_size=32768
+[   14.347219] WCN BASEdownload count=29,len =360448,trans_size=32768
+[   14.349558] WCN BASEdownload count=29,len =393216,trans_size=32768
+[   14.351902] WCN BASEdownload count=29,len =425984,trans_size=32768
+[   14.354215] WCN BASEdownload count=29,len =458752,trans_size=32768
+[   14.356552] WCN BASEdownload count=29,len =491520,trans_size=32768
+[   14.358845] WCN BASEdownload count=29,len =524288,trans_size=32768
+[   14.361133] WCN BASEdownload count=29,len =557056,trans_size=32768
+[   14.363421] WCN BASEdownload count=29,len =589824,trans_size=32768
+[   14.365669] WCN BASEdownload count=29,len =622592,trans_size=32768
+[   14.367911] WCN BASEdownload count=29,len =655360,trans_size=32768
+[   14.370203] WCN BASEdownload count=29,len =688128,trans_size=32768
+[   14.372699] WCN BASEdownload count=29,len =720896,trans_size=32768
+[   14.375155] WCN BASEdownload count=29,len =753664,trans_size=32768
+[   14.377568] WCN BASEdownload count=29,len =786432,trans_size=32768
+[   14.380498] WCN BASEdownload count=29,len =819200,trans_size=32768
+[   14.383813] WCN BASEdownload count=29,len =851968,trans_size=32768
+[   14.389158] WCN BASEdownload count=29,len =884736,trans_size=32768
+[   14.392724] WCN BASEdownload count=29,len =917504,trans_size=29616
+[   14.396519] WCN BASEmarlin btwifi_download_firmware successfully!
+[   14.396841] WCN BASEmarlin_start_run
+[   14.397100] WCN BASEtsx cali init flag 303174162
+[   14.397474] WCN BOOT: : sdio_pub_int_btwf_en0 ok!
+[   14.398057] WCN BASEmarlin_start_run read reset reg val:0x1
+[   14.398687] WCN BASE: s_marlin_bootup_time=14398683675
+[   14.403652] WCN BASEmarlin_start_run after reset reg val:0x0
+[   14.404262] WCN BASEcheck_cp_clock_mode
+[   14.404540] WCN BASExtal_26m clock use BUFFER mode
+[   14.404847] WCN BASEavdd18_dcxo power disable
+[   14.405133] WCN BASEtsx_dac_data:65535
+[   14.405387] WCN BASEcali_data_offset:0x18
+[   14.444031] WCN BASEmarlin_write_cali_data finish
+[   14.444326] WCN MEM_PD: mem_pd_save_bin entry
+[   14.555638] WCN BOOT: : PUB_INT_STS0-0x1
+[   14.556068] WCN MEM_PD: save_bin_cp_ready ,cp while(1) state
+[   14.556435] WCN MEM_PD: cp not first power on mem_pd_save_bin do nothing
+[   14.556780] WCN MEM_PD: mem_pd_power_switch
+[   14.557880] WCN MEM_PD: wifi irammem power down
+[   14.558680] WCN MEM_PD: wifi drammem power down
+[   14.559235] WCN MEM_PD: mem_pd_power_switch
+[   14.560283] WCN MEM_PD: bt iram power down
+[   14.560839] WCN MEM_PD: wifi/bt mem power down
+[   14.561155] WCN MEM_PD: sdio_ap_int_cp_save_cp_mem, cp while(1) break
+[   14.561529] WCN MEM_PD: save_bin_cp_ready ,wifi/bt power down, wait event
+[   14.569660] WCN SDIO: sdiohal_runtime_get enable irq ok
+[   14.569668] WCN BASEBTWF download finished and run ok
+[   14.569947] WCN BASEpre_btwifi_download_sdio is not pcie
+[   14.570225] WCN BASEgnss_powerdomain_close
+[   14.573901] WCN BASEgnss_powerdomain_close R_CGM_GNSS_FAKE_CFG:0x0
+[   14.574934] WCN BASEgnss_powerdomain_close PD_GNSS_SS_AON_CFG4:0x4041000
+[   14.575245] WCN BASEgnss_powerdomain_close PD_GNSS_SS_AON_CFG4:0x4041008
+[   14.575531] WCN SDIO: : at cmd read:WCN_VER:Platform Version:MARLIN3_20A_W22.52.3~Project Version:sc2355_marlin3_lite~12-28-2022 03:32:58~
+[   14.575666] WCN BASEonly one module open, need to notify loopcheck
+[   14.575830] WCN BASE: wcn_set_armlog_status:at+armlog=1
+[   14.576095] WCN BASE: start_loopcheck
+[   14.576563] WCN BASEwcn chip power on and run finish: [MARLIN_BLUETOOTH]
+[   14.576853] WCN MEM_PD: mem_pd_mgr mem on/off
+[   14.577110] WCN BOOT: : PUB_INT_STS0-0x4
+[   14.577205] WCN SDIO: : at cmd read:OK
+[   14.577206] WCN MEM_PD: marlin bt state:0, subsys 0 power 1
+[   14.577211] WCN MEM_PD: mem_pd_power_switch
+[   14.577551] WCN MEM_PD: bt irampower on
+[   14.578101] WCN SLP_MGR: forbid slp module-0x11
+[   14.578605] WCN MEM_PD: mem_pd_download_mem_bin
+[   14.578952] WCN MEM_PD: mem_pd_download_mem_bin, bt mem download ok
+[   14.579206] WCN SDIO: : at cmd read:+LOGLEVEL: 3
+[   14.590938] WCN MEM_PD: inform_cp_bt_download
+[   14.601168] WCN BOOT: : PUB_INT_STS0-0x10
+[   14.601429] WCN MEM_PD: bt_open int from cp
+[   14.601667] WCN MEM_PD: cp bt creat thread ok
+[   14.601918] WCN BASEmarlin power state:1, subsys: [MARLIN_WIFI] power 1
+[   14.602066] WCN BASEmarlin have open, GNSS is closed
+[   14.602204] WCN MEM_PD: mem_pd_mgr mem on/off
+[   14.602342] WCN MEM_PD: marlin wifi state:0, subsys 2 power 1
+[   14.602482] WCN MEM_PD: mem_pd_power_switch
+[   14.603454] WCN MEM_PD: wifi irammem power on
+[   14.604227] WCN MEM_PD: wifi drammem power on
+[   14.604547] WCN MEM_PD: mem_pd_download_mem_bin
+[   14.604755] WCN MEM_PD: mem_pd_download_mem_bin, wifi mem download ok
+[   14.625032] WCN MEM_PD: inform_cp_wifi_download
+[   14.627514] WCN BOOT: : PUB_INT_STS0-0x8
+[   14.627795] WCN MEM_PD:  wifi_open int from cp
+[   14.628040] WCN MEM_PD: cp wifi creat thread ok
+[   14.665010] OF: /sound@0: Read of boolean property 'sprd-audio-card,routing' with a value.
+[   14.665578] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   14.666049] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   14.666559] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_NORMAL_AP01
+[   14.667909] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_NORMAL_AP01
+[   14.668281] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   14.668829] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   14.669416] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_NORMAL_AP23
+[   14.669722] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_NORMAL_AP23
+[   14.670037] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   14.670636] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   14.671324] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_CAPTURE_DSP
+[   14.671691] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_CAPTURE_DSP
+[   14.672052] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   14.672723] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   14.673417] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_FAST
+[   14.673805] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_FAST
+[   14.674209] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   14.674879] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   14.674893] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_VOICE
+[   14.674898] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_VOICE
+[   14.674915] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   14.674919] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   14.674925] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_VOIP
+[   14.678204] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_VOIP
+[   14.678253] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   14.678259] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   14.678270] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_FM
+[   14.678273] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_FM
+[   14.678290] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   14.678293] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   14.678300] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_FM_C
+[   14.678303] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_FM_C
+[   14.678317] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   14.678321] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   14.678328] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_VOICE_C
+[   14.684350] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_VOICE_C
+[   14.684838] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   14.685501] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   14.686184] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_LOOP
+[   14.686527] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_LOOP
+[   14.686880] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   14.687567] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   14.688249] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_A2DP_PCM
+[   14.688597] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_A2DP_PCM
+[   14.688957] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   14.689602] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   14.690282] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_CAPTURE_FM_DSP
+[   14.690648] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_CAPTURE_FM_DSP
+[   14.691336] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   14.691992] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   14.692667] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_CAPTURE_BTSCO_DSP
+[   14.693049] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_CAPTURE_BTSCO_DSP
+[   14.693754] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   14.694425] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   14.695124] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_FM_DSP
+[   14.695513] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_FM_DSP
+[   14.695913] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   14.696611] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   14.697310] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_DUMP
+[   14.697661] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_DUMP
+[   14.698020] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   14.698714] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   14.699447] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_BTCAP_AP
+[   14.699799] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_BTCAP_AP
+[   14.700165] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of get dai name for 'cpu' failed!(-517)
+[   14.700861] vbc-rxpx-codec-sc27xx sound@0: asoc_sprd_card_parse_of: Parsing dai link 16 failed(-517)!
+[   14.701555] [ASoC:BOARD] ERR: vbc_rxpx_codec_sc27xx_probe, asoc_sprd_card_probe failed!
+[   14.702247] [ASoC:BOARD] sprd_asoc_card_ext_hook_free_gpio, spk cnt = 1, ext_ctrl_type = 0
+[   14.770041] UDC core: g1: couldn't find an available UDC or it's busy
+[   15.707359] rocknix-singleadc-joypad joypad-adc: saradc channels[0]!
+[   15.709004] rocknix-singleadc-joypad joypad-adc: saradc channels[1]!
+[   15.709387] rocknix-singleadc-joypad joypad-adc: saradc channels[2]!
+[   15.709717] rocknix-singleadc-joypad joypad-adc: saradc channels[3]!
+[   16.786702] WCN BASEstop_marlin [MARLIN_BLUETOOTH]
+[   16.787022] WCN MEM_PD: mem_pd_mgr mem on/off
+[   16.787279] WCN MEM_PD: marlin bt state:1, subsys 0 power 0
+[   16.788390] WCN BOOT: : PUB_INT_STS0-0x40
+[   16.788685] WCN MEM_PD: bt_thread_delete int
+[   16.788692] WCN MEM_PD: mem_pd_power_switch
+[   16.789901] WCN MEM_PD: bt iram power down
+[   16.790385] WCN MEM_PD: cp bt delete thread ok
+[   16.790609] WCN BASEmarlin power state:5, subsys: [MARLIN_BLUETOOTH] power 0
+[   16.790843] WCN BASEcan not power off, other module is on
+[   16.791068] WCN BASEonly one module open, need to notify loopcheck
+[   19.271902] WCN BOOT: : PUB_INT_STS0-0x4
+[   19.728587] sprd-drm-drv display-subsystem: [drm] LAYDUMP[5] idx=0 base=90000000 size=028001e0 pitch=480 fmt=00000030 num_planes=1
+[   21.752158] WCN BASE: loopcheck(1) 2026-12-02_12:36:27.916928715
+[   24.808090] OF: /sound@0: Read of boolean property 'sprd-audio-card,routing' with a value.
+[   24.808216] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   24.808249] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   24.808293] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_NORMAL_AP01
+[   24.808319] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_NORMAL_AP01
+[   24.808357] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   24.808392] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   24.808429] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_NORMAL_AP23
+[   24.808454] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_NORMAL_AP23
+[   24.808494] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   24.808527] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   24.808563] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_CAPTURE_DSP
+[   24.808589] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_CAPTURE_DSP
+[   24.808627] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   24.808660] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   24.809498] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_FAST
+[   24.809921] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_FAST
+[   24.810355] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   24.811188] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   24.812081] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_VOICE
+[   24.812528] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_VOICE
+[   24.812970] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   24.813775] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   24.814588] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_VOIP
+[   24.815006] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_VOIP
+[   24.815442] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   24.816242] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   24.817051] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_FM
+[   24.817467] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_FM
+[   24.817889] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   24.818684] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   24.819519] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_FM_C
+[   24.819953] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_FM_C
+[   24.820390] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   24.821184] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   24.821986] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_VOICE_C
+[   24.822402] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_VOICE_C
+[   24.822824] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   24.823639] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   24.824442] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_LOOP
+[   24.824858] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_LOOP
+[   24.825278] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   24.826072] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   24.826876] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_A2DP_PCM
+[   24.827325] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_A2DP_PCM
+[   24.827767] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   24.828578] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   24.829417] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_CAPTURE_FM_DSP
+[   24.829842] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_CAPTURE_FM_DSP
+[   24.830659] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   24.831485] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   24.832314] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_CAPTURE_BTSCO_DSP
+[   24.832742] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_CAPTURE_BTSCO_DSP
+[   24.833565] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   24.834386] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   24.835234] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_FM_DSP
+[   24.835698] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_FM_DSP
+[   24.836152] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   24.836989] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   24.837840] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_DUMP
+[   24.838269] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_DUMP
+[   24.838702] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of parse phandle 'codec' failed!(-2)
+[   24.839542] [ASoC:BOARD] asoc_sprd_card_dai_link_of: parse for codec failed. Go to use a dummy codec.
+[   24.840392] vbc-rxpx-codec-sc27xx sound@0: 	name : FE_BTCAP_AP
+[   24.840820] vbc-rxpx-codec-sc27xx sound@0: 	stream_name : FE_ST_BTCAP_AP
+[   24.841255] [ASoC:BOARD] ERR: asoc_sprd_card_sub_parse_of get dai name for 'cpu' failed!(-517)
+[   24.842080] vbc-rxpx-codec-sc27xx sound@0: asoc_sprd_card_parse_of: Parsing dai link 16 failed(-517)!
+[   24.842921] [ASoC:BOARD] ERR: vbc_rxpx_codec_sc27xx_probe, asoc_sprd_card_probe failed!
+[   24.843798] [ASoC:BOARD] sprd_asoc_card_ext_hook_free_gpio, spk cnt = 1, ext_ctrl_type = 0
+[   24.844756] platform 33490000.mcdt: deferred probe pending: platform: supplier audcp-boot not ready
+[   24.845625] platform 33580000.dma-controller: deferred probe pending: platform: supplier audcp-boot not ready
+[   24.846487] platform 33480000.vbc: deferred probe pending: platform: supplier audcp-boot not ready
+[   24.847361] platform sound@0: deferred probe pending: (reason unknown)
+[   24.847815] sprd-power-controller 327e0000.syscon:power-controller: sync_state() pending due to 60100000.syscon
+[   24.848688] sprd-power-controller 327e0000.syscon:power-controller: sync_state() pending due to 62200000.syscon
+[   41.955456] vddusb33: disabling
+[   41.955973] vddldo0: disabling
+[   61.375392] Disables boost it is 60 seconds after boot up
+[  134.625976] Console: switching to colour dummy device 80x25
+[  136.265925] sprd-drm-drv display-subsystem: [drm] LAYDUMP[6] idx=0 base=9012c000 size=028001e0 pitch=480 fmt=00000030 num_planes=1
+[  149.754858] WCN BASE: loopcheck(26) 2026-12-02_12:38:35.919627585
+[  277.738398] WCN BASE: loopcheck(51) 2026-12-02_12:40:43.903167955
+[  410.870733] WCN BASE: loopcheck(76) 2026-12-02_12:42:57.35502398
+[  485.992244] WCN SLP_MGR: forbid slp module-0x2
+[  511.591672] WCN SLP_MGR: forbid slp module-0x1

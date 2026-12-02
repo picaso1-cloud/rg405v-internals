@@ -1,0 +1,16 @@
+#!/bin/sh
+# GarlicOS-style launcher loop for the RG405V.
+#
+# GarlicUI does not spawn RetroArch: when the user activates a game it
+# writes the command line to /tmp/command, quits SDL (releasing the DRM
+# master cleanly) and exits.  This loop runs RetroArch and then brings the
+# launcher back up.  Only one kmsdrm client exists at any time, which is
+# what keeps the kernel from wedging.
+while :; do
+	/usr/local/bin/garlicui
+	if [ -f /tmp/command ]; then
+		cmd=$(cat /tmp/command)
+		rm -f /tmp/command
+		sh -c "$cmd"
+	fi
+done

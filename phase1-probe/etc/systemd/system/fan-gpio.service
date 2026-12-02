@@ -1,0 +1,8 @@
+[Unit]
+Description=RG405V fan power (GPIO 779, full speed on 7.2.9 - no pwm driver)
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/sh -c 'echo 779 > /sys/class/gpio/export 2>/dev/null || true; echo out > /sys/class/gpio/gpio779/direction 2>/dev/null || true; echo 0 > /sys/class/gpio/gpio779/value'
+[Install]
+WantedBy=multi-user.target

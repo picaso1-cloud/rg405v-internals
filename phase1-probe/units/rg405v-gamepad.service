@@ -1,0 +1,15 @@
+[Unit]
+Description=RG405V gamepad bridge (GarlicOS merged-pad layout)
+# GarlicUI hardcodes the button indices of GarlicOS's merged "Internal
+# Gamepad"; this daemon re-emits the kernel's RG405V Joypad in that layout.
+Before=garlicui.service
+After=multi-user.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/rg405v-gamepad
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=graphical.target

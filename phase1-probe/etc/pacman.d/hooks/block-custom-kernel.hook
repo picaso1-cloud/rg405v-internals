@@ -1,0 +1,13 @@
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Package
+Target = linux-aarch64
+Target = linux-aarch64-rc
+Target = linux-api-headers
+
+[Action]
+Description = Blocking distro kernel package (custom kernel on SD boot partition)...
+When = PreTransaction
+Exec = /usr/local/bin/rg405v-kernel-guard
+AbortOnFail = yes

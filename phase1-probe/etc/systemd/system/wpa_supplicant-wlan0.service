@@ -1,0 +1,13 @@
+[Unit]
+Description=Wi-Fi (wpa_supplicant on wlan0)
+After=systemd-modules-load.service
+Wants=network.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/wpa_supplicant -B -i wlan0 -c /etc/wpa_supplicant/wpa_supplicant-wlan0.conf
+ExecStop=/bin/sh -c 'pkill -f "wpa_supplicant.*wlan0" || true'
+
+[Install]
+WantedBy=multi-user.target

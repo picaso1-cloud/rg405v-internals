@@ -1,0 +1,83 @@
+#!/bin/sh
+# RG405V launcher menu (Arch-R style: bemenu + libretro cores).
+#
+# Lists the RetroArch menu, one entry per installed libretro core, and a few
+# system actions.  Runs inside the sway session, so RetroArch is started with
+# the Wayland video driver; started from a bare shell it falls back to the
+# panel's KMSDRM driver.
+CORE_DIR=/usr/lib/libretro
+ROM_DIR=/root/roms
+
+# Which ROM directory belongs to which core.
+dir_for() {
+	case "$1" in
+	snes9x)          echo snes ;;
+	mednafen_psx)    echo psx ;;
+	pcsx_rearmed)    echo psx ;;
+	mupen64plus_next) echo n64 ;;
+	mgba)            echo gba ;;
+	genesis_plus_gx) echo genesis ;;
+	sameboy)         echo gb ;;
+	desmume)         echo nds ;;
+	mame)            echo arcade ;;
+	flycast)         echo dreamcast ;;
+	es)              echo amiga ;;
+	*)               echo "" ;;
+	esac
+}
+
+# Build the item list from the cores that are actually installed.
+items="RetroArch"
+labels=""
+for so in "$CORE_DIR"/*_libretro.so; do
+	[ -e "$so" ] || continue
+	name=$(basename "$so" _libretro.so)
+	d=$(dir_for "$name")
+	[ -n "$d" ] || continue
+	label=$(echo "$d" | tr '[:lower:]' '[:upper:]')
+	items="$items
+$label"
+	labels="$labels $label:$name"
+done
+items="$items
+Terminal
+Reboot
+Power off"
+
+choice=$(bemenu -p "RG405V" -l 14 --scrollbar autohide -i -w --no-exec "$items") || exit 0
+
+[ -n "$choice" ] || exit 0
+
+case "$choice" in
+Terminal)
+	foot &
+	exit 0
+	;;
+Reboot)
+	sync
+	systemctl reboot
+	exit 0
+	;;
+"Power off")
+	sync
+	systemctl poweroff
+	exit 0
+	;;
+esac
+
+# Inside sway use the Wayland backend, otherwise drive the panel directly.
+if [ -n "$WAYLAND_DISPLAY" ]; then
+	export SDL_VIDEO_DRIVER=wayland
+	export XDG_RUNTIME_DIR=${XDG_RUNTIME_DIR:-/run/user/0}
+else
+	export SDL_VIDEO_DRIVER=kmsdrm
+fi
+
+if [ "$choice" = "RetroArch" ]; then
+	exec /usr/bin/retroarch --config /etc/retroarch/retroarch.cfg
+fi
+
+core=$(echo "$labels" | tr ' ' '\n' | grep "^$choice:" | cut -d: -f2)
+[ -n "$core" ] || exec /usr/bin/retroarch --config /etc/retroarch/retroarch.cfg
+d=$(dir_for "$core")
+exec /usr/bin/retroarch -L "$CORE_DIR/${core}_libretro.so" "$ROM_DIR/$d"

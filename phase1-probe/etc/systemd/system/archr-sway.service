@@ -1,0 +1,27 @@
+# Alternative frontend session: ArchR launcher (Rust/SDL2) under sway.
+# Starting it stops the GarlicUI frontend automatically (Conflicts), and
+# vice versa - `systemctl start archr-sway` / `systemctl start garlicui`.
+# The compositor owns the DRM master; RetroArch (spawned by runemu.sh) runs
+# as a Wayland client, so no master handover is needed.
+[Unit]
+Description=ArchR launcher under sway on the RG405V
+After=rg405v-gamepad.service seatd.service
+Wants=rg405v-gamepad.service seatd.service
+Conflicts=garlicui.service
+
+[Service]
+Type=simple
+Environment=HOME=/root
+Environment=XDG_RUNTIME_DIR=/run/user/0
+# NOTE: SDL3 (via sdl2-compat) auto-maps this pad (A=b1 B=b2 X=b4 Y=b5,
+# L1=b7 R1=b8, BACK=b9 START=b10 GUIDE=b11) and ignores
+# SDL_GAMECONTROLLERCONFIG, so no mapping env is needed here.
+# NOTE: no WAYLAND_DISPLAY here - wlroots would try the nested-wayland
+# backend; sway exports it to its own clients at runtime.
+ExecStartPre=/bin/sh -c 'mkdir -p /run/user/0 /storage/.config/system/configs /storage/.config/archr-launcher /storage/.cache/archr-launcher /run/archr-launcher && chmod 700 /run/user/0 && [ -f /storage/.config/system/configs/system.cfg ] || : > /storage/.config/system/configs/system.cfg'
+ExecStart=/usr/bin/sway -c /etc/sway/rg405v
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=graphical.target

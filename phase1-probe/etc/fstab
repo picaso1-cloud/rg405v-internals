@@ -1,0 +1,4 @@
+# RG405V: root is the card's p3; /boot (p2, vfat) is already mounted by the
+# initramfs before switch_root, so it must not be listed here.
+/dev/mmcblk0p3  /      ext4  rw,relatime,commit=120,errors=remount-ro  0 1
+tmpfs           /tmp   tmpfs rw,nosuid,nodev                            0 0

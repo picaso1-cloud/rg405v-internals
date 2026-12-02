@@ -1,0 +1,39 @@
+#!/bin/sh
+# Volume control for the RG405V, modelled on GarlicOS's spreadtrum.c:
+# the audible volume is the sc2730 codec's HPL/HPR gain, and the gain value
+# is INVERTED (15 = quietest -45 dB, 4 = loudest; below 4 is mute).
+# Stateless: the gain registers themselves hold the volume.
+set -eu
+L='name=HPL Gain HPL Playback Volume'
+R='name=HPR Gain HPR Playback Volume'
+GAIN_MIN=4
+GAIN_MAX=15
+
+gain_now() {
+	amixer -c 0 cget "$L" 2>/dev/null |
+		sed -n 's/^[[:space:]]*: values=\([0-9]\{1,\}\).*/\1/p' | head -1
+}
+set_gain() {
+	amixer -c 0 cset "$L" "$1" >/dev/null 2>&1
+	amixer -c 0 cset "$R" "$1" >/dev/null 2>&1
+}
+to_pct() { echo $(( (GAIN_MAX - $1) * 100 / (GAIN_MAX - GAIN_MIN) )); }
+to_gain() {
+	g=$(( GAIN_MAX - $1 * (GAIN_MAX - GAIN_MIN) / 100 ))
+	[ "$g" -lt "$GAIN_MIN" ] && g=$GAIN_MIN
+	[ "$g" -gt "$GAIN_MAX" ] && g=$GAIN_MAX
+	echo "$g"
+}
+
+g=$(gain_now)
+[ -n "${g:-}" ] || g=$GAIN_MAX   # unreadable mixer: assume quiet, not loud
+pct=$(to_pct "$g")
+
+case "${1:-get}" in
+get)   echo "$pct" ;;
+set)   set_gain "$(to_gain "${2:?set needs a percentage}")" ;;
+up)    n=$((pct + 10)); [ "$n" -gt 100 ] && n=100; set_gain "$(to_gain "$n")" ;;
+down)  n=$((pct - 10)); [ "$n" -lt 0 ] && n=0; set_gain "$(to_gain "$n")" ;;
+mute)  set_gain "$GAIN_MAX" ;;
+*)     echo "usage: $0 get|set <pct>|up|down|mute" >&2; exit 2 ;;
+esac
