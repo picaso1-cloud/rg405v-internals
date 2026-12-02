@@ -16,6 +16,15 @@ be compacted and work resumed from this file alone. Mirrored in the device repos
 > `26-rg405v-garlicos-live-observations.md`; the step-by-step resume is
 > [`HANDOFF-ARCH-2026-12-01.md`](HANDOFF-ARCH-2026-12-01.md).
 
+> **2026-12-02 — RG405V: a working Arch handheld.** The SD card now boots to a **working ArchR
+> launcher** (landscape, ~100–160 ms) with: display 640×480 proven, Wi-Fi (wpa_supplicant; iwd is
+> impossible on this kernel), SSH + serial root, **fan on/off curve** (silent idle), **all buttons**
+> (canonical map, evtest-verified), **analog sticks** (vermagic-matched rocknix module, 4 axes),
+> RetroArch + cores + **ARMSX2 PS2 core**, **PortMaster** (foot terminal), **moonlight**, volume
+> keys service, pipewire audio, pacman 7.1 with a **kernel-package guard**. Next step agreed: port
+> the **ArchR firmware image** as the userland (doc 28) on a spare SD. Full state, procedures and
+> next actions: [`HANDOFF-ARCH-2026-12-02.md`](HANDOFF-ARCH-2026-12-02.md).
+
 ---
 
 > **2026-11-29 — RG405V Linux: a working system.** Mainline **7.2.9 boots from
