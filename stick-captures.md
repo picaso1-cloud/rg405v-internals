@@ -43,7 +43,7 @@ the next data point.
 | **up** | **left** | **0 → 32767 / 32767 / 32767 / 32767** | saturated | **valid hold** (first capture after the cue; user held ~40 s) |
 | down | left | X 191–201, Y 171–198, RX 171–197, RY 187–205 (last 0.5 s) | ~50 | vendor-values base; mostly idle log, weak vs UP max |
 | **up (2nd)** | **left** | **1800/1800/1800/1800 for 22.9 s** | 1800 | vendor-values base; hold started before logger, so no idle prefix; saturated |
-| left | left | — | — | pending user |
+| **left** | **left** | **1800/1800/1800/1800 for 25 s** | 1800 | vendor-values base; hold started before logger; saturated |
 | right | left | X/Y/RX/RY ≈ −296/−312/−304/−296 for ~21 s | ~−170 | vendor-values base; all axes together; weak |
 | up/down/left/right | right | — | — | pending user |
 
@@ -95,8 +95,14 @@ move together and right is weak (~17 % of full scale). Raw log:
 `stick-captures/2026-12-04-left-right-vendor-values.log`.
 
 Summary so far (vendor-values base): idle `0`; **down** ≈ `+200`; **up** = `+1800`
-(saturated); **right** ≈ `−300`. Magnitudes differ by direction but all four axes always
-move together — the mux is not isolating channels.
+(saturated); **right** ≈ `−300`; **left** = `+1800` (saturated). Magnitudes differ by
+direction but all four axes always move together — the mux is not isolating channels.
+
+### Left capture 2026-12-04 (vendor-values base) — saturated
+
+251 samples over 25.0 s; **every sample `1800/1800/1800/1800`**. The hold started before
+the logger, so there is no idle prefix. LEFT saturates all four axes exactly like UP.
+Raw log: `stick-captures/2026-12-04-left-left-vendor-values.log`.
 
 ### Clean-reset regression 2026-12-04 — buttons broke
 
