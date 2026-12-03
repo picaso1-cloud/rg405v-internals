@@ -74,11 +74,19 @@ Verified facts:
    `[0,1,0,1]`/`[0,0,1,1]`, processed ADC reads, and `joypad2touchpanel_abs*()` synthesis.
    Our driver now matches the sequencing (mux order fixed, NULL guard added — an unguarded
    `gpiod_set_value(NULL)` was the black-screen panic), but not the synthesis.
-4. Deployed 2026-12-03 (**H1 under test**): **`amux-en` ACTIVE_LOW** (logical 1 → physical low,
-   matching the vendor's raw 0), `amux-a/b` + power/ctl **ACTIVE_HIGH**; ctl2/3/4 present,
-   **ctl1/ap_gpio 19 omitted** (driving it appeared to stall the SD; AP GPIO 19 ≠ EIC 19 in the
-   factory DT, so this is unproven). deadzone 64, driver `rocknix-singleadc-joypad.ko` with
-   settle 1 ms + stability re-calibration + processed reads. Next: `dtb-joypad-en-low-ctl1.dtb`.
+4. 2026-12-03 matrix (live, on the card): `amux-en` **ACTIVE_LOW** + `adc-power-ctl1`
+   restored + `amux-a/b`/power **ACTIVE_HIGH** + **vendor deadzone 216** + **poll 4**
+   (`out/dtb-joypad-vendor-values.dtb`). Result: axes read **0 at rest** (cursor drift
+   stopped), but all four axes still move together on left-stick deflection — the mux/ADC
+   path is not isolating channels. `ctl1` (ap_gpio 19) and the SD `cd` line show as two
+   claims on gpio-19 in `/sys/kernel/debug/gpio`; the SD conflict is real-ish, test before
+   making ctl1 permanent.
+   **Online sources (2026-12-03):** macromorgan's RG405V gist uses the **vendor
+   `singleadc-joypad`** driver, not ROCKNIX; ROCKNIX's `rocknix-singleadc-joypad.c` reads
+   **raw** and is written for RK3566, while sc27xx gives **processed mV**. ARKOS issue
+   #1204 documents the singleadc ghosting/tuning problem. Conclusion: the 7.2 ROCKNIX
+   driver is the wrong driver for this ADC; the reliable path is the vendor 5.4 kernel
+   (already staged as `vendor5`) or porting the vendor driver, not more DTS flag swaps.
 
 Next ideas, cheapest first:
    a. Decode `joypad2touchpanel_abs` (offset `0x1cf4` in the extracted module) and port its math.
