@@ -3,6 +3,21 @@
 Device: `archr-1fac` at **192.168.1.130** (Wi-Fi). Kernel `7.2.9-edge-sprd-ums512`.
 Driver: `rocknix-singleadc-joypad` with the vendor per-axis deadzone math + capture params.
 
+## force_ch test 2026-12-04 — mux does not switch
+
+Left stick held down; `force_ch` set to 0, 1, 2, 3 for 3 s each:
+
+```
+ch0..ch3 identical:  ABS_X ≈ -25..-34,  ABS_Y/RX/RY = 0
+```
+
+Changing the mux select line has **no effect**; the ADC always reads the same
+node. This proves the mainline 7.2 mux/power pads are not being driven/selected
+(the pinctrl group's `func4` is not the GPIO function for those pads). The
+vendor 5.4 path (legacy GPIO, no joypad pinctrl) is the reference.
+
+Raw log: `stick-captures/2026-12-04-forcech-left-down.log`.
+
 ## Axis-mapping fix 2026-12-04
 
 GarlicOS `rg405.h`/live input: the vendor `retrogame_joypad` axes are **X, Y, Z, RZ**
