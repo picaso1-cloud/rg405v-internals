@@ -247,6 +247,20 @@
 		};
 	};
 
+	fan_power: regulator-fan-power {
+		compatible = "regulator-fixed";
+		regulator-name = "fan-power";
+		gpio = <&ap_gpio 139 GPIO_ACTIVE_LOW>;
+		enable-active-high;
+	};
+
+	fan: pwm-fan {
+		compatible = "pwm-fan";
+		cooling-levels = <0 96 160 224 255>;
+		pwms = <&pwm 0 40000>;
+		fan-supply = <&fan_power>;
+	};
+
 	bat: battery {
 		compatible = "simple-battery";
 		charge-full-design-microamp-hours = <1900000>;
@@ -720,11 +734,6 @@
 };
 
 &pwm {
-	pwm-fan {
-		pwms = <&pwm 0 40000>;
-		compatible = "pwm-fan";
-		pwm-names = "fan";
-	};
 };
 
 /* The RG405V's touch and joystick ADC both run from the PMIC's LDO1 at 3.3 V
@@ -751,9 +760,10 @@
  * rocknix-singleadc-joypad driver, whose axis order is fixed:
  * amux 0 = ABS_RY, 1 = ABS_RX, 2 = ABS_Y, 3 = ABS_X.
  *
- * The buttons are already covered by gamepad_keys above, so this node declares
- * no child key nodes - only the amux.
+ * The buttons are declared INSIDE this node as gpio children: the driver
+ * merges them with the ADC axes into one "RG405V Joypad" input device.
  */
+
 / {
 	joypad_adc: joypad-adc {
 		compatible = "rocknix-singleadc-joypad";
@@ -765,13 +775,36 @@
 		io-channel-names = "amux_adc";
 
 		amux-count = <4>;
-		amux-a-gpios = <&ap_gpio 36 GPIO_ACTIVE_LOW>;
-		amux-b-gpios = <&ap_gpio 37 GPIO_ACTIVE_LOW>;
+		/* The vendor driver uses the raw GPIO API: sel_a/sel_b are driven
+		 * to the table's raw levels, EN is driven raw LOW, and the power
+		 * lines raw HIGH. Match that with the logical API: ACTIVE_HIGH for
+		 * the select/power lines (logical == raw), ACTIVE_LOW for EN
+		 * (logical 1 -> physical LOW). */
+		amux-a-gpios = <&ap_gpio 36 GPIO_ACTIVE_HIGH>;
+		amux-b-gpios = <&ap_gpio 37 GPIO_ACTIVE_HIGH>;
+		/* Mux ENABLE is active-low on this board: with the line low the
+		 * mux passes the selected wiper to the ADC (verified: only then
+		 * does the ADC follow the sticks). The driver asserts logical 1. */
 		amux-en-gpios = <&ap_gpio 15 GPIO_ACTIVE_LOW>;
+
+		/* adc-power-en is active-high in RAW gpio terms: high powers the
+		 * stick divider (verified: ch2 62mV dead -> 901mV center when high).
+		 * The driver asserts logical 1, so the flag must be ACTIVE_HIGH for
+		 * the line to actually go high. */
+		adc-power-en-gpios = <&ap_gpio 16 GPIO_ACTIVE_HIGH>;
+		/* The vendor holds all four ctl lines (ap_gpio 19/21/22/24)
+		 * physically HIGH for the whole session; our driver asserts
+		 * whichever ones are present at probe. ctl1 is omitted in this
+		 * build because driving it appeared to stall the SD slot. The
+		 * factory SD cd-gpios is eic_sync 19, a different controller,
+		 * so that conflict is unproven - test ctl1 separately. */
+		adc-power-ctl2-gpios = <&ap_gpio 21 GPIO_ACTIVE_HIGH>;
+		adc-power-ctl3-gpios = <&ap_gpio 22 GPIO_ACTIVE_HIGH>;
+		adc-power-ctl4-gpios = <&ap_gpio 24 GPIO_ACTIVE_HIGH>;
 
 		/* Values from the stock joypad node in this unit's DTBO. */
 		button-adc-scale = <2>;
-		button-adc-deadzone = <216>;	/* 0xd8 */
+		button-adc-deadzone = <64>;
 		button-adc-fuzz = <64>;		/* 0x40 */
 		button-adc-flat = <32>;		/* 0x20 */
 		abs_x-p-tuning = <400>;		/* 0x190 */
@@ -782,23 +815,20 @@
 		abs_rx-n-tuning = <400>;
 		abs_ry-p-tuning = <400>;
 		abs_ry-n-tuning = <400>;
-		poll-interval = <4>;
+		/* 10 ms: four channels x ~1 ms settle per poll */
+		poll-interval = <10>;
 
 		/* Same pinmux the buttons need (the gpio-keys node used to own it). */
+		/* The one button that is not in gamepad_keys: left stick click.
+		 * Stock: sw16, ap_gpio 0x14 (20), ACTIVE_LOW. */
+		/* Buttons live here too: the ROCKNIX single-adc driver reports GPIO
+		 * buttons and ADC axes from ONE input device, so SDL and the emulators
+		 * see a single full gamepad instead of two half pads. */
 		pinctrl-names = "default";
 		pinctrl-0 = <&joypad_pins_func &joypad_pins_misc>;
 
-		/* The one button that is not in gamepad_keys: left stick click.
-		 * Stock: sw16, ap_gpio 0x14 (20), ACTIVE_LOW. */
-		btn-thumbl {
-			label = "BTN_THUMBL";
-			linux,code = <BTN_THUMBL>;
-			linux,input-type = <EV_KEY>;
-			gpios = <&ap_gpio 20 GPIO_ACTIVE_LOW>;
-			debounce-interval = <2>;
-		};
 
-		btn-dpad-up {
+				btn-dpad-up {
 			label = "DPAD-UP";
 			linux,code = <BTN_DPAD_UP>;
 			gpios = <&ap_gpio 26 GPIO_ACTIVE_LOW>;
@@ -882,30 +912,23 @@
 			gpios = <&ap_gpio 87 GPIO_ACTIVE_LOW>;
 			debounce-interval = <2>;
 		};
-		btn-mode {
-			label = "BTN-MODE";
-			linux,code = <BTN_MODE>;
+		btn-back {
+			label = "KEY-BACK";
+			linux,code = <KEY_BACK>;
 			gpios = <&ap_gpio 124 GPIO_ACTIVE_LOW>;
 			debounce-interval = <2>;
 		};
-		btn-thumbr {
-			label = "BTN-THUMBR";
-			linux,code = <BTN_THUMBR>;
+		btn-home {
+			label = "Home";
+			linux,code = <KEY_F10>;
 			gpios = <&ap_gpio 126 GPIO_ACTIVE_LOW>;
 			debounce-interval = <2>;
 		};
+
 	};
 };
 
 /*
- * adc-power-en is ACTIVE_LOW on ap_gpio 16 (stock: adc-power-en-gpios). Hold it
- * asserted, otherwise the stick divider is unpowered and every axis reads 0.
+ * adc-power-en is now owned by the joypad driver (adc-power-en-gpios in the
+ * joypad node); a hog here would conflict with that request.
  */
-&ap_gpio {
-	adc_power_en: adc-power-en {
-		gpio-hog;
-		gpios = <16 GPIO_ACTIVE_LOW>;
-		output-low;
-		line-name = "adc-power-en";
-	};
-};

@@ -3,24 +3,23 @@
 Read with: `29-phase1-backup-and-r36s-port.md` (§8–§11 have the live debugging log),
 `28-archr-port-plan.md` (port plan), `26-rg405v-garlicos-live-observations.md` (hardware facts).
 
-## 0. FIRST ACTION — the card does not boot right now
+## 0. Boot entry — FIXED 2026-12-03 (was `default vendor5`)
 
-The last experiment staged a **vendor-kernel boot entry as the default** on p2 and it does not
-reach userland:
+Cause confirmed on the card: only the **default entry** had been switched, not the rootfs.
+`vendor5` = `vendor.uimg` = **Linux 5.4.161-vendor** (hangs); `base618` = `Image.uimg` =
+**Linux 7.2.9-edge-sprd-ums512** (working). p3 has the matching
+`/usr/lib/modules/7.2.9-edge-sprd-ums512/extra/rocknix-singleadc-joypad.ko`.
 
-`/mnt/p2/extlinux/extlinux.conf` → `default vendor5` (vendor 5.4.161 uImage + factory DTB +
-`vendor-initrd.cpio.gz`). It hangs before the USB gadget appears, so there are **no logs**.
+`extlinux.conf` is now `default base618`; the `vendor5` entry/files are kept for later debugging.
+The H1 stick DTB (below) was installed at the same time.
 
-**Fix the boot first** (card in the laptop reader):
-
-```
-sudo mount /dev/mmcblk0p2 /mnt
-sed -i 's/^default vendor5/default base618/' /mnt/extlinux/extlinux.conf
-sync; sudo umount /mnt
-```
-
-The `vendor5` label and its files can stay for a later debugging round (they are not harmful when
-not the default). `base618` is the proven 7.2.9 entry.
+**Stick test now on the card:** `dtb-joypad-en-low.dtb` — `amux-en = GPIO_ACTIVE_LOW`
+(`mux-en` flag `0x01`), everything else unchanged (`ctl1` still omitted, deadzone 64, poll 10).
+Old on-card DTB saved as `rg405v-kernel/out/dtb-oncard-2026-12-03-old.dtb`.
+If H1 fails, the next artifact is `rg405v-kernel/out/dtb-joypad-en-low-ctl1.dtb`
+(H1 + restored `adc-power-ctl1`); test it separately so we know which change did what.
+Audio: the "delete dai-link ≥4" advice is **wrong for ums512** — `sprd-fe-dai.c` registers
+`FE_DAI_ID_MAX` (26) DAIs; the 4-DAI `vbc-v4-dsp.c` binds `sprd,ums9230-vbc`, not this board.
 
 ## 1. Device state (as of the working boots)
 
@@ -75,9 +74,11 @@ Verified facts:
    `[0,1,0,1]`/`[0,0,1,1]`, processed ADC reads, and `joypad2touchpanel_abs*()` synthesis.
    Our driver now matches the sequencing (mux order fixed, NULL guard added — an unguarded
    `gpiod_set_value(NULL)` was the black-screen panic), but not the synthesis.
-4. Best-known deployed config: amux/power/ctl **ACTIVE_HIGH** (ctl2/3/4 present, **ctl1/ap_gpio 19
-   omitted** — driving it stalls the SD slot), deadzone 64, driver `rocknix-singleadc-joypad.ko`
-   with settle 1 ms + stability re-calibration + processed reads.
+4. Deployed 2026-12-03 (**H1 under test**): **`amux-en` ACTIVE_LOW** (logical 1 → physical low,
+   matching the vendor's raw 0), `amux-a/b` + power/ctl **ACTIVE_HIGH**; ctl2/3/4 present,
+   **ctl1/ap_gpio 19 omitted** (driving it appeared to stall the SD; AP GPIO 19 ≠ EIC 19 in the
+   factory DT, so this is unproven). deadzone 64, driver `rocknix-singleadc-joypad.ko` with
+   settle 1 ms + stability re-calibration + processed reads. Next: `dtb-joypad-en-low-ctl1.dtb`.
 
 Next ideas, cheapest first:
    a. Decode `joypad2touchpanel_abs` (offset `0x1cf4` in the extracted module) and port its math.
