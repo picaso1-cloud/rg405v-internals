@@ -3,6 +3,42 @@
 Device: `archr-1fac` at **192.168.1.130** (Wi-Fi). Kernel `7.2.9-edge-sprd-ums512`.
 Driver: `rocknix-singleadc-joypad` with the vendor per-axis deadzone math + capture params.
 
+## What the captures mean (2026-12-04)
+
+Approximate left-stick values on the vendor-values base (logger order X, Y, RX, RY):
+
+| hold | X | Y | RX | RY |
+|---|---|---|---|---|
+| idle | 0 | 0 | 0 | 0 |
+| down | ≈ +200 | ≈ +200 | ≈ +200 | ≈ +200 |
+| up | +1800 | +1800 | +1800 | +1800 |
+| left | +1800 | +1800 | +1800 | +1800 |
+| right | ≈ −300 | ≈ −300 | ≈ −300 | ≈ −300 |
+
+1. **The four ADC channels are not four independent axes.** Every direction produces the
+   same value on all four channels. The ADC/mux is reading one shared node. This rules
+   out deadzone, tuning, axis order, per-axis GPIO flags and the four-axis evdev model as
+   the fix.
+2. **The direction is encoded in the shared signal's sign/magnitude:** up/left saturate
+   positive, down is a small positive, right is negative. That is a shared/ladder analog
+   front-end (or a mux that is not switching), not four potentiometers.
+3. **Idle is 0** with the vendor deadzone + recal; raw rest offsets are ~27–45 and drift.
+4. **Pinctrl:** func+misc gives a strong signal and keeps the buttons; func-only gives no
+   signal; no-pinctrl breaks dpad/ABXY. The `joypad_pins_misc` bias is needed. But the
+   mux select pads still show `(GPIO UNCLAIMED) function func4` in the pinctrl debugfs —
+   the pads may be in a peripheral function, so the mux never actually switches.
+5. **Two root causes remain:**
+   - **(a)** the mux select pads are not in GPIO mode, so the mux never switches and the
+     ADC sees the common node;
+   - **(b)** the board is a shared resistor ladder and the vendor
+     `joypad2touchpanel_abs` synthesis is required.
+6. **Decisive next test, no changes:** use the `force_ch` module parameter to pin the mux
+   to channel 0/1/2/3 while one direction is held. If all four settings return the same
+   value, it is (a) — the mux is not switching. If they differ, the mux switches and the
+   read/mapping is wrong.
+7. The DTS flag permutations are exhausted. The fix is the correct mux pad function (or
+   the vendor 5.4 kernel) for (a), or porting the vendor synthesis for (b).
+
 ## Capture protocol
 
 For each hold:
