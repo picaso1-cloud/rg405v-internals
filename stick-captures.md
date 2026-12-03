@@ -21,16 +21,19 @@ Raw pre-tuning value ≈ reported / 4.
 
 ## Idle baseline (no input)
 
-With `deadzone_override=0`, `recal_disable=Y`:
+**Current main idle (2026-12-03, device untouched, capture params active):**
 
 ```
-Axes: 0: 8607  1: 8758  2: 8607  3: 8758   (jstest units)
+Axes: 0: 0  1: 0  2: 0  3: 0   Buttons: all off   (jstest units)
 ```
 
-That is ≈ **473 ABS post-tuning**, ≈ **118 pre-tuning**; the baseline is not perfectly
-stable and can drift higher (~334 pre-tuning is what the deadzone-216 subtract test
-implies). With the vendor deadzone (216) and periodic recal enabled, idle reports **0**.
-This is the cross-bleed/rest offset that the vendor deadzone hides.
+All four axes report **0** both with `deadzone_override=0` + `recal_disable=Y` and with
+the vendor defaults (`216` + recal on). The earlier 8607/8758 reading was a transient
+immediately after the module hot-swap, before the first recal settled; it is not the
+steady idle.
+
+The driver's `cal` is therefore correct at rest right now. Held-direction captures are
+the next data point.
 
 ## Held captures
 
