@@ -154,24 +154,29 @@ boot splash does not leave shadows/ghosting on the panel.
   640×480 landscape**; the stored BMP and the DSI/DRM mode are 480×640 portrait, so the
   boot splash is drawn portrait and Linux rotates it.
 
-**Likely causes of the shadows (verify next session, cheapest first):**
+**Cause found 2026-12-03 (read-only):** the U-Boot embedded DT's only panel timing is
+**720×720** (`lcd_gt911_mipi_ab021`: hactive/vactive 0x2d0 = 720, hbp/hfp 52/46,
+vbp/vfp 25/30, clock 38.4 MHz). The kernel panel is **480×640** at the same 38.4 MHz
+(`panel_description`: `clock=38400 horizontal=480,197,2,249 vertical=640,26,2,22`).
+The logo BMP is 480×640, so U-Boot draws a 480-wide image into a 720-wide mode/stride —
+this is the expected source of the diagonal lines/shadows. Linux later reprograms the
+panel to 480×640, which is why the launcher is clean.
 
-1. `logo_bpix` / `lcd_size` / `lcd_base` env mismatch: a 24 bpp BMP drawn into a 32 bpp
-   (or RGB565) framebuffer leaves shifted/ghosted pixels.
-2. The splash is drawn without clearing the previous frame, or the charging text/icons
-   are drawn at the wrong stride.
-3. The `logo` partition still holds the factory 480×640 portrait image while U-Boot's
-   panel config / DT expects a different hactive/vactive or bpp.
+A patched p1 is prepared but **not flashed**: `rg405v-kernel/out/p1-uboot-480x640.img`
+(16 MiB, same size). It changes only the six timing values to the kernel's mode and
+recomputes the DHTB SHA-256 (header: magic `DHTB`, SHA-256 @0x08 over payload
+0x200..0x91a00, size @0x30). The original is in `p1-uboot.img.zst`; the card p1 can be
+restored if the patched U-Boot fails. Android (card out) is unaffected.
 
-**First steps next session:**
+**Remaining checks / fix order:**
 
-- get the U-Boot prompt over serial and `printenv`: record `logo_bpix`, `lcd_size`,
-  `lcd_base`, `splashimage`; also `bdinfo` for the framebuffer base.
-- inspect `logo.img` / `fbootlogo.img` header + stride and compare with the panel mode.
-  Work on a copy; never overwrite the only logo image.
-- if env is the cause, set the correct `logo_bpix`/`lcd_size`; if the splash code ignores
-  them, patch the U-Boot binary (no source yet) or replace the logo with the exact format
-  the panel expects.
+1. Flash the patched p1 and look at the charging screen + boot splash. If the logo is
+   clean, the resolution mismatch was the cause.
+2. If the logo is clean but the charging text/icons are still misplaced, check
+   `logo_bpix` / `lcd_size` in the U-Boot env (bpp/stride), then the U-Boot UI code.
+3. If the lines persist before Linux even starts, it is still U-Boot; if they only appear
+   after the kernel takes over, the remaining cause is the kernel/DRM handoff
+   (framebuffer not cleared), not U-Boot.
 
 **Precaution:** the `logo` partition is shared with factory Android (card-out boot).
 Back it up before writing, and keep the Phase-1 restore path intact. This is a cosmetic
