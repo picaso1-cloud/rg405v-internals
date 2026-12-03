@@ -6,7 +6,8 @@ behaviour we want reviewed are copied below, so the reviewer does not need the r
 
 **What the project is:** an independent Arch-based Linux OS (ArchR userland, mainline
 kernel 7.2.9) booting from SD on an Anbernic RG405V (Unisoc T618, 4×A75/A55, Mali-G52,
-480×640 DSI, 256 GB card). Factory Android on eMMC is untouched and recoverable.
+640×480 landscape DSI (panel DRM mode 480×640 portrait, rotated 90°), 256 GB card).
+Factory Android on eMMC is untouched and recoverable.
 The device already boots the ArchR launcher and the following work: display/rotation,
 all 16 buttons + Home/Back, Wi-Fi, SSH, USB serial console, fan curve, volume/OSD,
 RetroArch. **Two areas are still broken: the analog sticks and the device-tree source.**
@@ -36,7 +37,7 @@ Everything else (audio DT, vendor-kernel experiment) is secondary and listed in 
 |---|---|
 | SoC | Unisoc T618 (ums512), 4×Cortex-A75 + 4×A55, Mali-G52 |
 | PMIC | SC2730; ADC is `sc27xx-adc`, IIO channel `pmic_adc` channel 2 |
-| Display | 480×640 DSI, landscape via `fbcon=rotate:1` + sway transform 90 |
+| Display | **640×480 landscape**; panel DRM mode 480×640 portrait, via `fbcon=rotate:1` + sway transform 90 |
 | Kernel | `7.2.9-edge-sprd-ums512` (mainline-sprd tree, `github.com/thwonp/linux-mainline-sprd`) |
 | Boot | boot0 open SPL → SD p1 U-Boot → p2 uImage+DTB+initrd → p3 rootfs |
 | Input device | one merged evdev device `RG405V Joypad` (4 axes + 16 buttons) |

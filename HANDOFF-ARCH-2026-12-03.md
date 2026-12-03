@@ -28,7 +28,7 @@ Audio: the "delete dai-link ≥4" advice is **wrong for ums512** — `sprd-fe-da
 | card | p1 U-Boot (base618) · p2 bootfs · p3 ArchR-R36S rootfs (238 GiB, resized) |
 | kernel | **7.2.9-edge-sprd-ums512** (p2 `Image.uimg`), DTB `dtb/base618/ums512-rg405v-touch.dtb` |
 | rootfs | ArchR 20261113 (R36S image) + our compat/glue layer |
-| launcher | sway 480×640 transform 90 + `archr-launcher-session` (ArchR supervisor) |
+| launcher | sway **640×480 landscape** (panel DRM mode 480×640, transform 90) + `archr-launcher-session` (ArchR supervisor) |
 | Wi-Fi | wpa_supplicant + our `wifictl` (iw + SIGHUP + udhcpc). Home AP `Tenda_ED9470_5G`. **The AP gives different subnets on different days** (seen 192.168.0.x, 1.x, 11.x) — get the IP from the serial console when SSH fails. |
 | SSH | `ssh root@<ip>` with `/home/souhail/.ssh/id_ed25519`. **`ssh.enabled=1` must stay in `/storage/.config/system/configs/system.cfg`** — ArchR deletes `sshd.conf` and systemd skips sshd when it is 0 (that was "SSH keeps dying"). |
 | serial | `/dev/ttyACM0`, root bash (unit `serial-console.service`, `bash --noprofile --norc -i`; long options **before** `-i`) |
@@ -150,8 +150,9 @@ boot splash does not leave shadows/ghosting on the panel.
   it logs `lcd_size=`, `lcd_base=`, `logo_bpix=`.
 - It reads the **logo partition**. In the factory PAC,
   `pac-full-2026-11-30/logo.img` and `fbootlogo.img` are both a single
-  **480×640, 24 bpp BMP** (header 54 bytes, padded to 8 MiB). The panel native size is
-  480×640 portrait; Linux rotates it to landscape, but the boot splash stays portrait.
+  **480×640, 24 bpp BMP** (header 54 bytes, padded to 8 MiB). The **device display is
+  640×480 landscape**; the stored BMP and the DSI/DRM mode are 480×640 portrait, so the
+  boot splash is drawn portrait and Linux rotates it.
 
 **Likely causes of the shadows (verify next session, cheapest first):**
 
