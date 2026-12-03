@@ -31,6 +31,7 @@ Audio: the "delete dai-link ≥4" advice is **wrong for ums512** — `sprd-fe-da
 | launcher | sway **640×480 landscape** (panel DRM mode 480×640, transform 90) + `archr-launcher-session` (ArchR supervisor) |
 | Wi-Fi | wpa_supplicant + our `wifictl` (iw + SIGHUP + udhcpc). Home AP `Tenda_ED9470_5G`. **The AP gives different subnets on different days** (seen 192.168.0.x, 1.x, 11.x) — get the IP from the serial console when SSH fails. |
 | SSH | `ssh root@<ip>` with `/home/souhail/.ssh/id_ed25519`. **`ssh.enabled=1` must stay in `/storage/.config/system/configs/system.cfg`** — ArchR deletes `sshd.conf` and systemd skips sshd when it is 0 (that was "SSH keeps dying"). |
+| management IP | **192.168.1.130/24 static alias** on `wlan0` (+ `192.168.11.130/24`, `192.168.0.130/24`) via `rg405v-static-ip.service`; DHCP still supplies the default route/DNS. Use **root@192.168.1.130** even when DHCP moves the lease. |
 | serial | `/dev/ttyACM0`, root bash (unit `serial-console.service`, `bash --noprofile --norc -i`; long options **before** `-i`) |
 | buttons | all 18 + Home/Back, `gpio-keys-gamepad`… actually **merged into `RG405V Joypad`** (16 buttons, 4 axes, one evdev device) |
 | sticks | respond on 4 independent axes but **one-sided** (rest = floor). See §4. |
@@ -87,6 +88,14 @@ Verified facts:
    #1204 documents the singleadc ghosting/tuning problem. Conclusion: the 7.2 ROCKNIX
    driver is the wrong driver for this ADC; the reliable path is the vendor 5.4 kernel
    (already staged as `vendor5`) or porting the vendor driver, not more DTS flag swaps.
+   **2026-12-04 regression (button fix):** the "clean reset" experiments removed the
+   shared joypad pinctrl. `func-only` made the mux unreadable (held left-down stayed
+   within ±53) and `no-pinctrl` broke dpad/ABXY because those same pinctrl groups cover
+   the button pads. Reverted to `dtb-joypad-vendor-values.dtb` (func+misc): buttons are
+   back, Wi-Fi is up, static IP .130 is set. **Never remove the shared pinctrl to
+   "clean" the sticks**; any stick-only change must split the pinctrl, not delete it.
+   The mux is still stuck (held UP drove all four axes to max); next options are a
+   stick-only pinctrl split or the vendor 5.4 kernel.
 
 Next ideas, cheapest first:
    a. Decode `joypad2touchpanel_abs` (offset `0x1cf4` in the extracted module) and port its math.

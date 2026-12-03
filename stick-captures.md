@@ -62,9 +62,17 @@ axis  min   max   median
 No plateau; the stick hold did not register. The func-only variant made the mux/ADC
 unreadable. Raw log: `stick-captures/2026-12-04-left-down-func-only.log`.
 
-**Do not use the func-only DTB for direction captures.** Use the factory-like
-**no-pinctrl** DTB (`out/dtb-joypad-no-pinctrl.dtb`) or, for comparison, the last
-strong-signal base `out/dtb-joypad-vendor-values.dtb` (func+misc).
+**Do not use the func-only DTB for direction captures.** Use the last strong-signal
+base `out/dtb-joypad-vendor-values.dtb` (func+misc).
+
+### Clean-reset regression 2026-12-04 — buttons broke
+
+Trying the factory-like **no-pinctrl** DTB removed the shared joypad pinctrl, which also
+covers the button pads. The result: dpad and A/B/X/Y stopped working. The `func-only`
+variant was no better (stick unreadable). Reverted to
+`dtb-joypad-vendor-values.dtb` (func+misc): buttons are back, Wi-Fi is up, and the device
+now has the static management IP **192.168.1.130**. Lesson: **the pinctrl groups are
+shared with the buttons; split the stick pins, never delete the whole group.**
 
 ### Held-UP analysis
 
