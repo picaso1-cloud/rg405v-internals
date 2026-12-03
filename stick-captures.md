@@ -39,12 +39,32 @@ the next data point.
 
 | direction | stick | axes (jstest) | raw ≈ /4 | notes |
 |---|---|---|---|---|
-| idle | left | 8607/8758/8607/8758 | 118 | baseline, deadzone 0 |
-| up | left | — | — | pending user |
+| idle | left | 8607/8758/8607/8758 | 118 | transient after hot-swap; steady idle later = 0 |
+| **up** | **left** | **0 → 32767 / 32767 / 32767 / 32767** | saturated | **valid hold** (first capture after the cue; user held ~40 s) |
 | down | left | — | — | pending user |
 | left | left | — | — | pending user |
 | right | left | — | — | pending user |
 | up/down/left/right | right | — | — | pending user |
+
+### Held-UP analysis
+
+Holding the left stick **up** drives **all four** channels to the positive rail, one after
+the other as the driver samples them. The stick signal is strong; the **mux is stuck on one
+channel**. This is not a deadzone/scaling problem.
+
+The joypad pinctrl group (`joypad_pins_func` + `joypad_pins_misc`) came from the RG Rotate
+reference: it muxes `RFSDA0/RFSCK0/RFSEN0/RFSEN1/RFCTL6/RFCTL7/IIS3DO` (`func4`) and applies
+`input-enable` + pull-up to the same pads. The **factory RG405V `singleadc-joypad` node has
+no pinctrl at all**. The next test is the no-pinctrl DTB
+(`out/dtb-joypad-no-pinctrl.dtb`), which leaves the pads to the GPIO requests.
+
+### Access note (2026-12-03)
+
+After the func-only DTB reboot the device is on **192.168.11.100**; the laptop is on
+192.168.1.188. Same SSID but the AP is not routing between the subnets, so SSH is
+unreachable. Next access path: USB gadget (`192.168.7.2` + `/dev/ttyACM0`) or pull the card.
+A static logger is ready at `tools/sticklog.c` (sample all four axes every 100 ms) so every
+direction can be captured in one session before changing anything else.
 
 ## Current config on the card
 
