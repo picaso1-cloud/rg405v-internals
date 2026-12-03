@@ -122,10 +122,56 @@ umount, reboot (SSH works); the extlinux `fdt` line already points there.
 
 ## 5. Open items (in order)
 
-1. **Restore the boot entry** (§0).
-2. Sticks (§3).
-3. Audio: port the vendor sound dtsi FE links or patch the card parser to skip failing links.
+1. ~~Restore the boot entry (§0).~~ Done 2026-12-03 — card defaults to `base618`.
+2. Sticks (§3): H1 (`amux-en` ACTIVE_LOW) is on the card and awaiting a hardware test.
+3. Audio: identify the real `-517` source (the "delete FE links ≥4" advice is wrong for ums512).
 4. HUD (doc 27 C5) + input test page (C6).
 5. Deep sleep (CM4 pm_sys + AGDSP + USB PHY gate; thwonp base618 docs).
 6. Real ROMs into `/storage/roms/<system>/`.
 7. TL2 flicker (small pull-up issue on gpio 3; cosmetic).
+8. **U-Boot splash / charging UI** — display size + charging/USB/boot icons, remove the
+   boot-splash shadows. Starting facts and precautions in §6.
+
+## 6. Next session — U-Boot splash / charging UI (queued 2026-12-03)
+
+**Goal:** fix the U-Boot display size and the charging / USB-connect / boot icons so the
+boot splash does not leave shadows/ghosting on the panel.
+
+**What is actually on the card (checked read-only):**
+
+- p1 = vendor **U-Boot 2015.07-gb0e6147** (Spreadtrum/Unisoc). There is **no U-Boot
+  source in the repo**; the binary is in `rg405v-backup/phase1-2026-12-02/p1-uboot.img.zst`
+  (16 MiB) and the PAC has `uboot_a.img` / `uboot_b.img` (3 MiB each).
+- Strings in p1 that matter: `splash_screen_prepare`, `splashimage`, `logo_bpix=%d`,
+  `lcd_size=`, `lcd_base=`, `bmp display <imageAddr> [x y]`, `Charging... %d%%`,
+  `Charger connected`, `CHARGE_MODE`, `failed to read logo partition:%s`,
+  `sprd,generic-mipi-panel`, `lcd_gt911_mipi_ab021`.
+- U-Boot gets the panel geometry from DT (`hactive`/`vactive`, `lcd-id`, `lcd-panel`);
+  it logs `lcd_size=`, `lcd_base=`, `logo_bpix=`.
+- It reads the **logo partition**. In the factory PAC,
+  `pac-full-2026-11-30/logo.img` and `fbootlogo.img` are both a single
+  **480×640, 24 bpp BMP** (header 54 bytes, padded to 8 MiB). The panel native size is
+  480×640 portrait; Linux rotates it to landscape, but the boot splash stays portrait.
+
+**Likely causes of the shadows (verify next session, cheapest first):**
+
+1. `logo_bpix` / `lcd_size` / `lcd_base` env mismatch: a 24 bpp BMP drawn into a 32 bpp
+   (or RGB565) framebuffer leaves shifted/ghosted pixels.
+2. The splash is drawn without clearing the previous frame, or the charging text/icons
+   are drawn at the wrong stride.
+3. The `logo` partition still holds the factory 480×640 portrait image while U-Boot's
+   panel config / DT expects a different hactive/vactive or bpp.
+
+**First steps next session:**
+
+- get the U-Boot prompt over serial and `printenv`: record `logo_bpix`, `lcd_size`,
+  `lcd_base`, `splashimage`; also `bdinfo` for the framebuffer base.
+- inspect `logo.img` / `fbootlogo.img` header + stride and compare with the panel mode.
+  Work on a copy; never overwrite the only logo image.
+- if env is the cause, set the correct `logo_bpix`/`lcd_size`; if the splash code ignores
+  them, patch the U-Boot binary (no source yet) or replace the logo with the exact format
+  the panel expects.
+
+**Precaution:** the `logo` partition is shared with factory Android (card-out boot).
+Back it up before writing, and keep the Phase-1 restore path intact. This is a cosmetic
+task; do not risk the Android recovery for it.
