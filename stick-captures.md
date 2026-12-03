@@ -3,6 +3,16 @@
 Device: `archr-1fac` at **192.168.1.130** (Wi-Fi). Kernel `7.2.9-edge-sprd-ums512`.
 Driver: `rocknix-singleadc-joypad` with the vendor per-axis deadzone math + capture params.
 
+## Axis-mapping fix 2026-12-04
+
+GarlicOS `rg405.h`/live input: the vendor `retrogame_joypad` axes are **X, Y, Z, RZ**
+(left = X/Y, right = Z/RZ); its daemon maps Z/RZ to the merged pad's RX/RY. Our 7.2
+driver reported **RY, RX, Y, X** (wrong set/order). Fixed the driver to report
+**ch0/1 = ABS_X/ABS_Y (left)**, **ch2/3 = ABS_RX/ABS_RY (right)**, so the existing SDL
+map `leftx:a0,lefty:a1,rightx:a2,righty:a3` stays valid. Module rebuilt with exact
+vermagic and hot-loaded; button pinctrl untouched. The all-channels-same/mux problem is
+separate and still open.
+
 ## What the captures mean (2026-12-04)
 
 Approximate left-stick values on the vendor-values base (logger order X, Y, RX, RY):
