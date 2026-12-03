@@ -46,6 +46,26 @@ the next data point.
 | right | left | — | — | pending user |
 | up/down/left/right | right | — | — | pending user |
 
+### Down attempt 2026-12-04 — INVALID (no signal)
+
+DTB: **func-only** variant (`pinctrl-0 = <&joypad_pins_func>`, the `joypad_pins_misc`
+input/pull-up group removed). 225 samples over 22.4 s, deadzone 0, recal off:
+
+```
+axis  min   max   median
+0     -48    47   -27
+1     -45    53   -25
+2     -45    53    27
+3     -51    47   -27
+```
+
+No plateau; the stick hold did not register. The func-only variant made the mux/ADC
+unreadable. Raw log: `stick-captures/2026-12-04-left-down-func-only.log`.
+
+**Do not use the func-only DTB for direction captures.** Use the factory-like
+**no-pinctrl** DTB (`out/dtb-joypad-no-pinctrl.dtb`) or, for comparison, the last
+strong-signal base `out/dtb-joypad-vendor-values.dtb` (func+misc).
+
 ### Held-UP analysis
 
 Holding the left stick **up** drives **all four** channels to the positive rail, one after
