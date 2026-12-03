@@ -18,6 +18,26 @@ vendor 5.4 path (legacy GPIO, no joypad pinctrl) is the reference.
 
 Raw log: `stick-captures/2026-12-04-forcech-left-down.log`.
 
+## Vendor capture card 2026-12-04 (32 GB, card-only, no eMMC)
+
+Built to capture the **vendor 5.4 stick stack** live (the same kernel/driver GarlicOS uses)
+without touching eMMC or the main ArchR card:
+
+- p1 16 MB U-Boot (Phase-1 `p1-uboot.img`).
+- p2 512 MB FAT `BOOTFS`: `vendor.uimg` (5.4.161 from PAC `boot_a.img`), `factory-rg405v.dtb`
+  (Android running DT), `capture-initrd.cpio.gz`, extlinux `capture` entry.
+- p3 28.6 GB ext4 `LOGS`: capture output.
+
+Initramfs (`tools/capture-init.c`): loads all vendor modules + `singleadcjoy.ko`, mounts p3
+ext4, dumps `/sys/kernel/debug/pinctrl/*/pinmux-pins`, `/sys/kernel/debug/gpio`,
+`/proc/bus/input/devices`, then runs `tools/sticklog-vendor.c` on `retrogame_joypad`
+(vendor axes X/Y/Z/RZ) for 120 s and powers off.
+
+Use: main ArchR card out, 32 GB card in, boot. Screen shows
+`capture 120s: MOVE BOTH STICKS NOW`; move both sticks through all directions; wait for
+poweroff; pull the card and read the `LOGS` partition (`stick.log`, `pinmux-pins.txt`,
+`gpio.txt`, `init.log`). The main ArchR card and eMMC are untouched.
+
 ## Axis-mapping fix 2026-12-04
 
 GarlicOS `rg405.h`/live input: the vendor `retrogame_joypad` axes are **X, Y, Z, RZ**
