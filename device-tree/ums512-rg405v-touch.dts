@@ -792,6 +792,7 @@
 		 * The driver asserts logical 1, so the flag must be ACTIVE_HIGH for
 		 * the line to actually go high. */
 		adc-power-en-gpios = <&ap_gpio 16 GPIO_ACTIVE_HIGH>;
+		adc-power-ctl1-gpios = <&ap_gpio 19 GPIO_ACTIVE_HIGH>;
 		/* The vendor holds all four ctl lines (ap_gpio 19/21/22/24)
 		 * physically HIGH for the whole session; our driver asserts
 		 * whichever ones are present at probe. ctl1 is omitted in this
@@ -804,7 +805,7 @@
 
 		/* Values from the stock joypad node in this unit's DTBO. */
 		button-adc-scale = <2>;
-		button-adc-deadzone = <64>;
+		button-adc-deadzone = <216>;
 		button-adc-fuzz = <64>;		/* 0x40 */
 		button-adc-flat = <32>;		/* 0x20 */
 		abs_x-p-tuning = <400>;		/* 0x190 */
@@ -816,7 +817,7 @@
 		abs_ry-p-tuning = <400>;
 		abs_ry-n-tuning = <400>;
 		/* 10 ms: four channels x ~1 ms settle per poll */
-		poll-interval = <10>;
+		poll-interval = <4>;
 
 		/* Same pinmux the buttons need (the gpio-keys node used to own it). */
 		/* The one button that is not in gamepad_keys: left stick click.
