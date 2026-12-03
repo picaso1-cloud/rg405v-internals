@@ -44,7 +44,7 @@ the next data point.
 | down | left | X 191–201, Y 171–198, RX 171–197, RY 187–205 (last 0.5 s) | ~50 | vendor-values base; mostly idle log, weak vs UP max |
 | **up (2nd)** | **left** | **1800/1800/1800/1800 for 22.9 s** | 1800 | vendor-values base; hold started before logger, so no idle prefix; saturated |
 | left | left | — | — | pending user |
-| right | left | — | — | pending user |
+| right | left | X/Y/RX/RY ≈ −296/−312/−304/−296 for ~21 s | ~−170 | vendor-values base; all axes together; weak |
 | up/down/left/right | right | — | — | pending user |
 
 ### Down attempt 2026-12-04 — INVALID (no signal)
@@ -86,6 +86,17 @@ is the one-sided/weak-down hardware behavior; the mux still does not isolate. Ra
 started before the logger, so there is no idle prefix. All four axes are saturated the
 whole time — the mux is stuck, and UP is the opposite extreme of the weak DOWN
 (~200). Raw log: `stick-captures/2026-12-04-left-up-vendor-values.log`.
+
+### Right capture 2026-12-04 (vendor-values base) — weak, all axes
+
+218 samples over 21.7 s. First sample `24/0/0/0`, then the whole hold sits at
+`X −296, Y −312, RX −304, RY −296`; the last samples return to `0/0/0/0`. All four axes
+move together and right is weak (~17 % of full scale). Raw log:
+`stick-captures/2026-12-04-left-right-vendor-values.log`.
+
+Summary so far (vendor-values base): idle `0`; **down** ≈ `+200`; **up** = `+1800`
+(saturated); **right** ≈ `−300`. Magnitudes differ by direction but all four axes always
+move together — the mux is not isolating channels.
 
 ### Clean-reset regression 2026-12-04 — buttons broke
 
