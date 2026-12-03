@@ -41,7 +41,7 @@ the next data point.
 |---|---|---|---|---|
 | idle | left | 8607/8758/8607/8758 | 118 | transient after hot-swap; steady idle later = 0 |
 | **up** | **left** | **0 → 32767 / 32767 / 32767 / 32767** | saturated | **valid hold** (first capture after the cue; user held ~40 s) |
-| down | left | — | — | pending user |
+| down | left | X 191–201, Y 171–198, RX 171–197, RY 187–205 (last 0.5 s) | ~50 | vendor-values base; mostly idle log, weak vs UP max |
 | left | left | — | — | pending user |
 | right | left | — | — | pending user |
 | up/down/left/right | right | — | — | pending user |
@@ -64,6 +64,20 @@ unreadable. Raw log: `stick-captures/2026-12-04-left-down-func-only.log`.
 
 **Do not use the func-only DTB for direction captures.** Use the last strong-signal
 base `out/dtb-joypad-vendor-values.dtb` (func+misc).
+
+### Down capture 2026-12-04 (vendor-values base) — weak
+
+189 samples over 18.8 s; base `0/0/0/0`. Only the last ~0.5 s (t=184.7…185.1) shows a
+plateau:
+
+```
+X 191–201, Y 171–198, RX 171–197, RY 187–205    (logger order X, Y, RX, RY)
+```
+
+All four axes move together again, and the down deflection is weak (~11 % of full scale)
+compared with the earlier held-UP all-max. The hold happened at the end of the log. This
+is the one-sided/weak-down hardware behavior; the mux still does not isolate. Raw log:
+`stick-captures/2026-12-04-left-down-vendor-values.log`.
 
 ### Clean-reset regression 2026-12-04 — buttons broke
 
