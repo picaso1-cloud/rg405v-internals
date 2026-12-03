@@ -25,6 +25,11 @@ be compacted and work resumed from this file alone. Mirrored in the device repos
 > the **ArchR firmware image** as the userland (doc 28) on a spare SD. Full state, procedures and
 > next actions: [`HANDOFF-ARCH-2026-12-02.md`](HANDOFF-ARCH-2026-12-02.md).
 
+> **2026-12-03 — compaction point.** Device runs the ArchR userland (launcher/Wi-Fi/SSH/buttons/fan);
+> sticks respond but one-sided; the card was left booting a staged vendor-kernel entry that hangs.
+> **First action: restore `default base618` in p2's extlinux.** Everything else, procedures and the
+> stick state: [`HANDOFF-ARCH-2026-12-03.md`](HANDOFF-ARCH-2026-12-03.md).
+
 ---
 
 > **2026-11-29 — RG405V Linux: a working system.** Mainline **7.2.9 boots from

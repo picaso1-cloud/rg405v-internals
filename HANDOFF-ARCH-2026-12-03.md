@@ -1,0 +1,130 @@
+# HANDOFF — 2026-12-03 · RG405V (ArchR port): device works, **card currently boots a broken entry**, sticks half-done
+
+Read with: `29-phase1-backup-and-r36s-port.md` (§8–§11 have the live debugging log),
+`28-archr-port-plan.md` (port plan), `26-rg405v-garlicos-live-observations.md` (hardware facts).
+
+## 0. FIRST ACTION — the card does not boot right now
+
+The last experiment staged a **vendor-kernel boot entry as the default** on p2 and it does not
+reach userland:
+
+`/mnt/p2/extlinux/extlinux.conf` → `default vendor5` (vendor 5.4.161 uImage + factory DTB +
+`vendor-initrd.cpio.gz`). It hangs before the USB gadget appears, so there are **no logs**.
+
+**Fix the boot first** (card in the laptop reader):
+
+```
+sudo mount /dev/mmcblk0p2 /mnt
+sed -i 's/^default vendor5/default base618/' /mnt/extlinux/extlinux.conf
+sync; sudo umount /mnt
+```
+
+The `vendor5` label and its files can stay for a later debugging round (they are not harmful when
+not the default). `base618` is the proven 7.2.9 entry.
+
+## 1. Device state (as of the working boots)
+
+| layer | state |
+|---|---|
+| card | p1 U-Boot (base618) · p2 bootfs · p3 ArchR-R36S rootfs (238 GiB, resized) |
+| kernel | **7.2.9-edge-sprd-ums512** (p2 `Image.uimg`), DTB `dtb/base618/ums512-rg405v-touch.dtb` |
+| rootfs | ArchR 20261113 (R36S image) + our compat/glue layer |
+| launcher | sway 480×640 transform 90 + `archr-launcher-session` (ArchR supervisor) |
+| Wi-Fi | wpa_supplicant + our `wifictl` (iw + SIGHUP + udhcpc). Home AP `Tenda_ED9470_5G`. **The AP gives different subnets on different days** (seen 192.168.0.x, 1.x, 11.x) — get the IP from the serial console when SSH fails. |
+| SSH | `ssh root@<ip>` with `/home/souhail/.ssh/id_ed25519`. **`ssh.enabled=1` must stay in `/storage/.config/system/configs/system.cfg`** — ArchR deletes `sshd.conf` and systemd skips sshd when it is 0 (that was "SSH keeps dying"). |
+| serial | `/dev/ttyACM0`, root bash (unit `serial-console.service`, `bash --noprofile --norc -i`; long options **before** `-i`) |
+| buttons | all 18 + Home/Back, `gpio-keys-gamepad`… actually **merged into `RG405V Joypad`** (16 buttons, 4 axes, one evdev device) |
+| sticks | respond on 4 independent axes but **one-sided** (rest = floor). See §4. |
+| fan | `rg405v-fand` on/off (58 °C / 50 °C), silent at idle |
+| audio | **no sound card** — `CONFIG_SND_SOC_SC2730` was off; module built (`snd-soc-sc2730.ko`) but the machine card aborts on the vendor sound dtsi (FE dai index > 3). Parked. |
+| volume/OSD | ArchR `input.service` + `archr-osd` running |
+| pacman | 7.1 with sandbox disabled; kernel guard hook (only `linux-aarch64*`) + `IgnorePkg` |
+
+SSH host key/last IP: `root@192.168.1.130` on the last boot.
+
+## 2. What was done in this session (all on the card, committed)
+
+- Ported the **ArchR-R36S rootfs** as the userland; stripped RK3326 bits; replaced
+  `/usr/lib/{firmware,modules}` symlinks (they point into an initramfs-populated `/run`) with real
+  dirs; copied the 7.2.9 modules (36 MB) + firmware (1.1 GB).
+- **Wi-Fi**: `wifictl` rewritten over `iw` + `wpa_supplicant` config edits + `SIGHUP` + busybox
+  `udhcpc` (ArchR has **no systemd-networkd**; `wpa_cli` crashes on ArchR's readline ABI). The
+  DHCP scripts need `export PATH=…/usr/sbin…` (iw/ip live there and the launcher's PATH lacks it).
+  `connman` and `iwd` are masked (iwd cannot work: no AF_ALG).
+- **Serial console**: ArchR has no `serial-getty@.service`; our own unit runs bash on ttyGS0.
+- **Sway rotation**: ArchR reads `fbcon/rotate` too early on T618; `111-sway-init` was patched to
+  force `rot=1` → `output DSI-1 transform 90`.
+- **Buttons**: merged the 16 button gpios into the `joypad-adc` node so SDL sees **one** controller
+  (`RG405V Joypad`, 4 axes + 16 buttons). SDL map in
+  `~/Andr36oid/rg405v-kernel/artifacts/archr-port/sdl-rg405v-joypad.map`
+  (GUID `1900fc33524734303556204a6f797000`, dpad b10–b13, A/Y swapped).
+- **Sticks**: reverse-engineered the vendor path (see §4) and left the best-known config deployed.
+- **Vendor driver extracted**: `~/Andr36oid/rg405v-kernel/artifacts/vendor-singleadcjoy/`
+  (`singleadcjoy.ko` + `NOTES.md` with the decoded truth table).
+- **Docs**: `29-phase1-backup-and-r36s-port.md` §8–§11.
+
+## 3. Stick status — where it stands (the one real open item)
+
+Verified facts:
+
+1. Sticks are readable: 4 independent axes, ~1300 events / 70 s, 94 % distinct values.
+2. The signal is **one-sided**: rest is the floor; every direction only raises the ADC value.
+   This held with deadzone 216 **and** 64, so it is the hardware path, not the driver deadzone.
+3. The vendor driver (`singleadcjoy.ko`, decoded from the Android vendor_boot, see NOTES.md) uses:
+   all `adc-power-ctl1..4` + `adc-power-en` **raw HIGH**, mux EN **raw LOW**, sel tables
+   `[0,1,0,1]`/`[0,0,1,1]`, processed ADC reads, and `joypad2touchpanel_abs*()` synthesis.
+   Our driver now matches the sequencing (mux order fixed, NULL guard added — an unguarded
+   `gpiod_set_value(NULL)` was the black-screen panic), but not the synthesis.
+4. Best-known deployed config: amux/power/ctl **ACTIVE_HIGH** (ctl2/3/4 present, **ctl1/ap_gpio 19
+   omitted** — driving it stalls the SD slot), deadzone 64, driver `rocknix-singleadc-joypad.ko`
+   with settle 1 ms + stability re-calibration + processed reads.
+
+Next ideas, cheapest first:
+   a. Decode `joypad2touchpanel_abs` (offset `0x1cf4` in the extracted module) and port its math.
+   b. Boot the **vendor 5.4.161 kernel** + factory DT + vendor modules (already extracted) with the
+      ArchR rootfs — the experiment is staged on p2 as `vendor5`; it currently hangs. Likely cause:
+      our minimal initramfs (`vendor-initrd.cpio.gz`, static init that insmods `modules.load`,
+      mounts `/dev/mmcblk0p3`, pivot_root) or missing early args. Needs a serial-console path that
+      exists before userland (the gadget is userspace here — that is why there were no logs).
+   c. Accept buttons-only and park the sticks (the launcher is fully usable with buttons).
+
+## 4. Rebuild / deploy recipes (laptop → device)
+
+**Kernel module for the running kernel** (vermagic must match exactly):
+
+```
+cd ~/Andr36oid/rg405v-kernel/linux-mainline-sprd
+grep CONFIG_LOCALVERSION .config      # must be "-edge-sprd-ums512"
+make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- olddefconfig prepare
+sed -i 's/7\.2\.9-edge-sprd-ums512+/7.2.9-edge-sprd-ums512/' include/generated/utsrelease.h
+make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- M=<dir with Kbuild> modules
+# deploy: scp the .ko to /usr/lib/modules/$(uname -r)/extra/<name>.ko; depmod -a; reboot
+# (hot reload: stop archr-launcher-session first, else rmmod fails "in use")
+```
+
+**DTB** (never pipe dtc into `head`):
+
+```
+gcc -E -nostdinc -undef -x assembler-with-cpp -I arch/arm64/boot/dts -I arch/arm64/boot/dts/sprd \
+  -I include arch/arm64/boot/dts/sprd/ums512-rg405v-touch.dts > /tmp/t.i.dts
+scripts/dtc/dtc -I dts -O dtb -o /tmp/ums512-rg405v-touch.dtb /tmp/t.i.dts
+```
+
+Deploy: scp to the device, `mount /dev/mmcblk0p2 /mnt`, copy to `/mnt/dtb/base618/…`, sync,
+umount, reboot (SSH works); the extlinux `fdt` line already points there.
+
+**Serial console** (device-side bash): `~/Andr36oid/rg405v-internals/tools/console5.py /dev/ttyACM0 "cmd"`
+
+**Recovery** (proven): BROM `1782:4d00` → `spd_dump … rawdata 0 blk_size 65535 write_part misc
+<PAC>/misc.img set_active b`; full restore = SPD Upgrade Tool + factory PAC. Phase-1 image =
+`rc405v-backup/phase1-2026-12-02/` (`restore-phase1.sh`, size-guarded).
+
+## 5. Open items (in order)
+
+1. **Restore the boot entry** (§0).
+2. Sticks (§3).
+3. Audio: port the vendor sound dtsi FE links or patch the card parser to skip failing links.
+4. HUD (doc 27 C5) + input test page (C6).
+5. Deep sleep (CM4 pm_sys + AGDSP + USB PHY gate; thwonp base618 docs).
+6. Real ROMs into `/storage/roms/<system>/`.
+7. TL2 flicker (small pull-up issue on gpio 3; cosmetic).
