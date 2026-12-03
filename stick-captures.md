@@ -42,6 +42,7 @@ the next data point.
 | idle | left | 8607/8758/8607/8758 | 118 | transient after hot-swap; steady idle later = 0 |
 | **up** | **left** | **0 → 32767 / 32767 / 32767 / 32767** | saturated | **valid hold** (first capture after the cue; user held ~40 s) |
 | down | left | X 191–201, Y 171–198, RX 171–197, RY 187–205 (last 0.5 s) | ~50 | vendor-values base; mostly idle log, weak vs UP max |
+| **up (2nd)** | **left** | **1800/1800/1800/1800 for 22.9 s** | 1800 | vendor-values base; hold started before logger, so no idle prefix; saturated |
 | left | left | — | — | pending user |
 | right | left | — | — | pending user |
 | up/down/left/right | right | — | — | pending user |
@@ -78,6 +79,13 @@ All four axes move together again, and the down deflection is weak (~11 % of ful
 compared with the earlier held-UP all-max. The hold happened at the end of the log. This
 is the one-sided/weak-down hardware behavior; the mux still does not isolate. Raw log:
 `stick-captures/2026-12-04-left-down-vendor-values.log`.
+
+### Up capture 2026-12-04 (vendor-values base) — saturated
+
+230 samples over 22.9 s; **first and last sample both `1800/1800/1800/1800`**. The hold
+started before the logger, so there is no idle prefix. All four axes are saturated the
+whole time — the mux is stuck, and UP is the opposite extreme of the weak DOWN
+(~200). Raw log: `stick-captures/2026-12-04-left-up-vendor-values.log`.
 
 ### Clean-reset regression 2026-12-04 — buttons broke
 
