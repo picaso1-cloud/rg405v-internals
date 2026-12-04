@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<gameList>
+  <game>
+    <path>./Controller Tester.sh</path>
+    <name>Controller Tester</name>
+    <desc>Visual gamepad test: every button, both sticks, all axes and the hat. Hold START+SELECT for 2 seconds to exit.</desc>
+  </game>
+  <folder>
+    <path>./PortMaster</path>
+    <name>PortMaster</name>
+    <hidden>true</hidden>
+  </folder>
+</gameList>

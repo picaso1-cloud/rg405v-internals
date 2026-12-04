@@ -381,6 +381,27 @@
 		bias-pull-up = <20000>;
 	};
 
+	/* Analog-stick ADC mux select + divider power pads.
+	 *
+	 * These pads reset to their RF function (func1), so the AP GPIO data
+	 * register never reaches the pin and the driver's writes are lost.  That
+	 * leaves the 4:1 mux stuck on channel 0 and every ADC read returns the
+	 * same wiper (all four axes move together).  Android's pinctrl only
+	 * lists gpio_16 (RFFE1_SDA); the remaining joypad pads must be forced
+	 * to func4 here.
+	 *
+	 *   amux-a  = ap_gpio 36 = RFFE0_SCK      amux-b = ap_gpio 37 = RFFE0_SDA
+	 *   ctl1..4 = ap_gpio 19/21/22/24 = RFCTL0/RFCTL2/RFCTL3/RFCTL5
+	 *   amux-en = ap_gpio 15 = RFFE1_SCK      adc-power-en = gpio 16 = RFFE1_SDA
+	 * (EN/power-en happen to already be func4; listed for completeness.) */
+	joypad_pins_amux: joypad-pins-amux {
+		pins = "UMS512_RFFE0_SCK", "UMS512_RFFE0_SDA",
+		       "UMS512_RFFE1_SCK", "UMS512_RFFE1_SDA",
+		       "UMS512_RFCTL0", "UMS512_RFCTL2",
+		       "UMS512_RFCTL3", "UMS512_RFCTL5";
+		function = "func4";
+	};
+
 	volup_pin_func: volup-pin-func {
 		pins = "UMS512_RFCTL11";
 		function = "func4";
@@ -775,6 +796,21 @@
 		io-channel-names = "amux_adc";
 
 		amux-count = <4>;
+		/* Physical mux order measured on this unit: ch0 = left X,
+		 * ch2 = left Y, ch1 = right X, ch3 = right Y.  The driver's
+		 * fixed report order is X, Y, RX, RY, so this maps each report
+		 * to the right wiper.  Verified with force_ch at rest and with
+		 * per-direction evtest captures. */
+		amux-channel-mapping = <3 2 1 0>;
+
+		/* The vendor singleadcjoy maths is value = max - adc*scale,
+		 * i.e. the opposite sign of our adc*scale - cal.  Invert all
+		 * four axes so evdev matches stock Android (up/left negative). */
+		invert-absx;
+		invert-absy;
+		invert-absrx;
+		invert-absry;
+
 		/* The vendor driver uses the raw GPIO API: sel_a/sel_b are driven
 		 * to the table's raw levels, EN is driven raw LOW, and the power
 		 * lines raw HIGH. Match that with the logical API: ACTIVE_HIGH for
@@ -826,7 +862,7 @@
 		 * buttons and ADC axes from ONE input device, so SDL and the emulators
 		 * see a single full gamepad instead of two half pads. */
 		pinctrl-names = "default";
-		pinctrl-0 = <&joypad_pins_func &joypad_pins_misc>;
+		pinctrl-0 = <&joypad_pins_func &joypad_pins_misc &joypad_pins_amux>;
 
 
 				btn-dpad-up {

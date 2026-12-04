@@ -1,0 +1,79 @@
+# progress-2026-12-04 — RG405V ArchR stick/Wi-Fi/pad-tester snapshot
+
+Companion to `../HANDOFF-ARCH-2026-12-04.md`. Everything here is the state
+right before flashing GammaOS Next for the rooted-Android stick capture.
+
+| file | what |
+|---|---|
+| `ums512-rg405v-touch.dts` | **live DTS**: `joypad-pins-amux` func4 group, `amux-channel-mapping = <3 2 1 0>`, all four `invert-abs*`, panel/buttons unchanged |
+| `ums512-rg405v-touch-final.dtb` | built from that DTS; this is the DTB installed on p2 `/dtb/base618/ums512-rg405v-touch.dtb` |
+| `ums512-rg405v-touch-muxfix-invert.dtb` | **intermediate** build (`<0 2 1 3>` + inversions + func4 pinctrl); kept only for comparison |
+| `rocknix-singleadc-joypad.c` | live driver: vendor ADC `scale=1`, `ctl_map` experiment, `xtalk` 4×4 correction, `MODULE_IMPORT_NS("PWM")` |
+| `rocknix-singleadc-joypad.ko` | built aarch64 module; vermagic `7.2.9-edge-sprd-ums512 SMP preempt mod_unload aarch64` |
+| `rocknix-joypad.modprobe.conf` | installed as `/etc/modprobe.d/rocknix-joypad.conf` (persists `settle_us=3000 xtalk=1 recal_disable=1`) |
+| `wifictl` | Wi-Fi backend; signal changed from **dBm to 0..100**, plus `probe`, `reconnect`, `saved-key` |
+| `padtest.c` | SDL2 visual gamepad tester (buttons, both sticks, all axes, hat, missing list, Start+Select hold-to-exit) |
+| `padtest` | built aarch64 binary |
+| `Controller Tester.sh` | ArchR port script (launcher Ports entry) |
+| `gamelist.xml` | ports list entry for “Controller Tester” |
+
+## Deployment paths on the card
+
+```
+p2 /dtb/base618/ums512-rg405v-touch.dtb
+p3 /usr/lib/modules/7.2.9-edge-sprd-ums512/extra/rocknix-singleadc-joypad.ko
+p3 /etc/modprobe.d/rocknix-joypad.conf
+p3 /usr/bin/rg405v-padtest
+p3 /storage/roms/ports/Controller Tester.sh
+p3 /storage/roms/ports/gamelist.xml
+```
+
+## Build commands
+
+DTB:
+
+```
+cd rg405v-kernel/linux-mainline-sprd
+gcc -E -nostdinc -undef -x assembler-with-cpp \
+  -I arch/arm64/boot/dts -I arch/arm64/boot/dts/sprd -I include \
+  arch/arm64/boot/dts/sprd/ums512-rg405v-touch.dts > /tmp/t.i.dts
+scripts/dtc/dtc -I dts -O dtb -o ums512-rg405v-touch-final.dtb /tmp/t.i.dts
+```
+
+Module (note `DEVICE=H700`; an empty `DEVICE` builds only the other driver):
+
+```
+cd rg405v-kernel/linux-mainline-sprd
+make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- \
+  M=../artifacts/rocknix-joypad DEVICE=H700 modules
+```
+
+Tester (host SDL2 headers, device libs copied to `/tmp/rg405v-sysroot/usr/lib`):
+
+```
+aarch64-linux-gnu-gcc -O2 -Wall -Wextra -D_GNU_SOURCE \
+  -I/usr/include/SDL2 padtest.c \
+  -L/tmp/rg405v-sysroot/usr/lib -lSDL2 -lSDL2_ttf \
+  -Wl,--allow-shlib-undefined -lm -o padtest
+```
+
+## Live parameters at handoff
+
+```
+xtalk=Y  recal_disable=Y  settle_us=3000  addr_map=-1  force_ch=-1  ctl_map=-1
+in_voltage2_scale=1
+```
+
+DTS mapping/inversions and the driver `scale=1` are persistent. `xtalk`,
+`recal_disable`, `settle_us` are persisted in the modprobe file. A reboot
+reloads them.
+
+## What is still open
+
+- Residual cross-talk at the extremes; right-down weak; max-hold flicker
+  (improved by `recal_disable=1`).
+- `xtalk_c` is approximate; re-derive from GammaOS/Android clean captures.
+- The Oct 26 kernel still has the old PWM driver; `clk_ignore_unused` is on the
+  cmdline. The Dec 1 tree has the fixed `sprd_pwm_get_state`.
+- SSH from the laptop to `192.168.31.129` is blocked today (AP isolation);
+  USB serial `/dev/ttyACM0` is the control path.
