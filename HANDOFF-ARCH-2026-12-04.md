@@ -1,7 +1,9 @@
 # HANDOFF — 2026-12-04 · RG405V (ArchR): sticks finally isolated, Wi-Fi UI fixed, pad tester shipped
 
 Read with: `HANDOFF-ARCH-2026-12-03.md` (previous state), `STICK-AND-DTS-REVIEW.md`
-(the review brief), `29-phase1-backup-and-r36s-port.md` (§8–§11 live logs).
+(the review brief), `29-phase1-backup-and-r36s-port.md` (§8–§11 live logs),
+**`KERNEL-COMPARE-GAMEPAD-2026-12-04.md`** (GarlicOS 5.4 vs 7.2 driver/axis/
+calibration comparison — read before changing the stick code again).
 This file is the state **before** flashing GammaOS Next for a rooted-Android
 stick capture. Everything needed to resume is in `progress-2026-12-04/`.
 
@@ -296,6 +298,14 @@ The tester was the tool used to discover the mapping/sign/cross-talk. Keep it.
 - GammaOS issues #154/#185: these units have out-of-spec sticks; stock hides it
   with increased scaling and heavy cardinal snapping; a custom CSV
   (`retrogamepad2xbox`) is used on Android.
+- **Comparison report:** `KERNEL-COMPARE-GAMEPAD-2026-12-04.md`. Key results:
+  the sc2730 ADC conversion/ratios/nvmem calibration are **identical** to
+  vendor 5.4; GarlicOS exposes **ABS X,Y,Z,RZ** (ours X,Y,RX,RY), polls from a
+  **delayed work** with a **10–20 µs** settle (ours input-polldev, 3 ms), and
+  `singleadcjoy.ko` exposes **`adc_cal`, `adc_lx/ly/rx/ry`, `amux_debug` and
+  `remapkey_*`** (userspace calibration + touch/zone snapping). Stock
+  Android/GammaOS hides the hardware cross-talk in that userspace layer; the
+  7.2 evdev path has no equivalent.
 
 ---
 
@@ -454,6 +464,16 @@ Root shell (`su`), then:
    ```
    getevent -lt /dev/input/eventX > /sdcard/axis_capture.txt
    ```
+   **Vendor calibration/sysfs (the key new finding):**
+   ```
+   find /sys -name 'adc_cal' -o -name 'adc_lx' -o -name 'amux_debug' \
+             -o -name 'remapkey_*'
+   cat .../adc_cal
+   cat .../adc_lx .../adc_ly .../adc_rx .../adc_ry
+   for f in .../remapkey_*; do echo "$f = $(cat $f)"; done
+   ```
+   Expect ABS **X,Y,Z,RZ** (not RX/RY). Full command block in
+   `KERNEL-COMPARE-GAMEPAD-2026-12-04.md` §9.
    Hold each physical direction (left/right/up/down for both sticks) for 3 s,
    pause 3 s. Label by time or press a button between moves. This gives the
    **raw ABS codes and ranges in both directions**, including the weak

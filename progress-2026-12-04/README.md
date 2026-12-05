@@ -17,6 +17,7 @@ right before flashing GammaOS Next for the rooted-Android stick capture.
 | `padtest` | built aarch64 binary |
 | `Controller Tester.sh` | ArchR port script (launcher Ports entry) |
 | `gamelist.xml` | ports list entry for “Controller Tester” |
+| `KERNEL-COMPARE-GAMEPAD-2026-12-04.md` | full GarlicOS 5.4 vs 7.2 gamepad/ADC/axis/calibration comparison + rooted-Android capture checklist |
 
 ## Deployment paths on the card
 
