@@ -55,7 +55,8 @@ stick capture. Everything needed to resume is in `progress-2026-12-04/`.
 | USB gadget | `0525:a4a7` CDC ACM, console on `ttyGS0` |
 | buttons | all 16 + Home/Back work |
 | sticks | primary axes correct after mapping; residual cross-talk/extreme artifacts; see §4 |
-| pad tester | `/usr/bin/rg405v-padtest` + `/storage/roms/ports/Controller Tester.sh` |
+| pad tester | `/usr/bin/rg405v-padtest` + Tools/Ports **Controller Tester** |
+| stick logger | `/usr/bin/rg405v-padlog` + Tools **Stick Logger**; logs in `/storage/roms/ports/controller-logs/` |
 | module | **Z/RZ candidate** `rocknix-singleadc-joypad-zrz.ko` (right stick ABS_Z/ABS_RZ); stable RX/RY backup `.bak-rxry-stable` |
 | modprobe | `/etc/modprobe.d/rocknix-joypad.conf` = `options rocknix_singleadc_joypad settle_us=20 xtalk=1 recal_disable=1` (candidate; `.bak-3000` has the previous 3000) |
 | cmdline | `extlinux.conf` base618 append includes `clk_ignore_unused` (PWM race workaround) |
@@ -284,8 +285,9 @@ aarch64-linux-gnu-gcc -O2 -Wall -Wextra -D_GNU_SOURCE \
   -Wl,--allow-shlib-undefined -lm -o padtest
 ```
 
-Launch from the launcher: **Ports → Controller Tester** (the launcher was
-restarted after the port was added). Manual launch over serial:
+Launch from the launcher: **Tools → Controller Tester** (also still in
+**Ports → Controller Tester**; the launcher was restarted after the entries
+were added). Manual launch over serial:
 
 ```
 systemd-run --unit=padtest --collect /tmp/run-padtest.sh
@@ -297,6 +299,43 @@ where `/tmp/run-padtest.sh` sets `XDG_RUNTIME_DIR=/var/run/0-runtime-dir`,
 and execs `/usr/bin/rg405v-padtest`.
 
 The tester was the tool used to discover the mapping/sign/cross-talk. Keep it.
+
+### 2.9 Stick Logger app (2026-12-05)
+
+A **separate clone** of the tester, so the tester is never modified:
+`padtest_logger.c` → `/usr/bin/rg405v-padlog`, Tools entry **Stick Logger**
+(`/storage/.config/modules/Stick Logger.sh`). It is a guided 8-direction
+recorder for deriving the remaining cross-talk/non-linearity.
+
+Usage:
+
+1. **Hold Y 5 s** to enter logger mode (progress bar); hold **Y 5 s** again to
+   stop at any time.
+2. Center both sticks for a 1.5 s baseline.
+3. It asks for `LEFT_UP`, `LEFT_DOWN`, `LEFT_LEFT`, `LEFT_RIGHT`,
+   `RIGHT_UP`, `RIGHT_DOWN`, `RIGHT_LEFT`, `RIGHT_RIGHT`; center, then hold
+   the requested direction. Each gesture logs 3 s at ~50 Hz and advances.
+4. **A** marks a non-responsive direction failed/skipped (also works while
+   waiting, so the logger cannot get stuck); **B** aborts the routine.
+5. Done screen shows the CSV + summary paths; **A** returns to the tester.
+
+Logs (`/storage/roms/ports/controller-logs/`):
+
+```
+sticklog-YYYYMMDD-HHMMSS.csv
+sticklog-YYYYMMDD-HHMMSS-summary.txt
+```
+
+CSV: `time_ms,phase,gesture,sample,a0,a1,a2,a3,hat,btn_mask` — raw axes
+(`a0/a1` left, `a2/a3` right), hat and a 64-bit button bitmask; `phase` is
+`baseline`/`capture`, `gesture` is `CENTER`/`LEFT_UP`/.... The summary gives
+per-gesture min/max/mean/range for all four axes and **cross-talk** of every
+other axis as a percentage of the requested-axis range, plus failed and
+released-early flags. Pull the whole directory off the device for analysis.
+
+Build: `rg405v-kernel/artifacts/padtest/padtest_logger.c`;
+`./build-logger.sh` (same sysroot as the tester). The original
+`rg405v-padtest` and its binaries are untouched.
 
 ---
 
@@ -460,13 +499,17 @@ The card currently boots the **Z/RZ + 20 µs** candidate. On first boot:
 
 1. `cat /proc/bus/input/devices` — `RG405V Joypad` should show `ABS=27`
    (X,Y,Z,RZ), not `1b` (X,Y,RX,RY).
-2. Launch **Ports → Controller Tester**; check the right pointer still follows
+2. Launch **Tools → Controller Tester**; check the right pointer still follows
    the right stick and the launcher menu still works.
-3. If the axes lockstep or the sticks feel worse:
+3. Launch **Tools → Stick Logger**, hold Y 5 s, run the 8-direction routine
+   (A skips a dead direction, B aborts, Y hold 5 s stops). Copy
+   `/storage/roms/ports/controller-logs/` off the device: this is the current
+   7.2 cross-talk baseline to compare with the vendor Android capture.
+4. If the axes lockstep or the sticks feel worse:
    `echo 3000 > /sys/module/rocknix_singleadc_joypad/parameters/settle_us`
    (isolates the settle). If Z/RZ itself is the problem, restore
    `...bak-rxry-stable` per `/storage/.config/modprobe.d/REVERT-joypad.txt`.
-4. Only then proceed to the Android capture below.
+5. Only then proceed to the Android capture below.
 
 Goal: stop guessing. Capture the vendor driver's raw per-channel values on
 Android, then derive the exact map/sign/calibration/cross-talk and optionally
@@ -598,7 +641,9 @@ References:
 > ArchR card boots; buttons/Wi-Fi/launcher/pad tester work. Sticks are
 > isolated and mapped correctly (`<3 2 1 0>`, all inverted, scale=1, xtalk=1,
 > recal off). Card currently carries the **Z/RZ + 20 µs candidate**
-> (boot test pending) with the stable RX/RY module backed up. Cross-talk/
+> (boot test pending) with the stable RX/RY module backed up. **Stick Logger**
+> (Tools → Stick Logger, Y-hold 5 s, 8 directions, CSV + cross-talk summary)
+> is installed for the current-driver baseline. Cross-talk/
 > nonlinearity remains at the extremes and right-down is weak. Next: boot-test
 > the candidate (§6.0), then root GammaOS Next and capture the vendor
 > `adc_cal`/`adc_lx..`/`amux_debug`/`remapkey_*` values + `getevent` per

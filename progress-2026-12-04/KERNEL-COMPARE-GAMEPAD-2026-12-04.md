@@ -297,6 +297,15 @@ What to derive from it:
   difference is purely userspace scaling/snapping.
 - Confirm the stock report codes (Z/RZ) and poll behavior.
 
+Before/while the ArchR card is still booted, collect the **current 7.2
+baseline** with **Tools → Stick Logger** (`/usr/bin/rg405v-padlog`): hold Y
+5 s, center for the baseline, then hold each of the 8 directions for 3 s (A
+skips a dead direction, B aborts, Y hold 5 s stops). It writes a raw CSV
+(`time_ms,phase,gesture,sample,a0..a3,hat,btn_mask`) and a per-gesture
+min/max/mean/range + cross-talk summary under
+`/storage/roms/ports/controller-logs/`. That is the before/after pair for the
+vendor Android capture below.
+
 Then, on ArchR:
 
 1. The **Z/RZ** parity candidate is already deployed on the card (2026-12-05,
@@ -310,8 +319,8 @@ Then, on ArchR:
    if games need touch emulation).
 4. The **20 µs** settle is deployed with the candidate; if it causes axis
    lockstep, set `echo 3000 > .../parameters/settle_us` live and persist that.
-5. Keep the pad tester and `xtalk=1`/`recal_disable=1` until the new
-   calibration replaces them.
+5. Keep the pad tester, Stick Logger and `xtalk=1`/`recal_disable=1` until the
+   new calibration replaces them.
 
 ---
 

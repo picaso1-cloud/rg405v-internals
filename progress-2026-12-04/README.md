@@ -15,13 +15,17 @@ right before flashing GammaOS Next for the rooted-Android stick capture.
 | `wifictl` | Wi-Fi backend; signal changed from **dBm to 0..100**, plus `probe`, `reconnect`, `saved-key` |
 | `padtest.c` | SDL2 visual gamepad tester (buttons, both sticks, all axes, hat, missing list, Start+Select hold-to-exit) |
 | `padtest` | built aarch64 binary |
+| `padtest_logger.c` | clone of the tester with the guided 8-direction stick logger / cross-talk recorder |
+| `rg405v-padlog` | built aarch64 **Stick Logger** binary |
+| `build-logger.sh` | reproducible cross-build command for the logger |
 | `Controller Tester.sh` | ArchR port script (launcher Ports entry) |
 | `gamelist.xml` | ports list entry for “Controller Tester” |
 | `KERNEL-COMPARE-GAMEPAD-2026-12-04.md` | full GarlicOS 5.4 vs 7.2 gamepad/ADC/axis/calibration comparison + rooted-Android capture checklist |
 | `HANDOFF-ARCH-2026-12-04.md` | copy of the main handoff (same file as `../HANDOFF-ARCH-2026-12-04.md`) |
 | `tools/Controller Tester.sh` | ArchR **Tools** entry (installed in `/storage/.config/modules`) |
-| `tools/gamelist.xml` | Tools gamelist with the Controller Tester entry |
-| `tools/README.md` | how the Tools entry works / install path |
+| `tools/Stick Logger.sh` | ArchR **Tools** entry for the logger clone |
+| `tools/gamelist.xml` | Tools gamelist with both the Controller Tester and Stick Logger entries |
+| `tools/README.md` | how the Tools entries work, logger usage + CSV/summary format |
 
 ## Deployment paths on the card
 
@@ -32,6 +36,11 @@ p3 /etc/modprobe.d/rocknix-joypad.conf
 p3 /usr/bin/rg405v-padtest
 p3 /storage/roms/ports/Controller Tester.sh
 p3 /storage/roms/ports/gamelist.xml
+p3 /usr/bin/rg405v-padlog
+p3 /storage/.config/modules/Controller Tester.sh
+p3 /storage/.config/modules/Stick Logger.sh
+p3 /storage/.config/modules/gamelist.xml
+p3 /storage/roms/ports/controller-logs/          (CSV + summary + README)
 ```
 
 ## Optional candidate: stock Z/RZ report codes (+ 20 µs settle)
@@ -114,10 +123,46 @@ aarch64-linux-gnu-gcc -O2 -Wall -Wextra -D_GNU_SOURCE \
   -Wl,--allow-shlib-undefined -lm -o padtest
 ```
 
+Stick Logger (same sysroot; or just run `./build-logger.sh`):
+
+```
+aarch64-linux-gnu-gcc -O2 -Wall -Wextra -D_GNU_SOURCE \
+  -I/usr/include/SDL2 padtest_logger.c \
+  -L/tmp/rg405v-sysroot/usr/lib -lSDL2 -lSDL2_ttf \
+  -Wl,--allow-shlib-undefined -lm -o rg405v-padlog
+```
+
+## Stick Logger usage (2026-12-05)
+
+Launch **Tools → Stick Logger** (or run `/usr/bin/rg405v-padlog` in the sway
+session), then:
+
+1. Hold **Y 5 s** to start (progress bar).
+2. Center both sticks for the 1.5 s baseline.
+3. For each of 8 directions (`LEFT_UP`, `LEFT_DOWN`, `LEFT_LEFT`,
+   `LEFT_RIGHT`, `RIGHT_UP`, `RIGHT_DOWN`, `RIGHT_LEFT`, `RIGHT_RIGHT`):
+   center, then hold the requested direction; it logs 3 s and advances.
+4. **A** = mark a dead direction failed/skip, **B** = abort,
+   **Y hold 5 s** = stop at any time.
+5. The done screen shows the log paths; **A** returns to the tester.
+
+Output:
+
+```
+/storage/roms/ports/controller-logs/sticklog-YYYYMMDD-HHMMSS.csv
+/storage/roms/ports/controller-logs/sticklog-YYYYMMDD-HHMMSS-summary.txt
+```
+
+CSV columns: `time_ms,phase,gesture,sample,a0,a1,a2,a3,hat,btn_mask`
+(raw axes; `a0/a1` left, `a2/a3` right; 64-bit button bitmask). The summary
+gives per-gesture min/max/mean/range for all four axes plus cross-talk of the
+other axes as a percentage of the requested-axis range. Copy the whole
+`controller-logs/` directory off the device for analysis.
+
 ## Live parameters at handoff
 
 ```
-xtalk=Y  recal_disable=Y  settle_us=3000  addr_map=-1  force_ch=-1  ctl_map=-1
+xtalk=Y  recal_disable=Y  settle_us=20  addr_map=-1  force_ch=-1  ctl_map=-1
 in_voltage2_scale=1
 ```
 

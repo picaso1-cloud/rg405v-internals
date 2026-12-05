@@ -385,4 +385,16 @@ and keyboard to modify settings.</desc>
         <players>1</players>
         <image>./images/calibrate-gamepad.svg</image>
     </game>
+    <game>
+        <path>./Stick Logger.sh</path>
+        <name>Stick Logger</name>
+        <desc>Guided stick logger: hold Y 5s to start, then hold each requested direction for 3s. Logs all 4 raw axes at ~50 Hz plus a centered baseline and a per-direction cross-talk summary. A skips a non-responsive direction, B aborts, hold Y 5s to stop. Logs: /storage/roms/ports/controller-logs/</desc>
+        <developer>ArchR</developer>
+        <publisher>ArchR</publisher>
+        <rating>5.0</rating>
+        <releasedate>2026</releasedate>
+        <genre>Tool</genre>
+        <players>1</players>
+        <image>./images/calibrate-gamepad.svg</image>
+    </game>
 </gameList>
