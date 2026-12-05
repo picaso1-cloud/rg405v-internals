@@ -30,6 +30,33 @@ p3 /storage/roms/ports/Controller Tester.sh
 p3 /storage/roms/ports/gamelist.xml
 ```
 
+## Optional candidate: stock Z/RZ report codes (+ 20 µs settle)
+
+The stable module exposes the right stick as **ABS_RX/ABS_RY** (Linux
+convention). GarlicOS/stock exposes **ABS_Z/ABS_RZ**. These files are the
+parity candidate, built but **not yet validated on hardware**:
+
+- `rocknix-singleadc-joypad-zrz.ko` + `rocknix-singleadc-joypad-zrz.c`
+- `rocknix-joypad.modprobe-zrz.conf` (`settle_us=20 xtalk=1 recal_disable=1`)
+
+Install on the card (card in the laptop reader, p3 mounted):
+
+```
+cp rocknix-singleadc-joypad-zrz.ko \
+  /mnt/p3/usr/lib/modules/7.2.9-edge-sprd-ums512/extra/rocknix-singleadc-joypad.ko
+cp rocknix-joypad.modprobe-zrz.conf /mnt/p3/etc/modprobe.d/rocknix-joypad.conf
+sync
+```
+
+Expected: `/proc/bus/input/devices` shows `ABS=27` (X,Y,Z,RZ) instead of
+`1b` (X,Y,RX,RY). The SDL mapping `rightx:a2,righty:a3` still works because
+SDL indexes present axes 0..3. The DTS mapping `<3 2 1 0>` and `invert-abs*`
+stay unchanged.
+
+Revert: copy the stable `rocknix-singleadc-joypad.ko` and
+`rocknix-joypad.modprobe.conf` back. If the 20 µs settle causes axis
+lockstep, edit the conf back to `settle_us=3000` (no module rebuild needed).
+
 ## Build commands
 
 DTB:
