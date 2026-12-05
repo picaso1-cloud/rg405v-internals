@@ -26,6 +26,7 @@ right before flashing GammaOS Next for the rooted-Android stick capture.
 | `tools/Stick Logger.sh` | ArchR **Tools** entry for the logger clone |
 | `tools/gamelist.xml` | Tools gamelist with both the Controller Tester and Stick Logger entries |
 | `tools/README.md` | how the Tools entries work, logger usage + CSV/summary format |
+| `logs/` | first Stick Logger captures (2026-12-05, `xtalk=1`) + `ANALYSIS-2026-12-05.md` |
 
 ## Deployment paths on the card
 

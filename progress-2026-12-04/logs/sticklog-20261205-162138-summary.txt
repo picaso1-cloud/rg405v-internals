@@ -1,0 +1,32 @@
+RG405V stick logger summary
+date=20261205-162138
+device=RG405V Joypad
+log=/storage/roms/ports/controller-logs/sticklog-20261205-162138.csv
+status=ABORTED
+
+Raw joystick axes: a0/a1 = left X/Y, a2/a3 = right X/Y.
+Values are raw SDL joystick values (-32768..32767).
+
+BASELINE (centered, 72 samples)
+  a0 min=-1 max=-1 mean=-1.0 range=0
+  a1 min=-13872 max=509 mean=-1812.5 range=14381
+  a2 min=-1 max=-1 mean=-1.0 range=0
+  a3 min=-4297 max=-437 mean=-527.6 range=3860
+
+LEFT_UP: 118 samples (released early)
+  a0 min=-1 max=-1 mean=-1.0 range=0
+  a1 min=-17695 max=-1 mean=-5531.2 range=17694
+  a2 min=-1 max=-1 mean=-1.0 range=0
+  a3 min=-1147 max=-474 mean=-501.3 range=673
+  requested a1 range=17694
+  cross-talk a0: range=0 (0.0% of requested a1)
+  cross-talk a2: range=0 (0.0% of requested a1)
+  cross-talk a3: range=673 (3.8% of requested a1)
+
+LEFT_DOWN: FAILED (no samples)
+LEFT_LEFT: FAILED (no samples)
+LEFT_RIGHT: FAILED (no samples)
+RIGHT_UP: FAILED (no samples)
+RIGHT_DOWN: FAILED (no samples)
+RIGHT_LEFT: FAILED (no samples)
+RIGHT_RIGHT: FAILED (no samples)
