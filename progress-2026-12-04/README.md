@@ -57,6 +57,21 @@ Revert: copy the stable `rocknix-singleadc-joypad.ko` and
 `rocknix-joypad.modprobe.conf` back. If the 20 µs settle causes axis
 lockstep, edit the conf back to `settle_us=3000` (no module rebuild needed).
 
+## Card state 2026-12-05
+
+The card currently boots the **Z/RZ candidate** (`rocknix-singleadc-joypad-zrz.ko`)
+with `rocknix-joypad.modprobe-zrz.conf` (`settle_us=20 xtalk=1 recal_disable=1`).
+Backups on p3:
+
+- `.../extra/rocknix-singleadc-joypad.ko.bak-rxry-stable` (previous stable RX/RY module)
+- `.../extra/rocknix-singleadc-joypad.ko.bak-scale` (scale-only build)
+- `.../extra/rocknix-singleadc-joypad.ko.bak-20261204` (original)
+- `/storage/.config/modprobe.d/rocknix-joypad.conf.bak-3000` (previous conf)
+- `/storage/.config/modprobe.d/REVERT-joypad.txt` (steps on the card)
+
+The final DTB on p2 is unchanged (`<3 2 1 0>` + invert + func4 pinctrl).
+Boot test pending; if it fails, revert per `REVERT-joypad.txt`.
+
 ## Build commands
 
 DTB:
