@@ -311,16 +311,30 @@ Then, on ArchR:
 1. The **Z/RZ** parity candidate is already deployed on the card (2026-12-05,
    boot test pending); validate it, or revert to the backed-up RX/RY module
    per `REVERT-joypad.txt`.
-2. Replace the approximate `xtalk_c` with a matrix derived from clean
-   per-axis Android captures (or per-direction gains/offsets if the matrix is
-   too nonlinear).
-3. Implement a small **userspace calibration/snapping layer** or add
-   `adc_cal`/`snap` options to the driver (port the `remapkey`/zone logic only
-   if games need touch emulation).
+2. **Do not** replace `xtalk_c` with another matrix. The 2026-12-05 vendor
+   capture (GammaOS Next v1.1 Lite) shows **clean axes**: all four reach
+   ±1800, the other axes stay at 0, right-down is full, and `remapkey_*` is
+   all zero. Remove `xtalk` and fix the mainline **read/mux/scale** path to
+   match the vendor `singleadcjoy`; the matrix was compensating for the read.
+3. Do **not** add a userspace calibration/snapping layer for these axes; the
+   vendor raw axes are already clean. Only port touch/zone snapping if a
+   game needs it.
 4. The **20 µs** settle is deployed with the candidate; if it causes axis
    lockstep, set `echo 3000 > .../parameters/settle_us` live and persist that.
-5. Keep the pad tester, Stick Logger and `xtalk=1`/`recal_disable=1` until the
-   new calibration replaces them.
+5. Keep the pad tester and Stick Logger; remove `xtalk=1` after the read fix
+   and rerun the logger to confirm.
+
+### 9.1 Result — vendor capture is clean (2026-12-05)
+
+GammaOS Next v1.1 Lite was flashed to eMMC and captured with `getevent` +
+`adc_lx/ly/rx/ry`. Vendor axes: all ±1800, non-requested axes 0;
+`RIGHT_DOWN` full (`adc_ry` −1800..0) with only a small `rx` transient;
+vendor left signs match Android `ABS_X/Y`, vendor `adc_rx/ry` are opposite
+`ABS_Z/RZ` (gammapad flips right); `adc_cal = [164,-28,230,-2]`, scale 2;
+`remapkey_*` all zero. The hardware/vendor driver is clean; the ArchR
+`xtalk=1` matrix is a mainline read-path workaround. Full data:
+`GAMMAOS-STICK-CAPTURE-2026-12-05.md` and
+`progress-2026-12-04/logs/gammaos-2026-12-05/`.
 
 ---
 
@@ -332,9 +346,10 @@ Then, on ArchR:
 > inversion. The stock device exposes ABS X/Y/**Z/RZ** (ours previously RX/RY;
 > the Z/RZ + 20 µs candidate is now on the card, boot test pending) and polls
 > from a delayed work with a 10–20 µs settle. The stock/vendor driver also has
-> `adc_cal`, `adc_lx/ly/rx/ry`, `amux_debug` and `remapkey_*` sysfs; stock
-> Android/GammaOS uses these plus custom scaling/cardinal snapping in
-> userspace to hide the hardware cross-talk. The 7.2 evdev path has no such
-> layer, so the raw cross-talk is what we see. Capture the Android sysfs
-> calibration/remap values and per-axis `getevent` raw data, then rebuild the
-> calibration/snapping in the 7.2 driver or a userspace daemon.
+> `adc_cal`, `adc_lx/ly/rx/ry`, `amux_debug` and `remapkey_*` sysfs. The
+> 2026-12-05 GammaOS Next v1.1 Lite capture shows the **raw vendor axes are
+> clean** (all ±1800, other axes 0, right-down full) and `remapkey_*` is all
+> zero; GammaOS does not need a userspace calibration for these sticks. The
+> 7.2 mainline `xtalk=1` matrix was therefore masking a **mainline read/mux/
+> scale** problem. Vendor capture is done; next fix the mainline read path to
+> match `singleadcjoy`, remove `xtalk`, and rerun Stick Logger.

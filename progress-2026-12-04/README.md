@@ -1,8 +1,11 @@
 # progress-2026-12-04 — RG405V ArchR stick/Wi-Fi/pad-tester snapshot
 
 Companion to `../HANDOFF-ARCH-2026-12-04.md` and
-`../KERNEL-COMPARE-GAMEPAD-2026-12-04.md`. Everything here is the state
-right before flashing GammaOS Next for the rooted-Android stick capture.
+`../KERNEL-COMPARE-GAMEPAD-2026-12-04.md`. This is the ArchR card state.
+**2026-12-05:** the eMMC was flashed to **GammaOS Next v1.1 Lite** and the
+vendor stick capture was taken; it is archived under
+`logs/gammaos-2026-12-05/` and summarised in
+`GAMMAOS-STICK-CAPTURE-2026-12-05.md`.
 
 | file | what |
 |---|---|
@@ -27,6 +30,8 @@ right before flashing GammaOS Next for the rooted-Android stick capture.
 | `tools/gamelist.xml` | Tools gamelist with both the Controller Tester and Stick Logger entries |
 | `tools/README.md` | how the Tools entries work, logger usage + CSV/summary format |
 | `logs/` | first Stick Logger captures (2026-12-05, `xtalk=1`) + `ANALYSIS-2026-12-05.md` |
+| `GAMMAOS-STICK-CAPTURE-2026-12-05.md` | GammaOS Next v1.1 Lite vendor stick capture: clean axes, right-down full, `remapkey_*`=0 |
+| `logs/gammaos-2026-12-05/` | GammaOS `getevent` event7, vendor `adc_*`, static sysfs dump |
 
 ## Deployment paths on the card
 
@@ -171,16 +176,35 @@ DTS mapping/inversions and the driver `scale=1` are persistent. `xtalk`,
 `recal_disable`, `settle_us` are persisted in the modprobe file. A reboot
 reloads them.
 
+## GammaOS Next on eMMC (2026-12-05)
+
+- Bootloader was already unlocked; flashed **GammaOS Next v1.1 Lite** with the
+  tested `FlashPartitions.sh` + `EraseUserData.sh` (fastbootd). eMMC factory
+  Android was wiped; the verified SPD unbricker `.pac` restores stock V1.23.
+- **First-boot controller trap:** `gammapad` (disabled/oneshot) raced the input
+  device and the controller was dead after setup. A normal **reboot** fixed it;
+  then `event7` (virtual Xbox) and buttons/sticks worked. The `gammapad`
+  SELinux `unlabeled` warning is harmless (SELinux permissive).
+- **Vendor capture:** four axes all ±1800, other axes 0, **right-down full**,
+  `remapkey_*` all zero, `adc_cal = [164,-28,230,-2]`, scale 2. Vendor left
+  signs match Android `ABS_X/Y`; vendor right `adc_rx/ry` are opposite
+  `ABS_Z/RZ` (gammapad flips right).
+- **Conclusion:** the RG405V hardware/vendor driver is clean. The ArchR
+  mainline `xtalk=1` matrix was masking a **read/mux/scale** problem. Do not
+  rebuild a matrix or userspace calibration; fix the mainline read path to
+  match `singleadcjoy`, remove `xtalk`, and rerun Stick Logger.
+- The ArchR card remains unchanged and can boot ArchR when inserted.
+
 ## What is still open
 
-- Residual cross-talk at the extremes; right-down weak; max-hold flicker
-  (improved by `recal_disable=1`).
-- **Stick Logger 2026-12-05:** `xtalk=1` cleans up/left but introduces a1↔a3
-  anti-coupling on raw-clean down directions; `xtalk=0` shows direction-
-  dependent common-mode (up/left peg all axes). A single `xtalk_c` matrix
-  cannot fix both; needed: vendor per-axis/per-direction calibration. See
-  `logs/ANALYSIS-2026-12-05.md` and the three archived captures. Live `xtalk`
-  was restored to 1.
+- **Remaining problem is the ArchR mainline read path, not the hardware.**
+  GammaOS Next v1.1 Lite reads clean vendor axes (`adc_*` all ±1800, other
+  axes 0, right-down full, `remapkey_*`=0). Remove `xtalk` and match the
+  vendor `singleadcjoy` read/mux/scale; do not build another matrix or a
+  userspace calibration.
+- The earlier ArchR Stick Logger analysis still explains why `xtalk=1` looked
+  better in some directions: it was a direction-dependent inverse/gain
+  compromise. See `logs/ANALYSIS-2026-12-05.md`.
 - The Oct 26 kernel still has the old PWM driver; `clk_ignore_unused` is on the
   cmdline. The Dec 1 tree has the fixed `sprd_pwm_get_state`.
 - SSH from the laptop to `192.168.31.129` is blocked today (AP isolation);

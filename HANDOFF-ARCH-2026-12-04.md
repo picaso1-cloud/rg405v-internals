@@ -4,8 +4,11 @@ Read with: `HANDOFF-ARCH-2026-12-03.md` (previous state), `STICK-AND-DTS-REVIEW.
 (the review brief), `29-phase1-backup-and-r36s-port.md` (§8–§11 live logs),
 **`KERNEL-COMPARE-GAMEPAD-2026-12-04.md`** (GarlicOS 5.4 vs 7.2 driver/axis/
 calibration comparison — read before changing the stick code again).
-This file is the state **before** flashing GammaOS Next for a rooted-Android
-stick capture. Everything needed to resume is in `progress-2026-12-04/`.
+**2026-12-05 update:** the GammaOS Next flash and vendor stick capture are
+done — see `GAMMAOS-STICK-CAPTURE-2026-12-05.md`. The eMMC now runs GammaOS
+Next v1.1 Lite; the ArchR card is out of the device and unchanged. The rest of
+this file is the **ArchR card** state and remains valid when that card is
+inserted. Everything needed to resume is in `progress-2026-12-04/`.
 
 ---
 
@@ -35,13 +38,20 @@ stick capture. Everything needed to resume is in `progress-2026-12-04/`.
 - **Standalone SDL2 pad tester built and installed** (`rg405v-padtest`, port
   `Controller Tester.sh`), with a Start+Select hold-to-exit. The launcher was
   restarted so the Ports entry appears.
-- **Next:** flash GammaOS Next, root Android, capture the vendor driver's raw
-  stick values/logs, and derive the exact per-axis/per-direction calibration
-  and cross-talk matrix. Use §6 as the capture checklist.
+- **2026-12-05: GammaOS Next v1.1 Lite is flashed on eMMC; the vendor capture
+  is clean.** All four axes reach ±1800, right-down is full, other axes stay at
+  0, and `remapkey_*` is all zero. The ArchR `xtalk=1` matrix was masking a
+  **mainline read-path** problem, not hardware. See
+  `GAMMAOS-STICK-CAPTURE-2026-12-05.md` and §6.4.
 
 ---
 
 ## 1. Device state (2026-12-04, end of session)
+
+**2026-12-05:** the eMMC is now **GammaOS Next v1.1 Lite (Android 14)**; the
+ArchR card is out of the device and unchanged. The rows below describe the
+ArchR card (when inserted). The eMMC factory Android was wiped by the GammaOS
+flash; the verified SPD unbricker `.pac` restores stock V1.23 if needed.
 
 | layer | state |
 |---|---|
@@ -607,6 +617,10 @@ Root shell (`su`), then:
 
 ### 6.3 What to derive from the capture
 
+> **2026-12-05 — done, see §6.4.** The vendor axes are clean; this list is the
+> pre-capture plan and is superseded. Do **not** build a matrix or userspace
+> calibration from the ArchR data; fix the mainline read path instead.
+
 - Exact physical channel map (should confirm left X=c3, left Y=c2, right X=c1,
   right Y=c0).
 - Per-axis, **per-direction** raw min/center/max (the right-down weakness is
@@ -617,8 +631,32 @@ Root shell (`su`), then:
   simple `snap` option into the driver, not just a matrix.
 - The correct deadzone/tuning to reach full scale without amplifying the ghost.
 
-Then return to the ArchR card, update the DTS/driver/`xtalk_c`, rebuild
-the DTB/module, and validate in the pad tester + a game.
+### 6.4 RESULT — vendor capture is clean (2026-12-05)
+
+GammaOS Next v1.1 Lite was flashed to eMMC (bootloader already unlocked) and
+the vendor sticks were captured with `getevent` + `adc_lx/ly/rx/ry`.
+
+- All four axes reach **±1800**; the non-requested axes stay at **0**.
+- **`RIGHT_DOWN` is full** (`adc_ry` −1800..0); only a small `rx` transient
+  (−326..0, mean −45) appears. The ArchR “right-down weak” was not hardware.
+- Vendor left signs match Android `ABS_X/Y`; vendor `adc_rx/ry` are **opposite**
+  Android `ABS_Z/RZ` because `gammapad` flips the right stick (convention, not
+  a fault).
+- `remapkey_*` is **all zero**; `adc_cal` = `[164, -28, 230, -2]`, scale 2.
+  This GammaOS build uses the raw vendor driver, not the old touch/zone
+  calibration.
+- **First-boot trap:** after a fresh flash the controller can be dead because
+  `gammapad` (disabled/oneshot) races the input device. Complete Android setup,
+  then **reboot once**; `event7`/`event8` and the controller come up. The
+  `gammapad` SELinux `unlabeled` warning is harmless (SELinux is permissive).
+
+Full data/logs: `GAMMAOS-STICK-CAPTURE-2026-12-05.md` and
+`progress-2026-12-04/logs/gammaos-2026-12-05/`.
+
+**Corrected next step:** do **not** rebuild `xtalk_c` or a userspace
+calibration. Fix the ArchR mainline `singleadcjoy` **read/mux/scale** path to
+match the vendor driver (remove `xtalk`), then rerun Stick Logger. The hardware
+is clean; the matrix was compensating for the mainline read.
 
 ---
 
@@ -655,14 +693,10 @@ References:
 
 ## 8. One-line state for the next session
 
-> ArchR card boots; buttons/Wi-Fi/launcher/pad tester work. Sticks are
-> isolated and mapped correctly (`<3 2 1 0>`, all inverted, scale=1, xtalk=1,
-> recal off). Card currently carries the **Z/RZ + 20 µs candidate**
-> (boot test pending) with the stable RX/RY module backed up. **Stick Logger**
-> (Tools → Stick Logger, Y-hold 5 s, 8 directions, CSV + cross-talk summary)
-> is installed for the current-driver baseline. Cross-talk/
-> nonlinearity remains at the extremes and right-down is weak. Next: boot-test
-> the candidate (§6.0), then root GammaOS Next and capture the vendor
-> `adc_cal`/`adc_lx..`/`amux_debug`/`remapkey_*` values + `getevent` per
-> direction, then rebuild `xtalk_c`/deadzone/tuning (and snap if stock does)
-> from clean data.
+> eMMC now runs **GammaOS Next v1.1 Lite (Android 14)**; the vendor capture is
+> **clean**: all axes ±1800, right-down full, other axes 0, `remapkey_*` all
+> zero. The ArchR card is out/unchanged and still carries the **Z/RZ + 20 µs
+> candidate** and **Stick Logger**. The remaining work is on the **ArchR
+> mainline driver**: the `xtalk=1` matrix masked a read-path problem; remove it
+> and match the vendor `singleadcjoy` read/mux/scale. Full result:
+> `GAMMAOS-STICK-CAPTURE-2026-12-05.md` (§6.4).

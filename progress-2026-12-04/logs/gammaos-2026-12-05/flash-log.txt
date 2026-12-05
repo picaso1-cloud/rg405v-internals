@@ -1,0 +1,138 @@
+79783730379533	 fastbootd
+Sending 'vbmeta_a' (1024 KB)                       OKAY [  0.038s]
+Writing 'vbmeta_a'                                 OKAY [  0.012s]
+Finished. Total time: 0.068s
+Sending 'vbmeta_b' (1024 KB)                       OKAY [  0.030s]
+Writing 'vbmeta_b'                                 OKAY [  0.009s]
+Finished. Total time: 0.045s
+Sending 'boot_a' (65536 KB)                        OKAY [  2.600s]
+Writing 'boot_a'                                   OKAY [  0.408s]
+Finished. Total time: 3.025s
+Sending 'boot_b' (65536 KB)                        OKAY [  2.678s]
+Writing 'boot_b'                                   OKAY [  0.389s]
+Finished. Total time: 3.086s
+Sending 'dtbo_a' (8192 KB)                         OKAY [  0.320s]
+Writing 'dtbo_a'                                   OKAY [  0.063s]
+Finished. Total time: 0.409s
+Sending 'dtbo_b' (8192 KB)                         OKAY [  0.330s]
+Writing 'dtbo_b'                                   OKAY [  0.064s]
+Finished. Total time: 0.402s
+Sending 'vendor_boot_a' (102400 KB)                OKAY [  4.279s]
+Writing 'vendor_boot_a'                            OKAY [  0.679s]
+Finished. Total time: 4.970s
+Sending 'vendor_boot_b' (102400 KB)                OKAY [  4.321s]
+Writing 'vendor_boot_b'                            OKAY [  0.641s]
+Finished. Total time: 4.980s
+Deleting 'vendor_a-cow'                            OKAY [  0.022s]
+Finished. Total time: 0.022s
+Deleting 'vendor_b-cow'                            OKAY [  0.004s]
+Finished. Total time: 0.004s
+Resizing 'vendor_a'                                OKAY [  0.008s]
+Sending sparse 'vendor_a' 1/3 (262140 KB)          OKAY [ 10.918s]
+Writing 'vendor_a'                                 OKAY [  1.690s]
+Sending sparse 'vendor_a' 2/3 (262140 KB)          OKAY [ 10.488s]
+Writing 'vendor_a'                                 OKAY [  1.771s]
+Sending sparse 'vendor_a' 3/3 (256948 KB)          OKAY [  8.800s]
+Writing 'vendor_a'                                 OKAY [  1.798s]
+Finished. Total time: 35.723s
+Deleting 'system_a-cow'                            OKAY [  0.022s]
+Finished. Total time: 0.022s
+Deleting 'system_b-cow'                            OKAY [  0.007s]
+Finished. Total time: 0.007s
+Resizing 'system_a'                                OKAY [  0.011s]
+Sending sparse 'system_a' 1/13 (262112 KB)         OKAY [ 12.215s]
+Writing 'system_a'                                 OKAY [  1.737s]
+Sending sparse 'system_a' 2/13 (262124 KB)         OKAY [ 11.844s]
+Writing 'system_a'                                 OKAY [  1.781s]
+Sending sparse 'system_a' 3/13 (262128 KB)         OKAY [ 12.383s]
+Writing 'system_a'                                 OKAY [  1.930s]
+Sending sparse 'system_a' 4/13 (262124 KB)         OKAY [ 10.146s]
+Writing 'system_a'                                 OKAY [  1.757s]
+Sending sparse 'system_a' 5/13 (262128 KB)         OKAY [ 12.294s]
+Writing 'system_a'                                 OKAY [  1.800s]
+Sending sparse 'system_a' 6/13 (262120 KB)         OKAY [ 11.350s]
+Writing 'system_a'                                 OKAY [  1.770s]
+Sending sparse 'system_a' 7/13 (262100 KB)         OKAY [ 12.310s]
+Writing 'system_a'                                 OKAY [  1.790s]
+Sending sparse 'system_a' 8/13 (262128 KB)         OKAY [ 11.748s]
+Writing 'system_a'                                 OKAY [  1.785s]
+Sending sparse 'system_a' 9/13 (262128 KB)         OKAY [ 12.169s]
+Writing 'system_a'                                 OKAY [  1.736s]
+Sending sparse 'system_a' 10/13 (262088 KB)        OKAY [  9.985s]
+Writing 'system_a'                                 OKAY [  1.790s]
+Sending sparse 'system_a' 11/13 (262120 KB)        OKAY [ 12.181s]
+Writing 'system_a'                                 OKAY [  1.779s]
+Sending sparse 'system_a' 12/13 (262124 KB)        OKAY [ 12.461s]
+Writing 'system_a'                                 OKAY [  1.741s]
+Sending sparse 'system_a' 13/13 (219528 KB)        OKAY [  9.021s]
+Writing 'system_a'                                 OKAY [  1.713s]
+Finished. Total time: 175.068s
+79783730379533	 fastbootd
+Sending 'vbmeta_a' (1024 KB)                       OKAY [  0.033s]
+Writing 'vbmeta_a'                                 OKAY [  0.012s]
+Finished. Total time: 0.070s
+Sending 'vbmeta_b' (1024 KB)                       OKAY [  0.030s]
+Writing 'vbmeta_b'                                 OKAY [  0.010s]
+Finished. Total time: 0.050s
+Sending 'boot_a' (65536 KB)                        OKAY [  2.035s]
+Writing 'boot_a'                                   OKAY [  0.383s]
+Finished. Total time: 2.437s
+Sending 'boot_b' (65536 KB)                        OKAY [  2.323s]
+Writing 'boot_b'                                   OKAY [  0.425s]
+Finished. Total time: 2.752s
+Sending 'dtbo_a' (8192 KB)                         OKAY [  0.255s]
+Writing 'dtbo_a'                                   OKAY [  0.063s]
+Finished. Total time: 0.344s
+Sending 'dtbo_b' (8192 KB)                         OKAY [  0.308s]
+Writing 'dtbo_b'                                   OKAY [  0.064s]
+Finished. Total time: 0.378s
+Sending 'vendor_boot_a' (102400 KB)                OKAY [  3.141s]
+Writing 'vendor_boot_a'                            OKAY [  0.631s]
+Finished. Total time: 3.790s
+Sending 'vendor_boot_b' (102400 KB)                OKAY [  4.931s]
+Writing 'vendor_boot_b'                            OKAY [  0.647s]
+Finished. Total time: 5.598s
+Deleting 'vendor_a-cow'                            OKAY [  0.053s]
+Finished. Total time: 0.053s
+Deleting 'vendor_b-cow'                            OKAY [  0.006s]
+Finished. Total time: 0.006s
+Resizing 'vendor_b'                                OKAY [  0.007s]
+Sending sparse 'vendor_b' 1/3 (262140 KB)          OKAY [ 12.487s]
+Writing 'vendor_b'                                 OKAY [  1.708s]
+Sending sparse 'vendor_b' 2/3 (262140 KB)          OKAY [ 12.728s]
+Writing 'vendor_b'                                 OKAY [  1.947s]
+Sending sparse 'vendor_b' 3/3 (256948 KB)          OKAY [ 13.698s]
+Writing 'vendor_b'                                 OKAY [  1.730s]
+Finished. Total time: 44.579s
+Deleting 'system_a-cow'                            OKAY [  0.052s]
+Finished. Total time: 0.052s
+Deleting 'system_b-cow'                            OKAY [  0.011s]
+Finished. Total time: 0.011s
+Resizing 'system_b'                                OKAY [  0.008s]
+Sending sparse 'system_b' 1/13 (262112 KB)         OKAY [ 13.711s]
+Writing 'system_b'                                 OKAY [  1.777s]
+Sending sparse 'system_b' 2/13 (262124 KB)         OKAY [ 11.041s]
+Writing 'system_b'                                 OKAY [  1.775s]
+Sending sparse 'system_b' 3/13 (262128 KB)         OKAY [ 13.668s]
+Writing 'system_b'                                 OKAY [  1.758s]
+Sending sparse 'system_b' 4/13 (262124 KB)         OKAY [ 12.204s]
+Writing 'system_b'                                 OKAY [  1.775s]
+Sending sparse 'system_b' 5/13 (262128 KB)         OKAY [ 10.249s]
+Writing 'system_b'                                 OKAY [  1.772s]
+Sending sparse 'system_b' 6/13 (262120 KB)         OKAY [ 12.910s]
+Writing 'system_b'                                 OKAY [  1.740s]
+Sending sparse 'system_b' 7/13 (262100 KB)         OKAY [  9.671s]
+Writing 'system_b'                                 OKAY [  1.741s]
+Sending sparse 'system_b' 8/13 (262128 KB)         OKAY [ 10.517s]
+Writing 'system_b'                                 OKAY [  1.774s]
+Sending sparse 'system_b' 9/13 (262128 KB)         OKAY [ 13.234s]
+Writing 'system_b'                                 OKAY [  1.756s]
+Sending sparse 'system_b' 10/13 (262088 KB)        OKAY [ 13.643s]
+Writing 'system_b'                                 OKAY [  1.832s]
+Sending sparse 'system_b' 11/13 (262120 KB)        OKAY [ 10.602s]
+Writing 'system_b'                                 OKAY [  1.796s]
+Sending sparse 'system_b' 12/13 (262124 KB)        OKAY [ 13.813s]
+Writing 'system_b'                                 OKAY [  1.885s]
+Sending sparse 'system_b' 13/13 (219528 KB)        OKAY [ 11.497s]
+Writing 'system_b'                                 OKAY [  1.720s]
+Finished. Total time: 181.904s

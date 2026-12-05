@@ -1,0 +1,101 @@
+== build ==
+14
+lineage_arm64_bvN-userdebug 14 AP2A.240905.003 eng.gamma.20251121.210854 test-keys
+tdgsi_arm64_ab
+== input ==
+add device 1: /dev/input/event7
+  name:     "Xbox Wireless Controller"
+  events:
+    KEY (0001): KEY_F10               KEY_BACK              BTN_GAMEPAD           BTN_EAST             
+                BTN_NORTH             BTN_WEST              BTN_TL                BTN_TR               
+                BTN_TL2               BTN_TR2               BTN_SELECT            BTN_START            
+                BTN_THUMBL            BTN_THUMBR           
+    ABS (0003): ABS_X                 : value 0, min -1800, max 1800, fuzz 0, flat 0, resolution 0
+                ABS_Y                 : value 0, min -1800, max 1800, fuzz 0, flat 0, resolution 0
+                ABS_Z                 : value -12, min -1800, max 1800, fuzz 0, flat 0, resolution 0
+                ABS_RZ                : value 0, min -1800, max 1800, fuzz 0, flat 0, resolution 0
+                ABS_GAS               : value 0, min 0, max 1800, fuzz 0, flat 0, resolution 0
+                ABS_BRAKE             : value 0, min 0, max 1800, fuzz 0, flat 0, resolution 0
+                ABS_HAT0X             : value 0, min -1, max 1, fuzz 0, flat 0, resolution 0
+                ABS_HAT0Y             : value 0, min -1, max 1, fuzz 0, flat 0, resolution 0
+    FF  (0015): FF_RUMBLE             FF_PERIODIC           FF_CONSTANT           FF_SPRING            
+                FF_DAMPER             FF_INERTIA            FF_RAMP               FF_GAIN              
+  input props:
+    INPUT_PROP_DIRECT
+    INPUT_PROP_BUTTONPAD
+    INPUT_PROP_TOPBUTTONPAD
+== adc raw/cal ==
+adc_lx=0
+adc_ly=0
+adc_rx=0
+adc_ry=0
+adc_cal:
+adc[0]->cal = 164
+adc[1]->cal = -28
+adc[2]->cal = 230
+adc[3]->cal = -2
+adc scale = 2
+amux_debug:
+amux ch[0], adc scale = 2, adc value = 1666
+== remapkey ==
+remapkey_a_mode=0
+remapkey_a_x=0
+remapkey_a_y=0
+remapkey_b_mode=0
+remapkey_b_x=0
+remapkey_b_y=0
+remapkey_down_mode=0
+remapkey_down_x=0
+remapkey_down_y=0
+remapkey_hv_switch=0
+remapkey_l1_mode=0
+remapkey_l1_x=0
+remapkey_l1_y=0
+remapkey_l2_mode=0
+remapkey_l2_x=0
+remapkey_l2_y=0
+remapkey_left_joy_key_x=0
+remapkey_left_joy_key_y=0
+remapkey_left_joy_lenght_x=0
+remapkey_left_joy_lenght_y=0
+remapkey_left_joy_mid_mode=0
+remapkey_left_joy_mid_x=0
+remapkey_left_joy_mid_y=0
+remapkey_left_joy_mode=0
+remapkey_left_mode=0
+remapkey_left_x=0
+remapkey_left_y=0
+remapkey_r1_mode=0
+remapkey_r1_x=0
+remapkey_r1_y=0
+remapkey_r2_mode=0
+remapkey_r2_x=0
+remapkey_r2_y=0
+remapkey_right_joy_key_x=0
+remapkey_right_joy_key_y=0
+remapkey_right_joy_lenght_x=0
+remapkey_right_joy_lenght_y=0
+remapkey_right_joy_mid_mode=0
+remapkey_right_joy_mid_x=0
+remapkey_right_joy_mid_y=0
+remapkey_right_joy_mode=0
+remapkey_right_mode=0
+remapkey_right_x=0
+remapkey_right_y=0
+remapkey_select_mode=0
+remapkey_select_x=0
+remapkey_select_y=0
+remapkey_start_mode=0
+remapkey_start_x=0
+remapkey_start_y=0
+remapkey_switch=0
+remapkey_up_mode=0
+remapkey_up_x=0
+remapkey_up_y=0
+remapkey_x_mode=0
+remapkey_x_x=0
+remapkey_x_y=0
+remapkey_xbox_switch=0
+remapkey_y_mode=0
+remapkey_y_x=0
+remapkey_y_y=0
