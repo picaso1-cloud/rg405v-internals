@@ -1,6 +1,7 @@
 # progress-2026-12-04 — RG405V ArchR stick/Wi-Fi/pad-tester snapshot
 
-Companion to `../HANDOFF-ARCH-2026-12-04.md`. Everything here is the state
+Companion to `../HANDOFF-ARCH-2026-12-04.md` and
+`../KERNEL-COMPARE-GAMEPAD-2026-12-04.md`. Everything here is the state
 right before flashing GammaOS Next for the rooted-Android stick capture.
 
 | file | what |
