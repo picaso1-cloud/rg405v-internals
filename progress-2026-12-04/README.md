@@ -19,6 +19,9 @@ right before flashing GammaOS Next for the rooted-Android stick capture.
 | `gamelist.xml` | ports list entry for “Controller Tester” |
 | `KERNEL-COMPARE-GAMEPAD-2026-12-04.md` | full GarlicOS 5.4 vs 7.2 gamepad/ADC/axis/calibration comparison + rooted-Android capture checklist |
 | `HANDOFF-ARCH-2026-12-04.md` | copy of the main handoff (same file as `../HANDOFF-ARCH-2026-12-04.md`) |
+| `tools/Controller Tester.sh` | ArchR **Tools** entry (installed in `/storage/.config/modules`) |
+| `tools/gamelist.xml` | Tools gamelist with the Controller Tester entry |
+| `tools/README.md` | how the Tools entry works / install path |
 
 ## Deployment paths on the card
 
