@@ -56,18 +56,35 @@ stick capture. Everything needed to resume is in `progress-2026-12-04/`.
 | buttons | all 16 + Home/Back work |
 | sticks | primary axes correct after mapping; residual cross-talk/extreme artifacts; see §4 |
 | pad tester | `/usr/bin/rg405v-padtest` + `/storage/roms/ports/Controller Tester.sh` |
-| modprobe | `/etc/modprobe.d/rocknix-joypad.conf` = `options rocknix_singleadc_joypad settle_us=3000 xtalk=1 recal_disable=1` |
+| module | **Z/RZ candidate** `rocknix-singleadc-joypad-zrz.ko` (right stick ABS_Z/ABS_RZ); stable RX/RY backup `.bak-rxry-stable` |
+| modprobe | `/etc/modprobe.d/rocknix-joypad.conf` = `options rocknix_singleadc_joypad settle_us=20 xtalk=1 recal_disable=1` (candidate; `.bak-3000` has the previous 3000) |
 | cmdline | `extlinux.conf` base618 append includes `clk_ignore_unused` (PWM race workaround) |
 
 Live module parameters at the end:
 
 ```
-xtalk=Y  recal_disable=Y  settle_us=3000  addr_map=-1  force_ch=-1  ctl_map=-1
+xtalk=Y  recal_disable=Y  settle_us=20  addr_map=-1  force_ch=-1  ctl_map=-1
 in_voltage2_scale=1
 ```
 
 The DTS is authoritative for mapping/inversion/pinctrl; the modprobe options
 persist `xtalk`, `recal_disable`, `settle_us` across reboot.
+
+**Card state 2026-12-05 — boot test pending:** the card was switched to
+`rocknix-singleadc-joypad-zrz.ko` (right stick **ABS_Z/ABS_RZ**, matching
+GarlicOS/stock) + `settle_us=20` (the vendor 10–20 µs timing), keeping the
+final DTB, `xtalk=1`, `recal_disable=1`. Backups on p3:
+`...bak-rxry-stable`, `...bak-scale`, `...bak-20261204`,
+`/storage/.config/modprobe.d/rocknix-joypad.conf.bak-3000`, and
+`/storage/.config/modprobe.d/REVERT-joypad.txt`.
+
+On first boot check `/proc/bus/input/devices`: `RG405V Joypad` should show
+**`ABS=27`** (X,Y,Z,RZ) instead of `1b` (X,Y,RX,RY). If the sticks lockstep
+or feel worse, first run (no card swap):
+
+```
+echo 3000 > /sys/module/rocknix_singleadc_joypad/parameters/settle_us
+```
 
 ---
 
@@ -161,6 +178,12 @@ Why the inversions: the vendor maths is
 with `w11 = max`, after a `-0.973*processed` magic), i.e. the **negative** of
 our `processed*scale - cal`. Inverting all four reproduces the stock
 direction (up/left negative in evdev/SDL).
+
+**Card status:** the card currently boots the **Z/RZ candidate** (right stick
+ABS_Z/ABS_RZ, stock parity) with `settle_us=20`; the stable RX/RY module is
+`rocknix-singleadc-joypad.ko.bak-rxry-stable` on p3. Boot test pending — see
+§1. If it is worse, the module/conf are backed up and
+`REVERT-joypad.txt` is on the card.
 
 ### 2.4 Cross-talk correction (`xtalk`)
 
@@ -345,6 +368,9 @@ from that.
 | `rg405v-kernel/artifacts/padtest/` | SDL2 tester source/binary + port script + gamelist |
 | `rg405v-internals/device-tree/ums512-rg405v-touch.dts` | synced copy of the DTS in this repo |
 | `rg405v-internals/progress-2026-12-04/` | snapshot of all of the above + built `.ko`/`.dtb` |
+| `progress-2026-12-04/rocknix-singleadc-joypad-zrz.c` / `.ko` | candidate: right stick ABS_Z/ABS_RZ (stock parity) |
+| `progress-2026-12-04/rocknix-joypad.modprobe-zrz.conf` | candidate: `settle_us=20 xtalk=1 recal_disable=1` |
+| `progress-2026-12-04/README.md` | card state 2026-12-05, install/revert commands |
 
 ### 5.2 DTB build
 
@@ -400,7 +426,8 @@ The module vermagic is `7.2.9-edge-sprd-ums512 SMP preempt mod_unload aarch64`.
 P=/sys/module/rocknix_singleadc_joypad/parameters
 echo 1 > $P/xtalk
 echo 1 > $P/recal_disable
-echo 3000 > $P/settle_us
+echo 20 > $P/settle_us          # vendor value; current card uses 20
+echo 3000 > $P/settle_us        # revert if the 20 us settle causes lockstep
 echo -1 > $P/addr_map          # identity; DTS map <3 2 1 0> does the work
 echo -1 > $P/ctl_map           # all ctl high (negative experiment result)
 echo <0..3> > $P/force_ch      # diagnostic: pin the mux
@@ -419,12 +446,27 @@ set both (they compose).
   the fixed `sprd_pwm_get_state`; flashing that kernel would remove the
   workaround.
 - `/etc/modprobe.d/rocknix-joypad.conf`:
-  `options rocknix_singleadc_joypad settle_us=3000 xtalk=1 recal_disable=1`
+  `options rocknix_singleadc_joypad settle_us=20 xtalk=1 recal_disable=1`
+  (candidate; `.bak-3000` has the previous `settle_us=3000`)
 - `wifictl` wrapper logs to `/tmp/wifictl.log`.
 
 ---
 
 ## 6. NEXT PHASE — GammaOS Next rooted-Android capture (the plan)
+
+### 6.0 Boot-test the 2026-12-05 candidate first
+
+The card currently boots the **Z/RZ + 20 µs** candidate. On first boot:
+
+1. `cat /proc/bus/input/devices` — `RG405V Joypad` should show `ABS=27`
+   (X,Y,Z,RZ), not `1b` (X,Y,RX,RY).
+2. Launch **Ports → Controller Tester**; check the right pointer still follows
+   the right stick and the launcher menu still works.
+3. If the axes lockstep or the sticks feel worse:
+   `echo 3000 > /sys/module/rocknix_singleadc_joypad/parameters/settle_us`
+   (isolates the settle). If Z/RZ itself is the problem, restore
+   `...bak-rxry-stable` per `/storage/.config/modprobe.d/REVERT-joypad.txt`.
+4. Only then proceed to the Android capture below.
 
 Goal: stop guessing. Capture the vendor driver's raw per-channel values on
 Android, then derive the exact map/sign/calibration/cross-talk and optionally
@@ -555,7 +597,10 @@ References:
 
 > ArchR card boots; buttons/Wi-Fi/launcher/pad tester work. Sticks are
 > isolated and mapped correctly (`<3 2 1 0>`, all inverted, scale=1, xtalk=1,
-> recal off), but cross-talk/nonlinearity remains at the extremes and
-> right-down is weak. Next: root GammaOS Next, capture the vendor
-> `singleadcjoy` raw per-channel values + `getevent` per direction, then
-> rebuild `xtalk_c`/deadzone/tuning (and snap if stock does) from clean data.
+> recal off). Card currently carries the **Z/RZ + 20 µs candidate**
+> (boot test pending) with the stable RX/RY module backed up. Cross-talk/
+> nonlinearity remains at the extremes and right-down is weak. Next: boot-test
+> the candidate (§6.0), then root GammaOS Next and capture the vendor
+> `adc_cal`/`adc_lx..`/`amux_debug`/`remapkey_*` values + `getevent` per
+> direction, then rebuild `xtalk_c`/deadzone/tuning (and snap if stock does)
+> from clean data.

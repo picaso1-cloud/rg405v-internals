@@ -110,7 +110,11 @@ Consequences:
 - A cleaner 7.2 setup would restore the vendor report order
   (index0=`ABS_RZ`, 1=`ABS_Z`, 2=`ABS_Y`, 3=`ABS_X`) and use identity
   `amux-channel-mapping`, optionally switching to Z/RZ for stock parity.
-  This is a **candidate next change**, not yet validated.
+  **Card status 2026-12-05:** the Z/RZ parity candidate is deployed
+  (`rocknix-singleadc-joypad-zrz.ko`, right stick ABS_Z/ABS_RZ; DTB/mapping
+  unchanged) with the stable RX/RY module backed up as
+  `...bak-rxry-stable`. **Boot test pending**; revert per
+  `/storage/.config/modprobe.d/REVERT-joypad.txt` if it is worse.
 
 GarlicOS userspace `recon/20261129-garlicos/package/gamepad/src/rg405.c` merges
 `retrogame_joypad` + `gpio-keys` into a standard gamepad: it translates
@@ -137,14 +141,18 @@ It uses a **delayed work** (not `input-polldev`), with the DT `poll-interval=4`
 (`usleep_range(10,20)` in disassembly 0x4da8-0x4db0).
 
 Our 7.2 driver uses `input_setup_polling`/`input_set_poll_interval`
-(input-polldev) with `settle_us=3000` (3 ms per axis). The 3 ms was added to
-try to stop the cross-talk; it did not, because the cross-talk is DC. It also
-makes each four-axis poll ~12 ms and can change responsiveness/jitter.
+(input-polldev). The old card used `settle_us=3000` (3 ms per axis); the 3 ms
+was added to try to stop the cross-talk, but it did not, because the
+cross-talk is DC. It also makes each four-axis poll ~12 ms and can change
+responsiveness/jitter.
 
-**Next experiment:** set `settle_us=20` (vendor value) and compare. If the
-cross-talk is unchanged (expected), keep the low settle for responsiveness.
-Also compare the input-polldev timing with a custom delayed work if the
-launcher/games feel laggy.
+**Card status 2026-12-05:** the card now uses the vendor `settle_us=20`
+(deployed together with the Z/RZ candidate). **Boot test pending.** If the
+axes lockstep or feel worse, run
+`echo 3000 > /sys/module/rocknix_singleadc_joypad/parameters/settle_us`
+(no card swap). If the cross-talk is unchanged (expected), keep 20 µs for
+responsiveness. Also compare the input-polldev timing with a custom delayed
+work if the launcher/games feel laggy.
 
 ---
 
@@ -311,7 +319,8 @@ Then, on ArchR:
 > GarlicOS is the stock Unisoc 5.4.161 kernel. Its PMIC ADC conversion,
 > ratios, nvmem calibration and the `singleadcjoy` axis math are equivalent to
 > our 7.2 code after `scale=1`, func4 pinctrl, `<3 2 1 0>` mapping and
-> inversion. The stock device exposes ABS X/Y/**Z/RZ** (ours RX/RY) and polls
+> inversion. The stock device exposes ABS X/Y/**Z/RZ** (ours previously RX/RY;
+> the Z/RZ + 20 µs candidate is now on the card, boot test pending) and polls
 > from a delayed work with a 10–20 µs settle. The stock/vendor driver also has
 > `adc_cal`, `adc_lx/ly/rx/ry`, `amux_debug` and `remapkey_*` sysfs; stock
 > Android/GammaOS uses these plus custom scaling/cardinal snapping in

@@ -18,6 +18,7 @@ right before flashing GammaOS Next for the rooted-Android stick capture.
 | `Controller Tester.sh` | ArchR port script (launcher Ports entry) |
 | `gamelist.xml` | ports list entry for “Controller Tester” |
 | `KERNEL-COMPARE-GAMEPAD-2026-12-04.md` | full GarlicOS 5.4 vs 7.2 gamepad/ADC/axis/calibration comparison + rooted-Android capture checklist |
+| `HANDOFF-ARCH-2026-12-04.md` | copy of the main handoff (same file as `../HANDOFF-ARCH-2026-12-04.md`) |
 
 ## Deployment paths on the card
 
@@ -70,7 +71,16 @@ Backups on p3:
 - `/storage/.config/modprobe.d/REVERT-joypad.txt` (steps on the card)
 
 The final DTB on p2 is unchanged (`<3 2 1 0>` + invert + func4 pinctrl).
-Boot test pending; if it fails, revert per `REVERT-joypad.txt`.
+
+Boot check:
+
+```
+cat /proc/bus/input/devices | grep -A6 'RG405V Joypad'   # expect ABS=27 (X,Y,Z,RZ)
+```
+
+If the sticks lockstep, first just run
+`echo 3000 > /sys/module/rocknix_singleadc_joypad/parameters/settle_us`.
+If Z/RZ itself is worse, revert the module/conf per `REVERT-joypad.txt`.
 
 ## Build commands
 
