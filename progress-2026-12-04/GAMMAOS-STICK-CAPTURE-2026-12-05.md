@@ -116,6 +116,12 @@ from the same hardware. The next mainline work should be:
 4. Do **not** build a userspace calibration/snapping layer from the ArchR
    data; this GammaOS build shows the raw vendor axes are already clean.
 
+**First test candidate deployed to the ArchR card (2026-12-05):**
+`rocknix-singleadc-joypad-cal.ko` (Z/RZ) + `xtalk=0` +
+`cal_x=1802 cal_y=1570 cal_rx=1828 cal_ry=1636`
+(`cal = adc_max(1800) - vendor adc_cal`, report order X,Y,RX,RY). Backups
+`.bak-zrz-xtalk1-20261205`; revert per `REVERT-joypad.txt`. Boot test pending.
+
 ## Reproduce
 
 ```sh

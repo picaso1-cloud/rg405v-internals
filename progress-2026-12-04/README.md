@@ -57,6 +57,10 @@ parity candidate, built but **not yet validated on hardware**:
 
 - `rocknix-singleadc-joypad-zrz.ko` + `rocknix-singleadc-joypad-zrz.c`
 - `rocknix-joypad.modprobe-zrz.conf` (`settle_us=20 xtalk=1 recal_disable=1`)
+- `rocknix-singleadc-joypad-cal.ko` + `.c` — **cal-override test** (Z/RZ,
+  fixed cal from vendor, `xtalk=0`)
+- `rocknix-joypad.modprobe-cal.conf` —
+  `settle_us=20 xtalk=0 recal_disable=1 cal_x=1802 cal_y=1570 cal_rx=1828 cal_ry=1636`
 
 Install on the card (card in the laptop reader, p3 mounted):
 
@@ -76,29 +80,50 @@ Revert: copy the stable `rocknix-singleadc-joypad.ko` and
 `rocknix-joypad.modprobe.conf` back. If the 20 µs settle causes axis
 lockstep, edit the conf back to `settle_us=3000` (no module rebuild needed).
 
-## Card state 2026-12-05
+## Card state 2026-12-05 — cal-override test (boot pending)
 
-The card currently boots the **Z/RZ candidate** (`rocknix-singleadc-joypad-zrz.ko`)
-with `rocknix-joypad.modprobe-zrz.conf` (`settle_us=20 xtalk=1 recal_disable=1`).
+The ArchR card now boots the **cal-override** candidate:
+
+```
+/usr/lib/modules/7.2.9-edge-sprd-ums512/extra/rocknix-singleadc-joypad.ko
+  (Z/RZ report codes, fixed cal override)
+/storage/.config/modprobe.d/rocknix-joypad.conf
+  settle_us=20 xtalk=0 recal_disable=1
+  cal_x=1802 cal_y=1570 cal_rx=1828 cal_ry=1636
+```
+
+The `cal` values are derived from the GammaOS vendor `adc_cal`
+`[164,-28,230,-2]` (vendor report order RY,RX,Y,X), mapped to the mainline
+report order X,Y,RX,RY and converted as `cal = adc_max(1800) - vendor_cal`.
+This is the direct test of the vendor math: `xtalk` matrix **off**, fixed
+per-axis calibration, no auto-cal-at-open.
+
 Backups on p3:
 
-- `.../extra/rocknix-singleadc-joypad.ko.bak-rxry-stable` (previous stable RX/RY module)
-- `.../extra/rocknix-singleadc-joypad.ko.bak-scale` (scale-only build)
-- `.../extra/rocknix-singleadc-joypad.ko.bak-20261204` (original)
-- `/storage/.config/modprobe.d/rocknix-joypad.conf.bak-3000` (previous conf)
-- `/storage/.config/modprobe.d/REVERT-joypad.txt` (steps on the card)
+- `.../extra/rocknix-singleadc-joypad.ko.bak-zrz-xtalk1-20261205` (previous working Z/RZ + xtalk=1)
+- `/storage/.config/modprobe.d/rocknix-joypad.conf.bak-zrz-xtalk1-20261205`
+- `.../extra/rocknix-singleadc-joypad.ko.bak-rxry-stable` (RX/RY + 3000)
+- `.../extra/rocknix-singleadc-joypad.ko.bak-scale`, `.bak-20261204`
+- `/storage/.config/modprobe.d/rocknix-joypad.conf.bak-3000`
+- `/storage/.config/modprobe.d/REVERT-joypad.txt`
 
-The final DTB on p2 is unchanged (`<3 2 1 0>` + invert + func4 pinctrl).
+The DTB on p2 is unchanged (`<3 2 1 0>` + invert + func4 pinctrl).
+Expected: `/proc/bus/input/devices` shows **ABS=27** (X,Y,Z,RZ).
 
-Boot check:
+Boot test:
 
-```
-cat /proc/bus/input/devices | grep -A6 'RG405V Joypad'   # expect ABS=27 (X,Y,Z,RZ)
-```
+1. **Tools → Controller Tester** — sticks should be centered and move one
+   axis at a time.
+2. **Tools → Stick Logger** — hold Y 5 s, run the 8 directions. If the axes
+   are clean (like the GammaOS vendor capture), keep this candidate.
+3. If the axes are offset/pegged/worse:
+   - live: `echo 1 > /sys/module/rocknix_singleadc_joypad/parameters/xtalk`;
+     `echo -1 > .../cal_x` etc. (cal is read at open; reload/reboot).
+   - or restore `.bak-zrz-xtalk1-20261205` module/conf per
+     `/storage/.config/modprobe.d/REVERT-joypad.txt`.
 
-If the sticks lockstep, first just run
-`echo 3000 > /sys/module/rocknix_singleadc_joypad/parameters/settle_us`.
-If Z/RZ itself is worse, revert the module/conf per `REVERT-joypad.txt`.
+The eMMC is GammaOS Next v1.1 Lite; the ArchR card is unchanged except for
+this candidate and can boot ArchR when inserted.
 
 ## Build commands
 
