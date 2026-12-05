@@ -94,3 +94,22 @@ cd rg405v-kernel/artifacts/padtest
 
 Note: the launcher logs `Cover ...svg: extension not recognized` for all tool
 SVGs (File Manager/M8C too); it is cosmetic and does not block launching.
+
+
+## Persistence (2026-12-05)
+
+The launcher recreates `/storage/.config/modules` from the system template
+`/usr/config/modules` at boot. Installing only in `/storage` is therefore
+lost on reboot. Install the `.sh` files and `gamelist.xml` in **both**:
+
+```
+/usr/config/modules/Controller Tester.sh
+/usr/config/modules/Stick Logger.sh
+/usr/config/modules/gamelist.xml
+/storage/.config/modules/Controller Tester.sh
+/storage/.config/modules/Stick Logger.sh
+/storage/.config/modules/gamelist.xml
+```
+
+This was tested with a reboot: both entries survived and the launcher loaded
+`calibrate-gamepad.svg`.

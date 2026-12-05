@@ -658,13 +658,16 @@ calibration. Fix the ArchR mainline `singleadcjoy` **read/mux/scale** path to
 match the vendor driver (remove `xtalk`), then rerun Stick Logger. The hardware
 is clean; the matrix was compensating for the mainline read.
 
-**Candidate now on the ArchR card (2026-12-05, boot pending):**
-`rocknix-singleadc-joypad-cal.ko` (Z/RZ) + `xtalk=0` +
-`cal_x=1802 cal_y=1570 cal_rx=1828 cal_ry=1636`. The cal values are
-`adc_max(1800) - GammaOS vendor adc_cal`, mapped from vendor report order
-RY,RX,Y,X to mainline X,Y,RX,RY. This tests the vendor math/calibration with
-the matrix off. Backups: `.bak-zrz-xtalk1-20261205` (module + conf); revert per
-`REVERT-joypad.txt`. If clean, keep; if not, the read/mux path remains.
+**Cal-override test (2026-12-05) was negative.** The fixed
+`cal_x=1802 cal_y=1570 cal_rx=1828 cal_ry=1636` + `xtalk=0` did not remove the
+up/left common-mode (Stick Logger `sticklog-20261205-172140`); it only added
+small offsets on clean left-down. Auto-cal is not the cause; the read/mux path
+remains. Restored the previous working **Z/RZ + `xtalk=1`** module/conf
+(`.bak-zrz-xtalk1-20261205`); `xtalk=Y`, `recal=Y`, `settle=20`.
+
+The Tools entries are now installed in **both** `/usr/config/modules` and
+`/storage/.config/modules`; the launcher recreates storage from the template,
+so this survives reboot (tested).
 
 ---
 

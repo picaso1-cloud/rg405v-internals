@@ -336,11 +336,11 @@ vendor left signs match Android `ABS_X/Y`, vendor `adc_rx/ry` are opposite
 `GAMMAOS-STICK-CAPTURE-2026-12-05.md` and
 `progress-2026-12-04/logs/gammaos-2026-12-05/`.
 
-**First ArchR test candidate (2026-12-05, boot pending):**
-`rocknix-singleadc-joypad-cal.ko` (Z/RZ) + `xtalk=0` +
-`cal_x=1802 cal_y=1570 cal_rx=1828 cal_ry=1636`
-(`cal = 1800 - vendor adc_cal`, report order X,Y,RX,RY). Revert per
-`REVERT-joypad.txt` (backup `.bak-zrz-xtalk1-20261205`).
+**Cal-override test (2026-12-05) — negative.** The fixed
+`cal_x=1802 cal_y=1570 cal_rx=1828 cal_ry=1636` + `xtalk=0` did not remove the
+up/left common-mode; it added offsets on clean left-down. Auto-cal is not the
+root cause; the mainline read/mux path remains. Restored the previous working
+Z/RZ + `xtalk=1` module/conf (`.bak-zrz-xtalk1-20261205`).
 
 ---
 
