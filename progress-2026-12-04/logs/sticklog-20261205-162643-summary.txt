@@ -1,0 +1,86 @@
+RG405V stick logger summary
+date=20261205-162643
+device=RG405V Joypad
+log=/storage/roms/ports/controller-logs/sticklog-20261205-162643.csv
+status=COMPLETE
+
+Raw joystick axes: a0/a1 = left X/Y, a2/a3 = right X/Y.
+Values are raw SDL joystick values (-32768..32767).
+
+BASELINE (centered, 71 samples)
+  a0 min=-1 max=-1 mean=-1.0 range=0
+  a1 min=-1 max=-1 mean=-1.0 range=0
+  a2 min=-1 max=-1 mean=-1.0 range=0
+  a3 min=-1 max=-1 mean=-1.0 range=0
+
+LEFT_UP: 140 samples
+  a0 min=-2895 max=-1 mean=-2695.6 range=2894
+  a1 min=-32768 max=-32768 mean=-32768.0 range=0
+  a2 min=-18205 max=-1 mean=-15390.3 range=18204
+  a3 min=-32768 max=-32768 mean=-32768.0 range=0
+  requested a1 range=0
+  cross-talk a0: range=2894 (0.0% of requested a1)
+  cross-talk a2: range=18204 (0.0% of requested a1)
+  cross-talk a3: range=0 (0.0% of requested a1)
+
+LEFT_DOWN: 143 samples
+  a0 min=-1 max=-1 mean=-1.0 range=0
+  a1 min=32767 max=32767 mean=32767.0 range=0
+  a2 min=-1 max=-1 mean=-1.0 range=0
+  a3 min=-1 max=-1 mean=-1.0 range=0
+  requested a1 range=0
+  cross-talk a0: range=0 (0.0% of requested a1)
+  cross-talk a2: range=0 (0.0% of requested a1)
+  cross-talk a3: range=0 (0.0% of requested a1)
+
+LEFT_LEFT: 116 samples
+  a0 min=-32768 max=-32768 mean=-32768.0 range=0
+  a1 min=-32477 max=-32477 mean=-32477.0 range=0
+  a2 min=-32768 max=-32768 mean=-32768.0 range=0
+  a3 min=-32768 max=-32768 mean=-32768.0 range=0
+  requested a0 range=0
+  cross-talk a1: range=0 (0.0% of requested a0)
+  cross-talk a2: range=0 (0.0% of requested a0)
+  cross-talk a3: range=0 (0.0% of requested a0)
+
+LEFT_RIGHT: 137 samples
+  a0 min=32476 max=32476 mean=32476.0 range=0
+  a1 min=-1 max=-1 mean=-1.0 range=0
+  a2 min=-1 max=-1 mean=-1.0 range=0
+  a3 min=-1 max=-1 mean=-1.0 range=0
+  requested a0 range=0
+  cross-talk a1: range=0 (0.0% of requested a0)
+  cross-talk a2: range=0 (0.0% of requested a0)
+  cross-talk a3: range=0 (0.0% of requested a0)
+
+RIGHT_UP: 140 samples
+  a0 min=-32768 max=-16166 mean=-30508.3 range=16602
+  a1 min=-32768 max=-32768 mean=-32768.0 range=0
+  a2 min=-32768 max=-29564 mean=-32745.1 range=3204
+  a3 min=-32768 max=-32768 mean=-32768.0 range=0
+  requested a3 range=0
+  cross-talk a0: range=16602 (0.0% of requested a3)
+  cross-talk a1: range=0 (0.0% of requested a3)
+  cross-talk a2: range=3204 (0.0% of requested a3)
+
+RIGHT_DOWN: FAILED (marked with A)
+RIGHT_LEFT: 140 samples
+  a0 min=-32768 max=-32768 mean=-32768.0 range=0
+  a1 min=-32768 max=-32768 mean=-32768.0 range=0
+  a2 min=-32768 max=-32768 mean=-32768.0 range=0
+  a3 min=-32768 max=-32768 mean=-32768.0 range=0
+  requested a2 range=0
+  cross-talk a0: range=0 (0.0% of requested a2)
+  cross-talk a1: range=0 (0.0% of requested a2)
+  cross-talk a3: range=0 (0.0% of requested a2)
+
+RIGHT_RIGHT: 142 samples
+  a0 min=-1 max=-1 mean=-1.0 range=0
+  a1 min=-1 max=-1 mean=-1.0 range=0
+  a2 min=32767 max=32767 mean=32767.0 range=0
+  a3 min=-1 max=-1 mean=-1.0 range=0
+  requested a2 range=0
+  cross-talk a0: range=0 (0.0% of requested a2)
+  cross-talk a1: range=0 (0.0% of requested a2)
+  cross-talk a3: range=0 (0.0% of requested a2)
+

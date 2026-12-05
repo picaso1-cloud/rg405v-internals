@@ -389,6 +389,23 @@ Current behaviour (tester, 2026-12-04 evening, `xtalk=Y`, `recal_disable=Y`):
   drift over long sessions.
 - `ctl_map`/per-divider power is **not** the answer (negative sweep).
 
+**Stick Logger captures, 2026-12-05** (`progress-2026-12-04/logs/`):
+
+- `xtalk=1` (162154): `LEFT_UP`, `RIGHT_UP`, `RIGHT_RIGHT` are clean;
+  `LEFT_DOWN`/`RIGHT_DOWN` show strong left-Y ↔ right-Y anti-coupling;
+  `RIGHT_LEFT` is weak and every axis moves.
+- `xtalk=0` (162643): the raw response is **direction-dependent**. Down/right
+  directions are clean (`LEFT_DOWN` = a1 +32767 only, `LEFT_RIGHT` = a0
+  +32476 only, `RIGHT_RIGHT` = a2 +32767 only), while up/left directions drive
+  **all four axes** to the negative rail (common-mode/mux) and clamp.
+- The `xtalk_c` matrix is an inverse/gain compromise: it cleans the up/left
+  common-mode but **introduces** the a1↔a3 anti-coupling on the raw-clean
+  `LEFT_DOWN` (raw a1 only → matrix a1 +23230, a3 −30340). A single linear
+  matrix cannot satisfy both. Live `xtalk` was restored to **1**; the raw
+  capture is kept for comparison.
+- Conclusion: the stock userspace per-axis/per-direction calibration
+  (`adc_cal`/`remapkey`) is the right model; one 4×4 matrix is not enough.
+
 Do **not** spend more time guessing the values from ArchR. The next phase
 should capture the vendor driver on Android (§6) and build the calibration
 from that.

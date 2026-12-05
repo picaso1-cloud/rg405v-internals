@@ -175,7 +175,12 @@ reloads them.
 
 - Residual cross-talk at the extremes; right-down weak; max-hold flicker
   (improved by `recal_disable=1`).
-- `xtalk_c` is approximate; re-derive from GammaOS/Android clean captures.
+- **Stick Logger 2026-12-05:** `xtalk=1` cleans up/left but introduces a1↔a3
+  anti-coupling on raw-clean down directions; `xtalk=0` shows direction-
+  dependent common-mode (up/left peg all axes). A single `xtalk_c` matrix
+  cannot fix both; needed: vendor per-axis/per-direction calibration. See
+  `logs/ANALYSIS-2026-12-05.md` and the three archived captures. Live `xtalk`
+  was restored to 1.
 - The Oct 26 kernel still has the old PWM driver; `clk_ignore_unused` is on the
   cmdline. The Dec 1 tree has the fixed `sprd_pwm_get_state`.
 - SSH from the laptop to `192.168.31.129` is blocked today (AP isolation);
