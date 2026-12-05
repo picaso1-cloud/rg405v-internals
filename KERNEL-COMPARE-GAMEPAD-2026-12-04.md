@@ -299,16 +299,17 @@ What to derive from it:
 
 Then, on ArchR:
 
-1. Decide RX/RY vs Z/RZ for the right stick (match stock or keep Linux
-   convention).
+1. The **Z/RZ** parity candidate is already deployed on the card (2026-12-05,
+   boot test pending); validate it, or revert to the backed-up RX/RY module
+   per `REVERT-joypad.txt`.
 2. Replace the approximate `xtalk_c` with a matrix derived from clean
    per-axis Android captures (or per-direction gains/offsets if the matrix is
    too nonlinear).
 3. Implement a small **userspace calibration/snapping layer** or add
    `adc_cal`/`snap` options to the driver (port the `remapkey`/zone logic only
    if games need touch emulation).
-4. Test `settle_us=20` (vendor) and compare responsiveness; keep 3 ms only if
-   it demonstrably helps.
+4. The **20 µs** settle is deployed with the candidate; if it causes axis
+   lockstep, set `echo 3000 > .../parameters/settle_us` live and persist that.
 5. Keep the pad tester and `xtalk=1`/`recal_disable=1` until the new
    calibration replaces them.
 
