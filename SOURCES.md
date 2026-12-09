@@ -6,7 +6,7 @@ kernel 7.2.9, Arch Linux ARM rootfs, fixed analog sticks, ES-DE + zfront).
 ## Kernel
 
 | Source | What it gave us |
-|---|---|
+| --- | --- |
 | [`thwonp/linux-mainline-sprd`](https://github.com/thwonp/linux-mainline-sprd) | **The kernel we build** (7.2.9, branch with UMS512/T618 support, Armbian sprd family heritage). Build recipes in [PORT-GUIDE.md](PORT-GUIDE.md) |
 | [`crackerjacques/linux-mainline-sprd`](https://github.com/crackerjacques/linux-mainline-sprd) | Armbian sprd family trees (`armbian-73`, `armbian-74`, `armbian-729`, `rg-rotate-experiments`) — DT/driver cross-reference, RG Rotate port |
 | `rg-rotate-linux` (local mirror) | Armbian RG Rotate build tree: vendor 5.4 source at `vendor/linux-kernel-5-4-ums512/`, initramfs firmware overlay (`src/initramfs/overlay/lib/firmware/`) |
@@ -17,14 +17,14 @@ kernel 7.2.9, Arch Linux ARM rootfs, fixed analog sticks, ES-DE + zfront).
 ## Rootfs (clean618 card)
 
 | Source | What it gave us |
-|---|---|
+| --- | --- |
 | [`ArchLinuxARM-aarch64-latest.tar.gz`](https://fl.us.mirror.archlinuxarm.org/os/ArchLinuxARM-aarch64-latest.tar.gz) | The rootfs (os.archlinuxarm.org is often down; the `fl.us.` mirror works). Extract with `bsdtar -xpf`. Notes: `pacman` needs `--disable-sandbox` (no Landlock on 7.2.9), SigLevel=Never avoids unsigned-db friction |
 | Factory Wi-Fi creds | Converted wpa_supplicant blocks → `/var/lib/iwd/*.psk` files (iwd format: `[Security] Passphrase=...`, chmod 600) |
 
 ## Gamepad driver
 
 | Source | What it gave us |
-|---|---|
+| --- | --- |
 | ROCKNIX `rocknix-singleadc-joypad` (upstream singleadc-joypad lineage) | The driver we forked; our tuned version lives in the sibling `rg405v-kernel` repo (`artifacts/rocknix-joypad/rocknix-singleadc-joypad.c`) and as `archive/testing-labs/rocknix-singleadc-joypad.c` snapshot |
 | Vendor `singleadcjoy.ko` (5.4, pulled from GammaOS `vendor_dlkm`) | Ground truth for amux select (`en=0` then table, 10–20 µs settle), per-axis deadzone/tuning math, sysfs shape |
 | GammaOS live captures | Clean-axes reference measurements while root-causing the stick blend |
@@ -32,7 +32,7 @@ kernel 7.2.9, Arch Linux ARM rootfs, fixed analog sticks, ES-DE + zfront).
 ## Display / graphics
 
 | Source | What it gave us |
-|---|---|
+| --- | --- |
 | Mesa `panfrost` + `vulkan-panfrost` (ALARM packages) | GLES 3.1 (works), Vulkan 1.3 on Mali-G52 (works with `PAN_I_WANT_A_BROKEN_VULKAN_DRIVER=1` for Bifrost v7) |
 | [ES-DE](https://gitlab.com/es-de/emulationstation-de) | Frontend. Build recipe in [launchers/README.md](launchers/README.md) (`-DGLES=ON`, FreeImage 3.18.0 unbundled) |
 | [`zenmode-adri/Zenith`](https://github.com/zenmode-adri/Zenith) | zfront frontend source (ROCKNIX fork UI) + `es-theme-zenith`; our patches in [launchers/](launchers/) |
@@ -42,7 +42,7 @@ kernel 7.2.9, Arch Linux ARM rootfs, fixed analog sticks, ES-DE + zfront).
 ## Firmware / extras
 
 | Source | What it gave us |
-|---|---|
+| --- | --- |
 | `rg405v-kernel/artifacts/firmware/` + rg-rotate initramfs overlay | Unisoc Wi-Fi firmware: `wcnmodem.bin`, `agdsp.bin`, `pm_sys.bin`, BT pskey/rf configs, `sprd/` subdir — required in `/usr/lib/firmware/` or the WCN driver retries forever |
 | [Khronos OpenGL ES 1.x headers](https://github.com/KhronosGroup/OpenGL-Registry/tree/main/api/GLES) | Needed for ES-DE's GLES build (`/usr/include/GLES/`) |
 | AUR `freeimage` (FreeImage 3.18.0 + unbundle + libraw patches) | ES-DE dependency; ALARM has no freeimage package |

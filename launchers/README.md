@@ -21,7 +21,7 @@ patched files (copy back over the same paths in `src/` and rebuild) give:
   (`zfront.homemenu.combo=home` in `system.cfg`)
 
 | File | Change |
-|---|---|
+| --- | --- |
 | `homemenu.hpp` | `enum class Combo { …, HomeKey }` |
 | `homemenu.cpp` | `combo_from_setting("home")` → `HomeKey`; `combo_codes(HomeKey) → {158}` |
 | `sdlr.cpp` | UI acts loop: `if (a == Action::Hotkey) a = Action::B;` (tap = back in menus) |
