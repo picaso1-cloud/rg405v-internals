@@ -1,0 +1,214 @@
+#!/bin/sh
+# RG405V wifictl — iw + wpa_supplicant config backend.
+# wpa_cli is unusable on ArchR (readline/ncurses ABI mismatch: "undefined symbol: UP"),
+# so scanning uses iw and control uses config edits + SIGHUP.
+#
+# Contract (what archr-launcher calls):
+#   probe                -> 0 when the interface exists
+#   scanlist [--detail]  -> ssid<TAB>security<TAB>signal<TAB>connected<TAB>known
+#                           signal is a 0..100 quality value (NOT dBm) because
+#                           the launcher parses it as u8 and drops anything >100
+#   connect [ssid psk]   -> add/replace network + reload + DHCP
+#   reconnect            -> reload the config + DHCP
+#   saved-key <ssid>     -> print the stored psk (exit 1 when none)
+#   forget <ssid> | enable | disable | boot-off
+set -u
+# The launcher spawns us with a PATH that lacks /usr/sbin (iw/ip/rfkill live there).
+export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+DEV=wlan0
+CONF=/etc/wpa_supplicant/wpa_supplicant-wlan0.conf
+
+need_dev() {
+	[ -d "/sys/class/net/$DEV" ] || { echo "wifictl: no $DEV interface" >&2; exit 1; }
+}
+
+reload() {
+	pkill -HUP -x wpa_supplicant 2>/dev/null || \
+		systemctl restart wpa_supplicant-wlan0.service 2>/dev/null || true
+}
+
+current_ssid() {
+	iw dev "$DEV" link 2>/dev/null | sed -n 's/^[[:space:]]*SSID: //p'
+}
+
+# Escape a value for the launcher's tab-separated format.  archr-ui's
+# parse_scanlist() understands \\, \t, \n and \r.
+tsv_escape() {
+	printf '%s' "$1" | sed 's/\\/\\\\/g; s/\t/\\t/g; s/\r/\\r/g'
+}
+
+# dBm -> 0..100 quality (the launcher expects a percentage in a u8).
+dbm_to_quality() {
+	_sig=$1
+	_q=$(( (_sig + 100) * 2 ))
+	[ "$_q" -lt 0 ] && _q=0
+	[ "$_q" -gt 100 ] && _q=100
+	echo "$_q"
+}
+
+# Print one "ssid<TAB>sec<TAB>signal<TAB>connected<TAB>known" line per BSS.
+# $1 empty -> full detail; "ssids" -> one escaped SSID per line.
+scanlist() {
+	need_dev
+	ip link set "$DEV" up 2>/dev/null || true
+	iw dev "$DEV" scan 2>/dev/null | awk '
+		function emit() {
+			if (ssid != "" && (!(ssid in best) || sig > best[ssid])) {
+				if (!(ssid in best)) order[++n] = ssid
+				best[ssid] = sig
+				secs[ssid] = sec
+			}
+		}
+		/^BSS / { emit(); ssid=""; sig=-999; sec="Open"; next }
+		/^\tsignal: / { sig = $2 + 0 }
+		/^\tSSID: / { ssid = substr($0, 8) }
+		/^\tRSN:/ { sec = "WPA2" }
+		/^\tWPA:/ { if (sec == "Open") sec = "WPA" }
+		/^\tcapability: / { if ($0 ~ /Privacy/ && sec == "Open") sec = "WEP" }
+		END {
+			emit()
+			for (i = 1; i <= n; i++) printf "%s\n", order[i] "|" secs[order[i]] "|" best[order[i]]
+		}
+	' | {
+		conn=$(current_ssid)
+		while IFS='|' read -r ssid sec sig; do
+			[ -n "$ssid" ] || continue
+			known=0
+			grep -qF "ssid=\"$ssid\"" "$CONF" 2>/dev/null && known=1
+			connected=0
+			[ "$ssid" = "$conn" ] && connected=1
+			if [ "${1:-}" = "ssids" ]; then
+				tsv_escape "$ssid"; echo
+			else
+				q=$(dbm_to_quality "$sig")
+				printf '%s\t%s\t%s\t%s\t%s\n' \
+					"$(tsv_escape "$ssid")" "$sec" "$q" "$connected" "$known"
+			fi
+		done
+	}
+}
+
+# Remove every network={...} block whose ssid matches exactly.
+drop_network() {
+	_ssid="$1"
+	awk -v want="ssid=\"$_ssid\"" '
+		BEGIN { inb=0 }
+		/^[[:space:]]*network=\{/ { inb=1; buf=$0 ORS; drop=0; next }
+		inb {
+			buf = buf $0 ORS
+			if (index($0, want)) drop=1
+			if ($0 ~ /^[[:space:]]*\}/) { if (!drop) printf "%s", buf; inb=0; buf="" }
+			next
+		}
+		{ print }
+	' "$CONF" > "$CONF.new" && mv "$CONF.new" "$CONF"
+}
+
+saved_key() {
+	_want="$1"
+	awk -v want="$_want" '
+		function val(v) {
+			sub(/^[[:space:]]*[^=]*=/, "", v)
+			gsub(/^[[:space:]]+|[[:space:]]+$/, "", v)
+			gsub(/^"|"$/, "", v)
+			return v
+		}
+		/^[[:space:]]*network=\{/ { inb=1; ssid=""; psk=""; next }
+		inb {
+			if ($0 ~ /^[[:space:]]*ssid=/) { ssid = val($0) }
+			if ($0 ~ /^[[:space:]]*psk=/)  { psk  = val($0) }
+			if ($0 ~ /^[[:space:]]*\}/) {
+				if (ssid == want && psk != "") { print psk; found = 1 }
+				inb = 0
+			}
+		}
+		END { exit(found ? 0 : 1) }
+	' "$CONF"
+}
+
+wait_link() {
+	i=0
+	while [ $i -lt 30 ]; do
+		[ -n "$(current_ssid)" ] && return 0
+		sleep 0.5; i=$((i+1))
+	done
+	return 1
+}
+
+connect_one() {
+	_ssid="$1"; _psk="$2"
+	drop_network "$_ssid"
+	{
+		echo "network={"
+		echo "	ssid=\"$_ssid\""
+		if [ -n "$_psk" ]; then
+			echo "	psk=\"$_psk\""
+		else
+			echo "	key_mgmt=NONE"
+		fi
+		echo "}"
+	} >> "$CONF"
+	reload
+	if wait_link && [ "$(current_ssid)" = "$_ssid" ]; then
+		/usr/local/bin/rg405v-dhcp-up >/dev/null 2>&1 || true
+		return 0
+	fi
+	return 1
+}
+
+case "${1:-}" in
+probe)
+	need_dev
+	;;
+scanlist)
+	if [ "${2:-}" = "--detail" ]; then scanlist; else scanlist ssids; fi
+	;;
+connect)
+	need_dev
+	ssid="${2:-}"
+	if [ -n "$ssid" ]; then
+		# strip characters that would break the config block
+		ssid=$(printf '%s' "$ssid" | tr -d '"\\\n')
+		connect_one "$ssid" "${3:-}"
+	else
+		reload
+		wait_link || true
+		[ -n "$(current_ssid)" ] && /usr/local/bin/rg405v-dhcp-up >/dev/null 2>&1 || true
+	fi
+	;;
+reconnect)
+	need_dev
+	reload
+	if wait_link; then
+		/usr/local/bin/rg405v-dhcp-up >/dev/null 2>&1 || true
+		exit 0
+	fi
+	exit 1
+	;;
+saved-key)
+	need_dev
+	ssid="${2:?usage: wifictl saved-key <ssid>}"
+	saved_key "$ssid"
+	;;
+forget)
+	need_dev
+	ssid="${2:?usage: wifictl forget <ssid>}"
+	drop_network "$ssid"
+	reload
+	;;
+enable)
+	rfkill unblock wifi 2>/dev/null || true
+	ip link set "$DEV" up 2>/dev/null || true
+	reload
+	;;
+disable)
+	rfkill block wifi 2>/dev/null || ip link set "$DEV" down
+	;;
+boot-off)
+	rfkill block wifi 2>/dev/null || true
+	;;
+*)
+	echo "usage: wifictl probe | scanlist [--detail] | connect [ssid psk] | reconnect | saved-key <ssid> | forget <ssid> | enable | disable | boot-off" >&2
+	exit 1
+	;;
+esac

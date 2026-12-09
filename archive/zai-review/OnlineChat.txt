@@ -1,0 +1,320 @@
+google "Diagnosing why GammaOS Next v1.1 Lite (`singleadcjoy.ko` on vendor 5.4) yields clean `±1800` stick readings while `rocknix-singleadc-joypad.c` on mainline `7.2.9-edge-sprd-ums512` couples all four axes negative on up/left deflections starts with isolating where the per-channel reading, sign/inversion math, and axis reporting diverge. Because `force_ch` with 50 ms pacing already yields clean raw per-channel numbers (`ch2 = 182` on left-up, `ch3 = 229` on left-left, `~880/923/798/915` at rest), the physical mux and SC2730 ADC channel can produce valid readings under pinned conditions, whereas normal multi-channel polling in the port breaks down on negative deflections.
+
+---
+
+### Three Most Likely Reasons the Vendor Is Clean and Your Port Is Not
+
+1. **Hypothesis 1 (Most Likely): Per-poll axis/channel loop or reporting state bug in `rocknix-singleadc-joypad.c` (`joypad_adc_read()` / inversion / reporting order).**
+* **Fact:** With `xtalk=0`, negative stick directions (left-up, left-left, right-up, right-left) drive all four axes negative (often `-32768`), while down/right directions move only the active axis cleanly. `settle_us` up to `100,000` µs and `read_samples=4` + `discard_first=1` do not fix it.
+
+
+* **Hypothesis:** A bug in how `rocknix-singleadc-joypad.c` maps `amux-channel-mapping = <3 2 1 0>`, applies axis inversion/offset/scaling, or updates/reports `ABS_*` axes causes negative-going ADC excursions to underflow/wrap or bleed across all four reported axes during normal polling, whereas `force_ch` bypasses the normal multi-channel path. *(Uncertainty: exact offending lines require reading `rocknix-singleadc-joypad.c` and disassembling `singleadcjoy.ko`.)*
+* **Falsifying Test:** Instrument `joypad_adc_read()` and the `input_report_abs()` call sites with `trace_printk()` / debugfs to log `(ch, axis_code, raw_or_processed, pre_invert, post_invert, pre_clamp, reported)` on a single `LEFT_UP` press with `xtalk=0`. If the raw/processed value for `ch2` is ~`182` (or vendor-equivalent) while other channels are near rest and yet all four axes get negative/clamped values in the driver, the math/reporting path is falsified as clean.
+
+
+2. **Hypothesis 2: SC2730 IIO ADC conversion/channel-switching interaction during normal polling vs. pinned `force_ch` + 50 ms pacing.**
+* **Fact:** `force_ch` with 50 ms between samples looks clean, whereas normal polling—even with `settle_us` up to `100,000` µs and `read_samples=4` + `discard_first=1`—still exhibits all-axis negative lockstep on up/left. GPIO traces show mux select happens once per poll, `amux-en` stays asserted, and power lines do not toggle.
+
+
+* **Hypothesis:** Switching `GPIO36`/`GPIO37` and calling `iio_read_channel_processed()` in normal polling order may interact with `sc27xx_adc` conversion/scale/caching or channel read sequence differently from pinned `force_ch` at 50 ms, or `singleadcjoy.ko` uses a specific read/conversion cadence (`adc_cal = [164, -28, 230, -2]`, ADC scale 2) that `rocknix-singleadc-joypad.c` does not match. *(Uncertainty: whether `iio_read_channel_processed()` vs raw/scale or mux-before-read ordering differs from `singleadcjoy.ko`.)*
+* **Falsifying Test:** Keep `rocknix-singleadc-joypad.c` from calling `input_report_abs()` and log only the raw/processed values returned by `iio_read_channel_processed()` for each mux selection during `LEFT_UP` vs `LEFT_DOWN`. If `iio_read_channel_processed()` itself returns abnormal values on other channels during normal polling when `LEFT_UP` is held (even though `force_ch` at 50 ms was clean), polling/ADC/mux interaction is supported; if `iio_read_channel_processed()` values are clean, this hypothesis is falsified.
+
+
+3. **Hypothesis 3: Asymmetric Hall-sensor / mux / ADC input behavior on low-side (up/left) swing combined with uncompensated offset/calibration.**
+* **Fact:** Up/left corresponds to low ADC counts (`ch2 = 182`, `ch3 = 229` vs rest `~798–923`), down/right is clean except right-down can be weak/fail, and vendor uses `adc_cal = [164, -28, 230, -2]` with ADC scale 2 and `±1800` span.
+
+
+* **Hypothesis:** When Hall sensors drive toward the low rail on up/left, output impedance or resting offset relative to the SC2730 input range may push post-processed/inverted values past a zero/center reference in `rocknix-singleadc-joypad.c`, whereas vendor `adc_cal` + tuning handles the center/span cleanly. *(Uncertainty: why all four axes move in lockstep rather than just the active axis.)*
+* **Falsifying Test:** Set all axis math to pass-through (`out = raw_adc`, no inversion, no calibration, no `xtalk`) and log `out` across all four channels while moving `LEFT_UP` and `LEFT_DOWN`. If only one channel moves and stays bounded in raw counts, pure analog low-side excursion alone cannot explain four-axis `-32768` lockstep.
+
+
+
+---
+
+### Step-by-Step Reverse-Engineering Plan
+
+#### 1. Triage `singleadcjoy.ko` (Without Source)
+
+Run read-only inspection commands against `rg405v-kernel/artifacts/vendor-singleadcjoy/singleadcjoy.ko` (and vendor `vmlinux` / `System.map` if present):
+
+```bash
+cd rg405v-kernel/artifacts/vendor-singleadcjoy
+modinfo singleadcjoy.ko
+aarch64-linux-gnu-readelf -h -S -W singleadcjoy.ko
+aarch64-linux-gnu-readelf -s -W singleadcjoy.ko | grep -E "FUNC|OBJECT|NOTYPE"
+aarch64-linux-gnu-nm -n --size-sort singleadcjoy.ko
+aarch64-linux-gnu-objdump -h -t -r -C singleadcjoy.ko > singleadcjoy.sym_reloc.txt
+aarch64-linux-gnu-objdump -d -r -C singleadcjoy.ko > singleadcjoy.disasm
+strings -t x -n 4 singleadcjoy.ko | grep -E "singleadc|retrogame|amux|adc_|remapkey|iio|gpio|abs"
+
+```
+
+* **Check for symbols, BTF, or DWARF:**
+* **Symbols:** Present in `.symtab` / `.strtab` if `readelf -s` or `nm` lists functions/globals (note that `.ko` files are relocatable ELF objects `ET_REL` with section-relative offsets until relocated).
+* **BTF:** Check `aarch64-linux-gnu-readelf -S -W singleadcjoy.ko | grep -E "\.BTF"` (and `bpftool btf dump file singleadcjoy.ko` if `.BTF` exists).
+* **DWARF debug info:** Check `aarch64-linux-gnu-readelf -S -W singleadcjoy.ko | grep -E "\.debug_"` (if absent, there is no DWARF line/type info; rely on symbols, strings, and disassembly).
+
+
+
+#### 2. GPL / Source Path
+
+* Check the module license field first with `modinfo singleadcjoy.ko | grep -i license` and `.modinfo` strings (`aarch64-linux-gnu-readelf -p .modinfo singleadcjoy.ko`).
+* Under Linux kernel licensing rules, a kernel module claiming a GPL-compatible license (`GPL` / `GPL v2`) that links against `EXPORT_SYMBOL_GPL` kernel symbols is subject to GPL v2 obligations for derivative kernel code; proprietary/non-GPL modules may exist in vendor BSPs, so verify the exact `license=` tag in `.modinfo` before making legal claims.
+* **Search targets (local trees, GitHub/GitLab, archives):** `singleadcjoy`, `singleadcjoy.c`, `retrogame_joypad`, `adc_cal`, `adc_lx`, `adc_ly`, `adc_rx`, `adc_ry`, `amux_debug`, `remapkey_`, `sc27xx_adc`, `sprd_adc`, `ums512`, `sharkl5pro`, `rg405v` / `rg405m` / `rg505`, plus the reference repos (`x213212/rg40xxv-mainline`, `Hi5808/zH-Operation-Systems`, `macromorgan` gist, `dag7dev/awesome-anbernic`).
+* **What to request from Anbernic / Unisoc:** Request the GPL kernel source archive corresponding to the exact RG405V Android/Linux 5.4 build (including any vendor input/joystick drivers and `sc27xx` IIO/PMIC/pinctrl patches), along with the exact `singleadcjoy` source/build configuration if GPL-covered.
+
+#### 3. Static Reverse Engineering (Ghidra / rizin / radare2 on AArch64 `.ko`)
+
+Because `singleadcjoy.ko` is an `aarch64` `ET_REL` object with relocations (`.rela.text`, `.rela.data`, `.rela.rodata`), load the `.ko` directly so the tool applies relocations (or load with vendor `System.map` / `vmlinux` symbols for reference).
+
+* **Ghidra:**
+1. Import `singleadcjoy.ko` as **AARCH64:LE:64:v8A** (`ELF`), accept relocation processing, and run auto-analysis.
+2. Filter Symbol Tree / Strings for `singleadc`, `retrogame`, `adc_cal`, `remapkey`, `amux_debug`, `probe`, `remove`, `init_module`, `cleanup_module`.
+3. Cross-reference (`XREF`) `module_init` / `init_module` to find `platform_driver_register` (or `i2c_driver` / `misc_register` / `input_allocate_device`), which points directly to `probe`, `remove`, and file/sysfs/debugfs ops.
+
+
+* **rizin / radare2:**
+```bash
+rizin -A singleadcjoy.ko
+# or
+r2 -A singleadcjoy.ko
+
+```
+
+
+Use `afl` (list functions), `axt <addr>` (xrefs to strings/globals/functions), `pdf @ <func>` (disassemble function), and inspect `.rodata`/`.data` arrays around `adc_cal` (`164, -28, 230, -2`).
+* **What to trace in disassembly:**
+* **Init/exit & platform driver:** `platform_driver` struct (`of_match_table`, `probe`, `remove`), `module_param` / `module_param_array` descriptors (`adc_cal`, `remapkey_*`, `amux_debug`).
+* **IIO & GPIO calls:** Calls to `iio_channel_get` / `iio_read_channel_raw` / `iio_read_channel_processed` / `iio_read_channel_scale`, and `gpiod_get` / `gpiod_set_value` / `gpiod_set_value_cansleep`.
+* **Input reporting & constant tables:** `input_report_abs`, `input_sync`, `input_set_abs_params`, deadzone/tuning thresholds, clamp bounds (such as `1800` / `-1800`), and lookup tables.
+
+
+
+#### 4. Dynamic Oracle on Vendor 5.4 (GammaOS Next)
+
+Keep instrumentation read-only and reversible so you do not wedge input or hang the system.
+
+* **Safe inspection on vendor 5.4:**
+* Check loaded module and parameters via `/sys/module/singleadcjoy/parameters/*` (`adc_cal`, `remapkey_*`, `amux_debug` if exposed), `/proc/modules`, and `/proc/kallsyms` (as root).
+* Capture live stick events with `getevent -lt` (on Android/GammaOS) or `evtest` on `event7` (`Xbox Wireless Controller` / `retrogame_joypad`) while moving each stick through center and full 8-way deflections.
+
+
+* **Tracing (`ftrace` / `trace_printk` / kprobes):**
+* Use `ftrace` function/function_graph filters scoped to `singleadcjoy` / `retrogame` / `sc27xx` functions rather than unfiltered global tracing, which can flood buffers during fast polling.
+* If using kprobes or a temporary debug module on vendor 5.4, keep handlers short, non-blocking, and strictly read-only on hardware state; avoid writing arbitrary values to PMIC/GPIO registers on a live boot image.
+
+
+
+---
+
+### Port Plan
+
+#### 1. Kernel 5.4 → 7.2 API Mapping (Confirming Why Loading 5.4 `.ko` on 7.2 Is Not Viable)
+
+**Loading the vendor 5.4 `singleadcjoy.ko` directly into mainline `7.2.9-edge-sprd-ums512` is not viable:** kernel modules are built against a specific kernel ABI and `vermagic` string, rely on kernel struct layouts and symbol versions (`modversions`) that change across releases, and may fail to load or crash the kernel if forced. Porting must be done by compiling C source against the 7.2 kernel headers.
+
+* **Key 5.4 → 7.2 areas to check when porting:**
+* **IIO consumer API:** `iio_channel_get()`, `iio_read_channel_raw()`, `iio_read_channel_processed()`, and `iio_read_channel_scale()` remain the core consumer functions, though header paths, return-code handling, and `sc27xx_adc` scaling behavior should be verified against 7.2 (`drivers/iio/adc/sc27xx_adc.c`).
+* **`gpiod_*`:** Prefer descriptor-based `gpiod_get*` / `gpiod_set_value_cansleep()` (when polling can sleep) over legacy integer `gpio_*` APIs; verify active-low handling (`GPIO15` `amux-en` active-low, `ctl1` GPIO19 high).
+* **Polling API (`input-polldev` → `input_dev` polling):** Legacy `input-polldev` (`input_allocate_polled_device` / `input_polldev`) was removed in mainline kernels in favor of `input_setup_polling()` + `input_set_poll_interval()` on `struct input_dev` (or a managed workqueue).
+* **Platform driver `remove`:** Mainline `platform_driver.remove` returns `void` (`void (*remove)(struct platform_device *)`) rather than `int` as in older kernels.
+* **`MODULE_IMPORT_NS`:** Check whether any subsystem symbols used on 7.2 require `MODULE_IMPORT_NS(...)`.
+* **PWM / Regulator / `devm_*`:** Use `devm_*` resource-managed helpers for `devm_input_allocate_device()`, `devm_gpiod_get*()`, `devm_iio_channel_get()`, and regulator/PWM handles (`vddldo1` is already always-on in DT, so avoid spuriously disabling shared rails).
+* **Module versioning / `vermagic`:** Built against 7.2 `Makefile` / kernel build tree so `vermagic` and `EXPORT_SYMBOL_GPL` checks match `7.2.9-edge-sprd-ums512`.
+
+
+
+#### 2. Reconstructing the Vendor Algorithm & Diffing Against `rocknix-singleadc-joypad.c`
+
+From vendor behavior (`±1800` per axis, non-requested axes at `0`, right-down full, `adc_cal = [164, -28, 230, -2]`, ADC scale 2, `remapkey_* = 0`) and your `singleadcjoy.ko` disassembly, map out each stage explicitly:
+
+1. **Power & mux enable:** `vddldo1` (3.3 V), `adc-power-en` (GPIO16), `adc-power-ctl1..4` (GPIO19/21/22/24, with GPIO19 high), and `amux-en` (GPIO15 active-low asserted) are set to their active states—confirm in disassembly whether `singleadcjoy.ko` sets these once at probe/open or per-poll.
+2. **Mux select & settle:** Select `amux-a` (GPIO36) and `amux-b` (GPIO37) for the target channel (accounting for `amux-channel-mapping = <3 2 1 0>` and physical channels `LX=ch3, LY=ch2, RX=ch1, RY=ch0`), then wait the vendor settle delay.
+3. **Sample count & raw/processed conversion:** Check whether `singleadcjoy.ko` takes 1 or N samples and whether it uses raw ADC counts + scale (`2`) or `iio_read_channel_processed()`.
+4. **Calibration, deadzone, tuning, inversion, clamp, and ABS report:** Verify exact order and signs of `adc_cal` (`[164, -28, 230, -2]`), axis inversion, deadzone/flat/fuzz, p/n tuning, clamping to `±1800` (or target ABS range), and `input_report_abs()` + `input_sync()`—specifically checking whether each poll updates only one axis or all four axes.
+
+* **What to strip out or bypass first in `rocknix-singleadc-joypad.c`:** Disable `xtalk` (`xtalk=0`), remove ad-hoc 4×4 cross-talk matrices and experimental `cal_*` / `ctl_map` hacks while isolating the basic per-channel read and axis inversion/centering math.
+
+#### 3. Minimal C Skeleton / Diff Outline for `rocknix-singleadc-joypad.c`
+
+Do **not** introduce a userspace translation layer as the primary fix. Fix the kernel driver's per-channel read, math, and reporting path directly:
+
+```c
+/* Outline for rocknix-singleadc-joypad.c (7.2 input_setup_polling style) */
+struct singleadc_axis_cfg {
+	unsigned int abs_code;   /* ABS_X, ABS_Y, ABS_Z, ABS_RZ */
+	int phys_ch;           /* mapped via amux-channel-mapping (<3 2 1 0>) */
+	int cal_offset;        /* from vendor adc_cal */
+	int adc_scale;         /* e.g. 2 per vendor */
+	bool invert;
+	int deadzone;
+	int max_val;           /* e.g. 1800 */
+};
+
+static int read_mux_channel_once(struct singleadc_priv *priv, int ch, int *out_val)
+{
+	/* Set amux-a (bit 0) and amux-b (bit 1) for ch */
+	gpiod_set_value_cansleep(priv->amux_a, ch & 0x1);
+	gpiod_set_value_cansleep(priv->amux_b, (ch >> 1) & 0x1);
+
+	if (priv->settle_us > 0)
+		fsleep(priv->settle_us);
+
+	/* Match vendor read path (processed vs raw*scale) confirmed in singleadcjoy.ko */
+	return iio_read_channel_processed(priv->chan, out_val);
+}
+
+static int transform_axis(const struct singleadc_axis_cfg *cfg, int raw_or_proc, int center)
+{
+	int v = (raw_or_proc - center) * cfg->adc_scale + cfg->cal_offset;
+
+	if (cfg->invert)
+		v = -v;
+
+	if (abs(v) <= cfg->deadzone)
+		v = 0;
+
+	return clamp(v, -cfg->max_val, cfg->max_val);
+}
+
+static void singleadc_poll(struct input_dev *input)
+{
+	struct singleadc_priv *priv = input_get_drvdata(input);
+	int idx = priv->rr_idx++ % priv->num_axes;
+	const struct singleadc_axis_cfg *cfg = &priv->axes[idx];
+	int val, mapped;
+
+	if (read_mux_channel_once(priv, cfg->phys_ch, &val) < 0)
+		return;
+
+	mapped = transform_axis(cfg, val, priv->center[idx]);
+	input_report_abs(input, cfg->abs_code, mapped);
+	input_sync(input);
+}
+
+```
+
+*(Note: Verify in your `singleadcjoy.ko` disassembly and live logs whether vendor `singleadcjoy` polls all 4 channels per tick or round-robins 1 channel per tick, and how `center` and `adc_cal` interact so you do not double-apply offsets.)*
+
+#### 4. Test Plan & Logs to Capture
+
+Run the same test matrix on both GammaOS (reference) and ArchR 7.2 (ported driver):
+
+1. **All 8 directions + center on both sticks:** `CENTER`, `LEFT_UP`, `LEFT_DOWN`, `LEFT_LEFT`, `LEFT_RIGHT`, `RIGHT_UP`, `RIGHT_DOWN`, `RIGHT_LEFT`, `RIGHT_RIGHT`—confirming `RIGHT_DOWN` reaches full range without weakness or failure.
+2. **Axis isolation & no cross-talk:** Deflect one axis at a time and verify non-requested axes remain near `0` without dragging all four axes negative (`-32768`).
+3. **Raw vs. final values & no saturation:** Compare pre-math ADC counts against final reported `ABS_X`, `ABS_Y`, `ABS_Z`, `ABS_RZ` values across full travel; verify no unintended clipping at `-32768`/`+32767` or `±1800`.
+4. **Repeatability:** Repeat each stick position 5–10 times and compare min/max/center/mean values across runs.
+5. **Suspend / resume:** Suspend the device and resume, then re-test all 8 directions and check GPIO states (`GPIO15`, `GPIO16`, `GPIO19/21/22/24`, `GPIO36/37`) and `dmesg`.
+6. **Logs to capture:** `dmesg` (full boot + module load + suspend/resume), `ftrace` / `trace_printk` / debugfs pre-math dump, `evtest` (or `getevent -lt` on GammaOS) with timestamps, and `/sys/kernel/debug/gpio` snapshot.
+
+#### 5. Risks and Legal
+
+* **GPL / Legal:** Verify the license string in `singleadcjoy.ko` (`modinfo`) and respect GPL v2 terms when distributing or modifying GPL-licensed kernel code; do not copy proprietary blobs or violate license terms, and seek official GPL source releases from the vendor/SoC BSP channels where applicable.
+* **Bricking / Hardware Risks:** Avoid writing raw/unverified values to PMIC, regulator, or RF/GPIO registers outside tested DT/driver paths, avoid force-loading incompatible 5.4 `.ko` binaries into the 7.2 kernel, keep backups of working kernels/DTBs and recovery paths (CDC-ACM/SSH/boot media), and do not rely on a userspace translation layer to mask broken kernel-driver axis reporting."
+
+
+deepseek "Your prepared prompt is exceptionally well-structured and captures the core engineering challenge with precision. The triage, measurement data, and ruled-out hypotheses provide an excellent foundation. Based on my checks, here is a review of its accuracy, along with some critical intel that could significantly accelerate your port.
+
+### 📝 Review of Your Prompt: Accuracy and Completeness
+
+The prompt is technically sound. The hardware details, current stack, vendor reference values, and mainline symptoms are all consistent with the information you've previously shared and what is publicly known about the RG405V.
+
+**Key Strengths:**
+- **Clear separation** between the clean vendor behavior and the sign-selective mainline failure.
+- **Explicit exclusion** of unhelpful suggestions (e.g., userspace calibration, static matrices).
+- **A structured methodology** with ranked hypotheses and decisive tests.
+
+**One minor point to verify:** In the "VENDOR REFERENCE" section, you state the vendor `adc_cal = [164, -28, 230, -2]`. It would be useful to confirm whether these are raw ADC counts or already scaled values, as this affects how they map to the mainline driver's `cal` parameter. The vendor's `value - cal` logic suggests they are raw counts, but it's worth double-checking against your disassembly notes.
+
+### 🔍 Critical Intel: The Vendor Source Might Already Be Public
+
+Your prompt's questions about GPL compliance and locating the source (`singleadcjoy.c`) are spot on. My search confirms that the **JELOS distribution repository publicly contains patches that add `singleadcjoy.c` to the kernel tree**. This could mean you do not need to reverse-engineer the entire `.ko` from scratch.
+
+- **Evidence:** The JELOS distribution's Git repository contains commits and pull requests that explicitly reference `drivers/input/joystick/singleadcjoy.c`. A pull request titled "Mainline 3566 / Dev merge" shows the exact code structure for the polling loop, including the critical `joypad_adc_read` sequence and the `value - cal` logic.
+- **Implication:** You may be able to obtain the **C source code** that Anbernic is obligated to release under the GPL. This would be far more efficient and reliable than a pure disassembly-based port.
+
+**Recommended Action:** Before starting the Ghidra workflow, locate the `singleadcjoy.c` file in the JELOS repository (or request it directly from Anbernic). Compare its `joypad_amux_select`, `joypad_adc_read`, and `joypad_adc_check` functions directly against your `rocknix-singleadc-joypad.c`. The algorithm diff will likely become immediately obvious.
+
+### 🧭 A Valuable Mainline Reference for Your Exact SoC
+
+Your prompt correctly asks for T618/UMS512 mainline references. A highly relevant project is **`beebono/rg-rotate-linux`**, which is a mainline Linux port for the **Anbernic RG Rotate (Unisoc UMS512 / T618)**.
+
+- **Repository:** `https://github.com/beebono/rg-rotate-linux`
+- **Relevance:** It uses a mainline kernel fork (`src/linux-7-1-sprd/`) for the same `ums512_1h10` board. Most importantly, it contains a `vendor/android-kernel-ums512/` directory, which may house vendor kernel sources or reference materials. This could be another source for the original driver code.
+
+### ✍️ Suggested Additions to Your Prompt
+
+Your prompt is already comprehensive, but consider adding these points to make it even more effective:
+
+1.  **Explicitly mention the JELOS source:** Add a line like: *"I have identified that the JELOS distribution repository appears to contain patches adding `singleadcjoy.c` to the kernel tree. Please investigate this as a potential direct source for the vendor algorithm, which may eliminate the need for full disassembly."*
+2.  **Reference the `beebono/rg-rotate-linux` project:** Add it to the "Useful starting points" section, noting it as a mainline 7.1 reference for the same UMS512/T618 SoC.
+3.  **Clarify the goal of the "Algorithm diff":** You ask the reviewer to reconstruct the sequence. Since the source may be available, rephrase it to: *"Compare the vendor `singleadcjoy.c` (if obtainable from JELOS/GPL) or its disassembly against my driver. Identify the exact sequencing and math differences that explain the sign-selective coupling."*
+
+### 💎 Summary
+
+Your prompt is ready to use. The most impactful addition you can make is to investigate the **JELOS repository for the `singleadcjoy.c` source** before committing to a lengthy reverse-engineering effort. The code snippet already visible in their pull request strongly suggests the algorithm is publicly documented in C form. Combining that with the `beebono/rg-rotate-linux` mainline reference should give you all the pieces needed for a successful port."
+
+
+
+
+perplexity "Your file is a prompt asking for a vendor-port plan, so I've answered it. Your new logs change my earlier ranking: I can no longer defend settle time or charge memory as the cause. I haven't seen your `.ko` or driver, so everything below is a hypothesis to test.
+
+## Three most likely reasons the vendor is clean
+
+**1. Something the vendor does around the mux or power lines that you don't.** Your trace shows one select per poll, enable held, and no power toggles. That is your driver's sequence. Nobody has recorded the vendor's sequence yet. Your own data supports this: dwells up to 100 ms and discard/oversample don't help, so the problem isn't time. It looks like state or configuration.
+- *Falsify:* trace GPIO edges and ADC calls on the vendor 5.4 kernel (commands below). If the vendor sequence matches yours, drop this hypothesis.
+
+**2. ADC channel scale or configuration.** The vendor has `button-adc-scale = 2` in its device tree . If that selects the ADC's input scale, your driver may be reading at a default scale. I believe the mainline `sc27xx_adc.c` lets a consumer write the scale attribute , but I haven't verified that in your tree.
+- *Falsify:* in the vendor `.ko`, look for an `iio_write_channel_attribute` call. Then set the same scale on channel 2 in your driver and re-run the 8 directions.
+
+**3. Shared state in your math.** Clean per-channel raw values plus lockstep output on all four axes at -32768 can be a shared variable, such as a common offset, baseline or normalization. A mux or analog fault wouldn't normally make four different channels land on the same clamp.
+- *Falsify:* log `raw → processed → calibrated → clamped` per axis. If raw values are clean in normal polling too, the bug is in the math.
+
+I also need to correct an earlier point. Your force_ch runs pin a channel and never switch, so they show the analog front end is fine statically and say nothing about switching. The failure only appears when the mux changes channel.
+
+## Reverse-engineering plan
+
+**Triage without source:**
+```
+file singleadcjoy.ko; modinfo singleadcjoy.ko
+readelf -S singleadcjoy.ko | grep -E "debug|BTF|symtab"
+nm -u singleadcjoy.ko | grep -E "iio_|gpiod|input_|msleep|usleep|mdelay"
+strings -a singleadcjoy.ko | grep -iE "amux|adc|cal|remap|scale"
+```
+`modinfo` shows the license field and the vermagic. The `.symtab` and any `.debug_*` or `.BTF` sections tell you whether you have symbols, DWARF or BTF. The `nm -u` list is your API map: any `iio_read_channel_*`, `iio_write_channel_attribute` and delay calls show up here.
+
+**Static analysis:** load the `.ko` in Ghidra as AArch64 ELF. Find `module_init`, the platform driver's probe, the poll or timer function, and the `input_report_abs` calls. Cross-reference the sysfs names `adc_cal`, `adc_lx` and `amux_debug` to find the read path. Look for constants matching your device tree values (216, 64, 32, 400, 4).
+
+**Dynamic oracle on vendor 5.4:** run these on the GammaOS device.
+```
+zcat /proc/config.gz | grep -E "KPROBES|FTRACE|TRACING"
+cd /sys/kernel/tracing
+echo 1 > events/gpio/enable    # if gpio events exist
+# otherwise kprobe the gpio set function from /proc/kallsyms
+echo 1 > tracing_on; sleep 0.5; echo 0 > tracing_on; cat trace
+```
+Also kprobe `sc27xx_adc_read` and `iio_read_channel_*`, so you can line up GPIO edges against ADC reads. Keep captures short. Nothing here writes to flash, so brick risk is low.
+
+## Algorithm diff checklist
+
+From the vendor disassembly, extract in order:
+1. The GPIO writes (select A/B, enable, power) and their order.
+2. Any delay and its length.
+3. The ADC read call: raw or processed, and sample count.
+4. Calibration (`adc_cal` = [164, -28, 230, -2]) and where it's applied.
+5. Deadzone (216), fuzz, flat and tuning (400).
+6. The clamp and the ABS report code.
+
+Then port exactly that order into your driver, removing `xtalk` and the `cal_*` overrides.
+
+## Porting notes
+
+- Don't load the 5.4 `.ko` on 7.2. It won't match the vermagic or the symbol set, and the APIs have changed, notably `input-polldev` (use `input_setup_polling`) and the platform `remove` signature.
+- GPL: the module is a kernel module, so the corresponding source is requestable. Check `modinfo` for `license: GPL`. Ask Anbernic and Unisoc for `singleadcjoy.c` and the matching 5.4 tree. Searching GitHub for `retrogame_joypad` and `singleadcjoy` found nothing public earlier.
+- Reference: the stock firmware lists the module , and the ROCKNIX repo has the closest readable logic .
+
+## Tests that prove parity
+
+Capture all 8 directions on both sticks, 3 repeats each, on both vendor and mainline, with raw, final and timestamped values. Pass criteria: each requested axis reaches about ±1800, the other axes stay at 0, and right-down reaches full range. Also check suspend and resume.
+
+If you paste the `nm -u` output and the disassembly of the poll function, I can map the vendor sequence to your driver line by line."

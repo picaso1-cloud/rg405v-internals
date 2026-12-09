@@ -1,0 +1,128 @@
+// SPDX-License-Identifier: (GPL-2.0 OR MIT)
+/*
+ * RG405V / UMS512: diagnostic overlay for the 4:1 analog stick mux
+ * using the mainline gpio-mux + io-channel-mux + adc-joystick stack.
+ *
+ * This is a TEST HARNESS, not a production gamepad node:
+ *   - adc-joystick reports raw ADC counts (0..4095); it does not
+ *     centre-subtract or calibrate.
+ *   - Use it to prove the mux/settling path is clean, then port the
+ *     vendor calibration into the real driver.
+ *
+ * Assumptions:
+ *   - Base labels: &ap_gpio, &pmic_adc, &vddldo1.
+ *   - Mux truth table: state 0 = A0/B0, 1 = A0/B1, 2 = A1/B0,
+ *     3 = A1/B1. If your board is inverted, swap the mux-gpios
+ *     order or the channels strings.
+ *   - Mux EN is active-low. The gpio-hog keeps it asserted.
+ *
+ * Build:
+ *   cpp -I arch/arm64/boot/dts -I include -undef -x assembler-with-cpp \
+ *       rg405v-joystick-iio.dtso > /tmp/joystick.dts
+ *   dtc -I dts -O dtb -o rg405v-joystick-iio.dtbo /tmp/joystick.dts
+ */
+
+/dts-v1/;
+/plugin/;
+
+#include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/input/input.h>
+
+/ {
+	fragment@0 {
+		target = <&ap_gpio>;
+
+		__overlay__ {
+			/*
+			 * EN is active-low: logical high -> physical low.
+			 * A gpio-hog avoids needing a driver for the enable pin.
+			 */
+			joypad_mux_en: joypad-mux-en {
+				gpio-hog;
+				gpios = <15 GPIO_ACTIVE_LOW>;
+				output-high;
+				line-name = "joypad-mux-en";
+			};
+		};
+	};
+
+	fragment@1 {
+		target-path = "/";
+
+		__overlay__ {
+			mux_controller: mux-controller {
+				compatible = "gpio-mux";
+				#mux-control-cells = <0>;
+
+				mux-gpios = <&ap_gpio 36 GPIO_ACTIVE_HIGH>,
+					     <&ap_gpio 37 GPIO_ACTIVE_HIGH>;
+
+				idle-state = <0>;
+			};
+
+			adc_mux: adc-mux {
+				compatible = "io-channel-mux";
+				io-channels = <&pmic_adc 2>;
+				io-channel-names = "parent";
+
+				mux-controls = <&mux_controller>;
+
+				/*
+				 * Order must match the mux truth table.
+				 * "ry", "rx", "y", "x" maps state 0..3 to
+				 * the four stick axes.
+				 */
+				channels = "ry", "rx", "y", "x";
+
+				/* Test 0, 100, 500, 1000 us. */
+				settle-time-us = <500>;
+
+				#io-channel-cells = <1>;
+			};
+
+			joystick: joystick {
+				compatible = "adc-joystick";
+
+				io-channels = <&adc_mux 0>, <&adc_mux 1>,
+					      <&adc_mux 2>, <&adc_mux 3>;
+
+				poll-interval = <4>;
+
+				#address-cells = <1>;
+				#size-cells = <0>;
+
+				axis@0 {
+					reg = <0>;
+					linux,code = <ABS_RY>;
+					abs-range = <0 4095>;
+					abs-fuzz = <8>;
+					abs-flat = <32>;
+				};
+
+				axis@1 {
+					reg = <1>;
+					linux,code = <ABS_RX>;
+					abs-range = <0 4095>;
+					abs-fuzz = <8>;
+					abs-flat = <32>;
+				};
+
+				axis@2 {
+					reg = <2>;
+					linux,code = <ABS_Y>;
+					abs-range = <0 4095>;
+					abs-fuzz = <8>;
+					abs-flat = <32>;
+				};
+
+				axis@3 {
+					reg = <3>;
+					linux,code = <ABS_X>;
+					abs-range = <0 4095>;
+					abs-fuzz = <8>;
+					abs-flat = <32>;
+				};
+			};
+		};
+	};
+};

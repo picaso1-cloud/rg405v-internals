@@ -6,6 +6,8 @@ import os, sys, time, termios, re
 DEV = sys.argv[1] if len(sys.argv) > 1 else "/dev/ttyACM0"
 CMD = sys.argv[2] if len(sys.argv) > 2 else "true"
 WAIT = float(sys.argv[3]) if len(sys.argv) > 3 else 8.0
+USER = os.environ.get("CONSOLE_USER", "root")
+PW = os.environ.get("CONSOLE_PW", "root")
 
 fd = os.open(DEV, os.O_RDWR | os.O_NOCTTY | os.O_NONBLOCK)
 a = termios.tcgetattr(fd)
@@ -43,10 +45,16 @@ def wait(pat,t):
 # if at a login prompt, log in
 wr("\r"); rd(1.5)
 if wait(r"login: ", 10):
-    wr("root"); time.sleep(1.5); rd(0.3)
-    wr("\n"); wait(r"assword: ", 10)
-    wr("root"); time.sleep(0.6); rd(0.2)
-    wr("\n"); wait(r"[$#] ", 12)
+    wr(USER)
+    time.sleep(1.5)
+    rd(0.3)
+    wr("\n")
+    wait(r"assword: ", 10)
+    wr(PW)
+    time.sleep(0.6)
+    rd(0.2)
+    wr("\n")
+    wait(r"[$#] ", 12)
 
 MARK = "CMDEND_" + os.urandom(2).hex()
 wr(CMD + " ; echo " + MARK + "\r")

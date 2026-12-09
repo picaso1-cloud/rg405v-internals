@@ -8,6 +8,28 @@ shared techniques in `../SHARED-KNOWLEDGE.md`.
 Evidence tags: **[seen]** observed here · **[inferred]** public docs/reasoning ·
 **[unknown]** not probed.
 
+## ⚡ CURRENT STATE (2026-12-09): the Linux port WORKS
+
+A complete, reproducible Linux setup is running from microSD:
+
+- **Kernel**: mainline `7.2.9-edge-sprd-ums512` (ADI write-drain patch;
+  `regulator_ignore_unused` + `clk_ignore_unused` are **mandatory** boot flags)
+- **Rootfs**: Arch Linux ARM aarch64 ("clean618" card) — Wi-Fi (iwd), ssh, pacman
+- **Sticks/gamepad**: FIXED (3-cause chain solved: ADI race, unused rails,
+  injection matrix; auto-calibration at open, per-slot tuning gains). Config in
+  [`SETUP.md`](SETUP.md), full build/repro steps in [`PORT-GUIDE.md`](PORT-GUIDE.md)
+- **Frontends**: **zfront** (Zenith UI, home/return button = tap back / hold home
+  panel) + **ES-DE 4.0.0-alpha** (GLES build) — recipes in [`launchers/`](launchers/README.md)
+- **Fan**: 55/47 °C hysteresis via GPIO 779 + PWM0, systemd service
+- **Display**: 640×480 landscape (sway `transform 90`; DRM panel is 480×640)
+- **Release**: binaries (kernel uImage, modules, DTB, joypad module, config) —
+  see the repo **Releases** page; checksums inside
+
+**Start here**: [`PORT-GUIDE.md`](PORT-GUIDE.md) (rebuild from scratch) ·
+[`SETUP.md`](SETUP.md) (current known-good config) · [`SOURCES.md`](SOURCES.md)
+(every source used). Historical session/test notes live in
+[`archive/testing-labs/`](archive/testing-labs/).
+
 ## Device identity
 
 | Item | Value | Evidence |
@@ -16,7 +38,7 @@ Evidence tags: **[seen]** observed here · **[inferred]** public docs/reasoning 
 | GPU | Mali-G52, GLES 3.2, devfreq 384–850 MHz | [seen] |
 | RAM | 4 GB LPDDR4X (3,623,772 kB visible), zram 2.14 GB | [seen] |
 | Storage | **116.5 GB eMMC** + **128 GB microSD** (ROM library) | [seen] |
-| Display | 4″ IPS touch, **480×640 portrait** panel; UI runs 640×480 landscape (rotation 1) | [seen] |
+| Display | 4″ IPS touch, **640×480 landscape** (as mounted); DRM reports the raw panel as 480×640 portrait — the display stack applies `transform 90` (see [SETUP.md](SETUP.md)) | [seen] |
 | Battery | 5500 mAh; 100 % = 3.935 V, health Good | [seen] |
 | Connectivity | Wi-Fi 5 GHz (Unisoc **SC2355** SDIO), BT combo, 390/433 Mbps at probe | [seen] |
 | Stock OS (replaced) | **Android 12**, build **V1.23**, security patch 2022-07-05, full GApps | [seen] |
@@ -60,7 +82,7 @@ Evidence tags: **[seen]** observed here · **[inferred]** public docs/reasoning 
 - [seen] **Live recon complete** (stock era): identity/build V1.23, 77 A/B
   partitions, 116.5 GB eMMC, 128 GB microSD ROM library, T618 sysfs, panel
   480×640 portrait (UI 640×480), input devices, battery/thermals, SC2355 Wi-Fi.
-  Full data: [02-recon-results.md](02-recon-results.md).
+  Full data: [02-recon-results.md](02-recon-results.md). Display = 640×480 landscape glass (DRM panel mode 480×640 portrait, rotated by the compositor).
 - [x] **Bootloader unlocked** (2026-11-11) — procedure, traps and verification
   in [07-bootloader-unlock-lock-unbrick.md](07-bootloader-unlock-lock-unbrick.md).
   Internal storage was wiped; user waived the `/sdcard` backup.
@@ -102,6 +124,14 @@ Evidence tags: **[seen]** observed here · **[inferred]** public docs/reasoning 
 
 | File | Content |
 |---|---|
+| [PORT-GUIDE.md](PORT-GUIDE.md) | ⭐ **Full port guide**: kernel build (config extraction, ADI patch, vermagic rule), DTB, boot flags, sticks calibration, display stack, Wi-Fi/ssh/pacman, fan — everything to reproduce the port from zero |
+| [SETUP.md](SETUP.md) | ⭐ **Current known-good config snapshot** (2026-12-09): exact module conf, tuning gains, rest pads, services, open issues |
+| [SOURCES.md](SOURCES.md) | ⭐ Every upstream source used (kernel trees, rootfs, drivers, launchers, firmware) with links |
+| [rocknix-joypad.conf](rocknix-joypad.conf) | The exact working gamepad module config (deploy to `/etc/modprobe.d/`) |
+| [device-tree/ums512-rg405v-touch.dts](device-tree/ums512-rg405v-touch.dts) | The device-tree source for our DTB |
+| [launchers/](launchers/README.md) | zfront patches (home-button feature) + ES-DE GLES build recipe + frontend switcher |
+| [tools/](tools/) | Controller Tester / Stick Logger (padtest) sources, `wifictl`, Android-era tools |
+| [archive/testing-labs/](archive/testing-labs/) | Historical session notes, stick captures, root-cause investigations (kept for reference, superseded by the docs above) |
 | [01-recon-plan.md](01-recon-plan.md) | Step-by-step probing + backup/rollback checklist |
 | [02-recon-results.md](02-recon-results.md) | **Live read-only profile**: build, partitions, CPU/GPU, panel, input, battery, Wi-Fi, ROM library |
 | [03-gammaos-next-plan.md](03-gammaos-next-plan.md) | GammaOS Next Lite install, unlock, backup, rollback and post-install validation |
@@ -124,7 +154,7 @@ Evidence tags: **[seen]** observed here · **[inferred]** public docs/reasoning 
 | [HANDOFF-ARCH-2026-11-29.md](HANDOFF-ARCH-2026-11-29.md) | **START HERE (Arch)** — state at compaction, the in-flight `pacman -Syu`, console access via USB, the six blockers, kernel-build traps, next steps, rollback |
 | [23-rg405v-garlicos-port.md](23-rg405v-garlicos-port.md) | **the GarlicOS reference port** — GarlicUI launcher, the one-device gamepad (DT change), the RetroArch autoconfig profile, why libinput (and therefore sway) cannot see a gamepad, the display mode question |
 | [22-arch-linux-arm-migration.md](22-arch-linux-arm-migration.md) | **Migrating the rootfs to Arch Linux ARM**: why (official aarch64 `retroarch 1.22` + PS1/N64/Dreamcast/MAME cores vs Debian's 12), what stays (kernel/DTB/initramfs), the Wi-Fi-before-pacman bootstrap, and rollback |
-| [HANDOFF-2026-11-29.md](HANDOFF-2026-11-29.md) | **START HERE — Linux bring-up handoff**: current state (**7.2.9 boots from SD and runs systemd to `running`**, 480x640 panel with picture, `wlan0` up, no more reset loop), the Wi-Fi-scan/CP2 bug, artifacts, build/update runbook, traps, next steps |
+| [HANDOFF-2026-11-29.md](HANDOFF-2026-11-29.md) | **START HERE — Linux bring-up handoff**: current state (**7.2.9 boots from SD and runs systemd to `running`**, 640x480 display with picture, `wlan0` up, no more reset loop), the Wi-Fi-scan/CP2 bug, artifacts, build/update runbook, traps, next steps |
 | [20-unisoc-mainline-kernel.md](20-unisoc-mainline-kernel.md) | **The T618 Linux kernel**: `thwonp/linux-mainline-sprd` (7.2.9, Armbian + deep sleep), what it already supports, RG405V DTS deltas, slot-B test boot, port phases |
 | [21-sd-boot-chain.md](21-sd-boot-chain.md) | **SD boot chain**: open SPL (one 4 MiB eMMC boot0 write), SD U-Boot, card-in/card-out dual boot, card layout, why it beats eMMC repartition |
 | [24-rg405v-kernel-experience.md](24-rg405v-kernel-experience.md) | **The kernel-port experience, consolidated** — hardware map, DT workflow, display rotation, the merged gamepad + every input trap (logind grab, SDL3 auto-map), audio/volume, thermal + fan, reboot/poweroff, Wi-Fi, Panfrost, userspace architecture |

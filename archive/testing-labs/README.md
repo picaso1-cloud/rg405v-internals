@@ -206,6 +206,21 @@ reloads them.
 
 ## What is still open
 
+- **2026-12-09 SETUP SNAPSHOT (START HERE — SETUP-SNAPSHOT-2026-12-09.md):** the exact known-good state of the working card — kernel/DTB/module MD5s, the one-line modprobe conf that WORKS (auto-centering, no fixed cal), per-slot tuning gains, rest-pad stats, hard rules (regulator_ignore_unused mandatory, module reload kills SDL apps, debugfs row scrambling), fan/wifi/display stack, audio open issue, 6-step reproduction checklist. Companion: RG405V-PORT-GUIDE.md (full build recipes).
+- **2026-12-08 STICKS FIXED on the fresh card (history — read STICKS-FIXED-2026-12-08.md):**
+  all 8 directions verified clean at raw ADC level; injection GONE on this boot.
+  Prime suspect: `regulator_ignore_unused` boot flag (regulator_init_complete
+  was cutting unconsumed PMIC rails ~30 s after boot on previous boots).
+  Pending: boot-to-boot reproducibility, optional flag A/B for root-cause proof,
+  fan service on fresh card + real-heat test, EmulationStation install.
+- **2026-12-07 night session (superseded by STICKS-FIXED — kept for history):**
+  17 hypotheses eliminated on-device (driver/MFD/regmap sources identical, EN regs,
+  rails, duration, rate, mux GPIOs, vendor module logic, charger, foreign readers,
+  ADC-block pokes all matched between 5.4/7.2). Vendor sustained-hold is CLEAN;
+  ArchR contaminates identically plugged or unplugged. Remaining leads:
+  spi-sprd.c 657-line diff, PMIC GPIO driver write path, raw-count capture at the
+  hot store, or a 5.4-adc-on-7.2 module port. Full matrix, numbers, lessons and
+  next steps in `NIGHT-SESSION-2026-12-07.md` (supersedes SCALE-PATH-2026-12-07.md).
 - **Remaining problem is the ArchR mainline read path, not the hardware.**
   GammaOS Next v1.1 Lite reads clean vendor axes (`adc_*` all ±1800, other
   axes 0, right-down full, `remapkey_*`=0). Remove `xtalk` and match the
@@ -218,3 +233,9 @@ reloads them.
   cmdline. The Dec 1 tree has the fixed `sprd_pwm_get_state`.
 - SSH from the laptop to `192.168.31.129` is blocked today (AP isolation);
   USB serial `/dev/ttyACM0` is the control path.
+
+## 2026-12-07 midday: clean-base plan + Armbian discovery
+- Armbian merged PR #10813 (days ago): sprd-ums512 family, board anbernic-rg-rotate (SAME T618+SC2730 family). Kernel = crackerjacques/linux-mainline-sprd 7.3 fork (commit 736addef; branches armbian-73/74/729/7113, rg-rotate, rg-rotate-experiments). Their joypad architecture = in-tree adc-joystick + iio-mux (no rocknix driver); sc27xx_adc.c untouched = no magic fix. Partition layout identical to our card (p1 uboot/p2 bootfs/p3 rootfs).
+- User theory: rebuild on pure-Linux base (no ArchR) to test userland/distro hypothesis. Verdict: userland alone ~95% ruled out (kprobe showed kernel returning polluted values with no userland consumers), but kernel-tree difference (7.3 fork vs our 7.2) is a real variable -> test worth doing. Two tiers: A = clone p1/p2 + minimal rootfs; B = Armbian/crackerjacques 7.3.
+- Built rg405v-kernel/artifacts/padtest/padtest_interactive.py: terminal interactive tester (countdown rounds, live evdev bars + debugfs mV, contamination flags, CSV to controller-logs). Runs on any rootfs with python3.
+- New outreach leads: crackerjacques (RG Rotate = working same-silicon reference?), AMUX chip part number from board photos.
