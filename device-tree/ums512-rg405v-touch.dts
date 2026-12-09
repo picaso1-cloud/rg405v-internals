@@ -831,10 +831,10 @@
 		adc-power-ctl1-gpios = <&ap_gpio 19 GPIO_ACTIVE_HIGH>;
 		/* The vendor holds all four ctl lines (ap_gpio 19/21/22/24)
 		 * physically HIGH for the whole session; our driver asserts
-		 * whichever ones are present at probe. ctl1 is omitted in this
-		 * build because driving it appeared to stall the SD slot. The
-		 * factory SD cd-gpios is eic_sync 19, a different controller,
-		 * so that conflict is unproven - test ctl1 separately. */
+		 * whichever ones are present at probe. ctl1 is present and was
+		 * verified high with debugfs. The earlier SD-stall concern was
+		 * the eic_sync 19 card-detect line, not ap_gpio 19; keep all
+		 * four ctl lines enabled. */
 		adc-power-ctl2-gpios = <&ap_gpio 21 GPIO_ACTIVE_HIGH>;
 		adc-power-ctl3-gpios = <&ap_gpio 22 GPIO_ACTIVE_HIGH>;
 		adc-power-ctl4-gpios = <&ap_gpio 24 GPIO_ACTIVE_HIGH>;
